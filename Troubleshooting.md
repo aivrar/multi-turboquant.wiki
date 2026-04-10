@@ -1,0 +1,49 @@
+# Troubleshooting
+
+### "unknown cache type" error from llama-server
+
+Your llama.cpp binary doesn't support the requested cache type. Check which fork you built:
+
+```bash
+llama-server --help 2>&1 | grep cache-type
+```
+
+TurboQuant types (turbo2/3/4, turbo2_tcq/turbo3_tcq) require the spiritbuun or TheTom fork.
+IsoQuant/PlanarQuant types (iso3/4, planar3/4) require johndpope's fork.
+
+### Model loads slowly on Windows
+
+Models on Windows drives (`/mnt/c/`, `/mnt/e/`) load 10-20x slower than models on the WSL native filesystem (`/opt/models/`). Copy models to `/opt/models/` inside WSL for production use. See `MODELS.md` for details.
+
+### GPU ordering mismatch
+
+nvidia-smi and CUDA sometimes enumerate GPUs differently. If the wrong GPU is being used:
+
+```bash
+export CUDA_VISIBLE_DEVICES=1,0  # swap order
+```
+
+The hardware module detects this automatically and warns you.
+
+### Calibration fails with "no safetensors found"
+
+TurboQuant calibration requires the original safetensors model weights, not a GGUF file. Download the safetensors version from HuggingFace, run calibration, then use the generated `turboquant_kv.json` with your GGUF file.
+
+### vLLM patch breaks after update
+
+The vLLM monkeypatch modifies internal APIs that can change between versions. If vLLM updates break the patch:
+
+1. Check if `setup_vllm.sh` has been updated for the new version
+2. Try the runtime monkeypatch (`patch_vllm()`) which is more resilient
+3. Pin your vLLM version until compatibility is verified
+
+### Tests skip GPU tests
+
+GPU tests require:
+
+- NVIDIA GPU with nvidia-smi accessible
+- WSL2 with a configured distro (linbox-Multi_TQ or linbox-Llama_TQ)
+- llama-server built at `/opt/llama.cpp/build/bin/llama-server`
+- Test model at `/opt/models/qwen2.5-1.5b-instruct-q4_k_m.gguf`
+
+Run `pytest tests/test_gpu.py -v` to see which prerequisites are missing.

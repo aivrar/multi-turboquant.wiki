@@ -1,0 +1,44 @@
+# Integration with llama.cpp
+
+### Generating flags
+
+```python
+from multi_turboquant import CacheConfig, CacheMethod
+from multi_turboquant.integration import get_llamacpp_args, get_llamacpp_command
+
+config = CacheConfig(k_method=CacheMethod.TURBO4, v_method=CacheMethod.TURBO4)
+
+# Just the cache-related flags
+args = get_llamacpp_args(config)
+# ['--cache-type-k', 'turbo4', '--cache-type-v', 'turbo4', '-fa', 'on']
+
+# Full launch command
+cmd = get_llamacpp_command(
+    config,
+    model_path="/opt/models/model.gguf",
+    port=8080,
+    context_size=8192,
+    tensor_split="24,12",
+    parallel_slots=4,
+)
+```
+
+### Supported cache types per llama.cpp fork
+
+The available cache types depend on which llama.cpp fork you built:
+
+| Fork | Cache Types |
+|------|------------|
+| spiritbuun/buun-llama-cpp | turbo2, turbo3, turbo4, turbo2_tcq, turbo3_tcq |
+| johndpope/llama-cpp-turboquant | turbo2, turbo3, turbo4, iso3, iso4, planar3, planar4 |
+| ggml-org/llama.cpp (upstream) | f16, q8_0, q4_0, q5_0 (no TurboQuant) |
+
+### Build flags
+
+```python
+from multi_turboquant.integration.llamacpp_args import get_cmake_flags
+
+flags = get_cmake_flags(config)
+# ['-DGGML_CUDA=ON', '-DGGML_CUDA_FA=ON', '-DGGML_CUDA_FA_ALL_QUANTS=ON',
+#  '-DCMAKE_CUDA_ARCHITECTURES=native']
+```
