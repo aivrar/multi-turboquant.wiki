@@ -2,11 +2,12 @@
 
 ### NVIDIA (CUDA)
 
-Full support. All 10 compression methods available. Build llama.cpp with:
+Full support. All 10 compression methods available. If using llama.cpp for inference:
 
 ```bash
-bash scripts/build_llamacpp.sh
-# Auto-detects CUDA, builds with flash attention and all quant types
+git clone https://github.com/ggml-org/llama.cpp && cd llama.cpp
+cmake -B build -DGGML_CUDA=ON -DGGML_CUDA_FA=ON -DGGML_CUDA_FA_ALL_QUANTS=ON -DCMAKE_CUDA_ARCHITECTURES=native
+cmake --build build --config Release -j$(nproc)
 ```
 
 ### AMD (ROCm)
@@ -14,8 +15,9 @@ bash scripts/build_llamacpp.sh
 IsoQuant and PlanarQuant only (TurboQuant requires CUDA flash attention kernels).
 
 ```bash
-bash scripts/build_llamacpp.sh
-# Auto-detects ROCm, builds with -DGGML_HIP=ON
+git clone https://github.com/ggml-org/llama.cpp && cd llama.cpp
+cmake -B build -DGGML_HIP=ON
+cmake --build build --config Release -j$(nproc)
 ```
 
 The planner and compatibility checker automatically filter to available methods:
@@ -32,8 +34,9 @@ config = get_recommended_config(platform)
 IsoQuant and PlanarQuant only. PlanarQuant has Metal kernels in johndpope's llama.cpp fork.
 
 ```bash
-bash scripts/build_llamacpp.sh
-# Auto-detects Metal, builds with -DGGML_METAL=ON
+git clone https://github.com/ggml-org/llama.cpp && cd llama.cpp
+cmake -B build -DGGML_METAL=ON
+cmake --build build --config Release -j$(sysctl -n hw.ncpu)
 ```
 
 ### Compatibility check

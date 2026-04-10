@@ -27,12 +27,14 @@ pip install -e ".[all]"
 
 The library generates configuration for llama.cpp, but you need to build the binary separately:
 
-```bash
-# Auto-detects your GPU vendor and uses correct cmake flags
-bash scripts/build_llamacpp.sh /opt/llama.cpp
-```
+If you want to use llama.cpp for inference (optional — the library works standalone), build it from the official repo or a TurboQuant-enabled fork:
 
-This script detects NVIDIA (CUDA), AMD (ROCm), or Apple Silicon (Metal) and builds accordingly.
+```bash
+git clone https://github.com/ggml-org/llama.cpp
+cd llama.cpp
+cmake -B build -DGGML_CUDA=ON    # NVIDIA
+cmake --build build --config Release -j$(nproc)
+```
 
 ### Verify installation
 
