@@ -7,7 +7,7 @@ multi_turboquant/
   __init__.py              Public API: compress, decompress, plan_agents, etc.
   config.py                CacheConfig, CacheMethod enums, constants
   registry.py              @register_method decorator, get_method()
-  presets.py               16 named presets, recommend_preset()
+  presets.py               19 named presets, recommend_preset()
   planner.py               Capacity planning for any GPU/model/agent config
   hardware.py              GPU auto-detection (NVIDIA, AMD, Metal)
   compatibility.py         Method/platform compatibility matrix

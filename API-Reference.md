@@ -18,7 +18,15 @@ multi_turboquant.plan_scenarios(gpus, model_params_b, model_quant)
 
 ```python
 multi_turboquant.integration.get_llamacpp_args(config)
-multi_turboquant.integration.get_llamacpp_command(config, model_path, port, ...)
+multi_turboquant.integration.get_llamacpp_command(
+    config,
+    model_path,
+    port,
+    fork_profile="godzilla",
+    speculative=LlamaCppSpeculativeConfig(...),
+)
+multi_turboquant.integration.LlamaCppProfile
+multi_turboquant.integration.LlamaCppSpeculativeConfig
 multi_turboquant.integration.patch_vllm(config)
 multi_turboquant.integration.is_vllm_patched()
 multi_turboquant.integration.BridgeAdapter(config)
@@ -45,8 +53,8 @@ multi_turboquant.calibration.auto_calibrate(config, model_path)
 ### Compatibility functions
 
 ```python
-multi_turboquant.compatibility.check_config(config, platform)
-multi_turboquant.compatibility.get_available_methods(platform)
+multi_turboquant.compatibility.check_config(config, platform, fork_profile="godzilla")
+multi_turboquant.compatibility.get_available_methods(platform, fork_profile="godzilla")
 multi_turboquant.compatibility.get_recommended_config(platform)
 multi_turboquant.compatibility.get_cmake_flags(platform)
 ```

@@ -25,6 +25,14 @@ Named configurations for common use cases:
 | `extreme` | turbo3_tcq + TriAttention (2K budget) | ~80x total, throughput-critical |
 | `long_context` | iso3 K-only + TriAttention (4K budget) | Quality-preserving long context |
 
+### Godzilla KVarN presets
+
+| Preset | Config | Use Case |
+|--------|--------|----------|
+| `godzilla_kvarn4` | kvarn4 symmetric | First KVarN trial for Godzilla llama.cpp |
+| `godzilla_kvarn2_max` | kvarn2 symmetric | Aggressive KVarN compression, validate quality |
+| `godzilla_kvarn8_quality` | kvarn8 symmetric | Quality-focused KVarN cache |
+
 ### Agent presets (multi-slot)
 
 | Preset | Config | Use Case |

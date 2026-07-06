@@ -29,9 +29,16 @@ The available cache types depend on which llama.cpp fork you built:
 
 | Fork | Cache Types |
 |------|------------|
+| atomicmilkshake/godzilla-llama.cpp | turbo/TCQ, KVarN aliases, DFlash, draft-mtp, patched TriAttention flags |
 | spiritbuun/buun-llama-cpp | turbo2, turbo3, turbo4, turbo2_tcq, turbo3_tcq |
 | johndpope/llama-cpp-turboquant | turbo2, turbo3, turbo4, iso3, iso4, planar3, planar4 |
 | ggml-org/llama.cpp (upstream) | f16, q8_0, q4_0, q5_0 (no TurboQuant) |
+
+### Godzilla profile
+
+Use `fork_profile="godzilla"` for `atomicmilkshake/godzilla-llama.cpp`. KVarN cache aliases are available only for target K/V cache types, and DFlash / `draft-mtp` speculative flags are generated through `LlamaCppSpeculativeConfig`.
+
+See [[Godzilla KVarN Integration]] for the full usage example, validation rules, and credits.
 
 ### Build flags
 

@@ -13,7 +13,10 @@
 | iso4 | IsoQuant | 4.25 | 3.8x | No | ~0% decode | Higher quality K-only |
 | planar3 | PlanarQuant | 3.25 | 4.9x | No | -1% decode | Simplest, Metal support |
 | planar4 | PlanarQuant | 4.25 | 3.8x | No | ~0% decode | Quality K-only |
+| rotor3 | RotorQuant | 3.25 | 4.7x | No | Python-API only | Research / Cl(3,0) sibling |
+| rotor4 | RotorQuant | 4.25 | 3.6x | No | Experimental | Research only |
 | triattention | TriAttention | 16 | 10-16x | Required | Varies | Long reasoning, compose with above |
+| kvarn2..kvarn8 | KVarN | 2-8 | 2-8x | No | Godzilla profile only | Godzilla llama.cpp target cache |
 
 ### Choosing a method
 
@@ -22,6 +25,8 @@
 **If you want maximum quality**: Use `turbo4` symmetric. Near-lossless at 3.8x compression. Requires calibration.
 
 **If you want maximum VRAM savings**: Use `turbo2_tcq` symmetric (7.1x) or combine any method with TriAttention for 40-80x total.
+
+**If you use Godzilla llama.cpp**: Use `kvarn4` symmetric as the first KVarN trial. KVarN requires the Godzilla profile, both K and V set to KVarN, no TriAttention, and head dimensions 128/256/384/512.
 
 **If you're on AMD or Mac**: Use `iso3` or `planar3`. TurboQuant requires CUDA flash attention kernels.
 

@@ -13,11 +13,11 @@ Opens `http://localhost:9092` in your browser automatically. Use `--port 8080` f
 ### What the dashboard shows
 
 - **Hardware panel**: Auto-detected GPUs with VRAM, vendor, compute backend
-- **Methods table**: All 10 compression methods with bits, ratios, calibration requirements
-- **Presets list**: All 16 named presets
+- **Methods table**: Python-native methods plus backend aliases with bits, ratios, calibration requirements
+- **Presets list**: All 19 named presets
 - **Capacity planner**: Enter model size, agents, context -- get instant feasibility report
 - **Benchmark runner**: Run encode/decode on all methods (CPU or GPU), see cosine similarity and timing
-- **Command generator**: Pick K/V methods, model path, context -- get the exact llama.cpp command to copy-paste
+- **Command generator**: Pick K/V methods, llama.cpp profile, model path, context, and optional DFlash settings -- get the exact llama.cpp command to copy-paste
 
 ### How it works
 

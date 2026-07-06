@@ -2,7 +2,7 @@
 
 ### NVIDIA (CUDA)
 
-Full support. All 10 compression methods available. If using llama.cpp for inference:
+Full support for Python-native methods, with Godzilla KVarN aliases available when using the Godzilla llama.cpp profile. If using llama.cpp for inference:
 
 ```bash
 git clone https://github.com/ggml-org/llama.cpp && cd llama.cpp

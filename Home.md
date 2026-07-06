@@ -2,7 +2,7 @@
 
 **Unified KV cache compression toolkit for LLM inference.**
 
-10 compression methods, 16 presets, GPU-validated, cross-platform. Compress KV cache 5-80x to run bigger models, longer context, and more agents on your GPU.
+12 Python-native methods plus Godzilla KVarN backend aliases, 19 presets, GPU-validated, cross-platform. Compress KV cache 5-80x to run bigger models, longer context, and more agents on your GPU.
 
 ## Getting Started
 
@@ -14,12 +14,12 @@
 
 - [[What Is Multi-TurboQuant]] — what it does, what it doesn't
 - [[How KV Cache Compression Works]] — the math explained simply
-- [[Compression Methods]] — all 10 methods compared
+- [[Compression Methods]] - Python-native methods and backend aliases compared
 
 ## Configuration
 
 - [[Configuration]] — CacheConfig, CacheMethod, all options
-- [[Presets]] — 16 named presets for common use cases
+- [[Presets]] - 19 named presets for common use cases
 - [[Calibration]] — which methods need it, how to generate
 
 ## Planning & Hardware
@@ -33,6 +33,7 @@
 ## Integration
 
 - [[Integration with llama.cpp]] — flags, forks, cmake
+- [[Godzilla KVarN Integration]] - KVarN profile, DFlash flags, validation rules
 - [[Integration with vLLM]] — monkeypatch, dtypes
 - [[Using as a Library]] — drop into your own app
 
