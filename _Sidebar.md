@@ -23,6 +23,7 @@
 
 **Integration**
 - [[Integration with llama.cpp]]
+- [[Context Extension]]
 - [[Godzilla KVarN Integration]]
 - [[Integration with vLLM]]
 - [[Using as a Library]]

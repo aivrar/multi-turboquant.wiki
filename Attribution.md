@@ -13,9 +13,11 @@ Multi-TurboQuant reimplements algorithms from these repositories. All are MIT or
 | Godzilla llama.cpp profile, KVarN alias surface, DFlash flags | atomicmilkshake / godzilla-llama.cpp | MIT |
 | BeeLlama / DFlash lineage | Anbeeld / beellama.cpp | MIT |
 | KVarN research and reference implementation | huawei-csl / KVarN | See upstream |
+| Context extension research notes: Position Interpolation, YaRN, Resonance RoPE, LongRoPE | ggml-org / llama.cpp, sheryc / resonance_rope, published papers | See upstream |
 | Godzilla + KVarN integration request and issue context | jawadala / issue #9 | Community contribution |
+| Context extension, Resonance RoPE review, UI scanner, and KVarN/TriAttention compatibility request | jawadala / issue #11 | Community contribution |
 
-We reimplemented the Python-native algorithms in Python under a unified API. Godzilla/KVarN support is a command-generation and compatibility integration only; Multi-TurboQuant does not vendor Godzilla, BeeLlama, or KVarN code. Credit goes to the upstream authors for the technical work and to @jawadala for identifying the integration target in issue #9.
+We reimplemented the Python-native algorithms in Python under a unified API. Godzilla/KVarN support is a command-generation and compatibility integration only; context-extension support is a llama.cpp command-generation and capability-scanning integration only. Multi-TurboQuant does not vendor Godzilla, BeeLlama, KVarN, Resonance RoPE, LongRoPE, or llama.cpp code. Credit goes to the upstream authors for the technical work and to @jawadala for identifying the Godzilla/KVarN integration target in issue #9 and the context-extension/UI scanner work in issue #11.
 
 ---
 

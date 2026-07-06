@@ -33,6 +33,7 @@
 ## Integration
 
 - [[Integration with llama.cpp]] — flags, forks, cmake
+- [[Context Extension]] - RoPE/YaRN context scaling, scanner, research notes
 - [[Godzilla KVarN Integration]] - KVarN profile, DFlash flags, validation rules
 - [[Integration with vLLM]] — monkeypatch, dtypes
 - [[Using as a Library]] — drop into your own app

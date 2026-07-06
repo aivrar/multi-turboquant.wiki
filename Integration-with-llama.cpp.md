@@ -40,6 +40,33 @@ Use `fork_profile="godzilla"` for `atomicmilkshake/godzilla-llama.cpp`. KVarN ca
 
 See [[Godzilla KVarN Integration]] for the full usage example, validation rules, and credits.
 
+### Context extension
+
+Use `LlamaCppContextExtensionConfig` to generate llama.cpp startup flags for
+RoPE and YaRN context scaling:
+
+```python
+from multi_turboquant.integration import (
+    LlamaCppContextExtensionConfig,
+    get_llamacpp_command,
+)
+
+cmd = get_llamacpp_command(
+    config,
+    model_path="/opt/models/model.gguf",
+    context_size=32768,
+    context_extension=LlamaCppContextExtensionConfig(
+        rope_scaling="yarn",
+        rope_scale=8,
+        yarn_orig_ctx=4096,
+    ),
+)
+```
+
+These are launch-time flags, not runtime `/props` changes. See
+[[Context Extension]] for the scanner behavior, validation rules, and
+Resonance RoPE / LongRoPE research notes.
+
 ### Build flags
 
 ```python
