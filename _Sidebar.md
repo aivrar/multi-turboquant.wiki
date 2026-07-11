@@ -26,6 +26,7 @@
 - [[Context Extension]]
 - [[Godzilla KVarN Integration]]
 - [[Integration with vLLM]]
+- [[Optional Optimization Integrations]]
 - [[Using as a Library]]
 
 **Reference**

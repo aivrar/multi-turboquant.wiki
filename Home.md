@@ -36,6 +36,7 @@
 - [[Context Extension]] - RoPE/YaRN context scaling, scanner, research notes
 - [[Godzilla KVarN Integration]] - KVarN profile, DFlash flags, validation rules
 - [[Integration with vLLM]] — monkeypatch, dtypes
+- [[Optional Optimization Integrations]] - plugin manifests, compatibility planning, LMCache
 - [[Using as a Library]] — drop into your own app
 
 ## Reference

@@ -12,6 +12,12 @@ multi_turboquant/
   hardware.py              GPU auto-detection (NVIDIA, AMD, Metal)
   compatibility.py         Method/platform compatibility matrix
 
+  optimizations/
+    core.py                Plugin protocol, immutable manifests, probes
+    catalog.py             Reviewed optional optimization descriptors
+    planner.py             Dependency and conflict planning
+    cli.py                 mtq-optimizations command
+
   methods/
     base.py                CompressionMethod ABC, CompressedKV, MethodInfo
     turboquant.py           WHT butterfly encode/decode (turbo2/3/4)
@@ -39,6 +45,7 @@ multi_turboquant/
   integration/
     llamacpp_args.py        Generate llama.cpp CLI flags
     vllm_patch.py           Monkeypatch vLLM for all methods
+    lmcache.py              Side-effect-free LMCache/vLLM launch plans
     bridge_adapter.py       Adapter for Llama_TQ bridge apps
     example_app_integration.py  Usage examples
 

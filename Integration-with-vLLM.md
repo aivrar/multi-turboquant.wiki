@@ -30,3 +30,11 @@ dtype = get_vllm_kv_cache_dtype(config)
 - The monkeypatch modifies vLLM internals and may break with vLLM updates
 - TriAttention scheduler integration is EXPERIMENTAL (scoring works, scheduler hook is manual only)
 - Asymmetric K/V methods are not supported through vLLM (would need a custom attention backend)
+
+### LMCache and optional optimizations
+
+Use [[Optional Optimization Integrations]] for the side-effect-free LMCache
+launch planner and the compatibility catalog for Maru, MInference,
+SageAttention, Speculative Prefill, FastDMS, and the research-only projects.
+LMCache is not currently claimed compatible with custom Multi-TurboQuant cache
+layouts unless a dedicated SERDE is implemented and validated.

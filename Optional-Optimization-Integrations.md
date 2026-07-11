@@ -1,0 +1,91 @@
+# Optional Optimization Integrations
+
+External inference optimizations are separate from Multi-TurboQuant's cache
+compression methods. They are disabled by default and are never imported,
+installed, executed, or monkeypatched merely because Multi-TurboQuant is
+installed.
+
+## Compatibility planner
+
+The optimization planner checks the selected engine, operating system, compute
+backend, KV format, Python version, required packages and executables, hardware
+capabilities, dependencies, and known conflicts before launch:
+
+```bash
+mtq-optimizations --engine vllm --kv-format fp16 --select lmcache
+mtq-optimizations --engine vllm --select lmcache --select maru --json
+```
+
+```python
+from multi_turboquant.optimizations import (
+    detect_optimization_context,
+    plan_optimizations,
+)
+
+context = detect_optimization_context(engine="vllm", kv_format="fp16")
+plan = plan_optimizations(["lmcache"], context)
+for issue in plan.issues:
+    print(issue.severity, issue.message)
+```
+
+Third-party plugins implement `OptimizationPlugin` and must be registered
+explicitly. There is no automatic entry-point discovery.
+
+## LMCache
+
+LMCache is the first executable integration. Multi-TurboQuant generates the
+documented vLLM connector arguments and optional multiprocess server command;
+it does not launch either process or mutate the current environment.
+
+```python
+from multi_turboquant.integration import (
+    LMCacheIntegrationConfig,
+    build_lmcache_launch_plan,
+)
+
+plan = build_lmcache_launch_plan(LMCacheIntegrationConfig(
+    mp_host="localhost",
+    mp_port=5555,
+    server_l1_size_gb=20,
+))
+
+server_command = plan.server_command
+vllm_command = plan.extend_vllm_command([
+    "vllm", "serve", "Qwen/Qwen3-8B", "--port", "8000",
+])
+```
+
+Use `mode="in_process"` for `LMCacheConnectorV1`. Multiprocess mode uses
+`LMCacheMPConnector`. The LMCache-shipped MP connector is version-gated to vLLM
+0.20.0 or newer.
+
+This integration validates FP16, BF16, and FP8 cache layouts. It does not claim
+that LMCache can serialize TurboQuant, KVarN, IsoQuant, or PlanarQuant layouts;
+those require a dedicated, tested LMCache SERDE.
+
+## Reviewed projects
+
+| Project | Current treatment |
+|---|---|
+| LMCache | Experimental external vLLM launch-plan integration |
+| Maru | Optional LMCache dependency; requires Python 3.12 and CXL `/dev/dax` |
+| MInference | Experimental manifest for model/version-specific vLLM prefill patches |
+| SageAttention | Experimental Python manifest; no maintained llama.cpp/vLLM connector |
+| Speculative Prefill | Experimental old-vLLM monkeypatch requiring a draft model |
+| FastDMS | Standalone DMS engine; not a vLLM plugin |
+| RocketKV | Research only; source license restricts derivatives to non-commercial research |
+| Lexico | Research only; WIP and requires per-model dictionaries |
+| AdaDecode | Blocked because the repository has no source license |
+| Resonance YaRN | Native backend work required; its fine-tuning fork is not a llama.cpp plugin |
+
+Token-eviction and cache-representation methods are treated as alternatives
+unless a combination has a dedicated implementation and accuracy evaluation.
+The planner does not insert conversion adapters automatically because conversion
+can erase the expected speed and memory gains.
+
+## References
+
+- [Repository documentation](https://github.com/aivrar/multi-turboquant/blob/main/docs/optimizations.md)
+- [LMCache quickstart](https://docs.lmcache.ai/getting_started/quickstart.html)
+- [LMCache configuration](https://docs.lmcache.ai/api_reference/configurations.html)
+- [Issue #13](https://github.com/aivrar/multi-turboquant/issues/13)
