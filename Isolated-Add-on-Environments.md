@@ -26,6 +26,25 @@ mtq-env check minference
 mtq-env run minference -- python -c "import minference; print(minference.__version__)"
 ```
 
+### Force FlashAttention to build locally
+
+The normal `flashattention` and `fastdms` profiles prefer a compatible wheel
+and compile only when necessary. If a wheel is unavailable or unsuitable, use
+the reviewed source-build option:
+
+```bash
+mtq-env plan flashattention --build-from-source
+mtq-env create flashattention --build-from-source --yes
+
+mtq-env plan fastdms --build-from-source
+mtq-env create fastdms --build-from-source --yes
+```
+
+This mode is opt-in. It disables binary installation for `flash-attn`, enables
+FlashAttention's own force-build setting, bypasses the shared package cache,
+and reinstalls FlashAttention so an existing environment cannot skip the local
+CUDA/C++ build. Profiles without a reviewed source-build path reject the flag.
+
 The default target is `.mtq/environments/<profile>/`, containing a generated
 `pyproject.toml`, `uv.lock`, and `.venv`. The manager refuses to overwrite a
 project without its ownership marker. It never installs GPU drivers, changes
@@ -87,3 +106,4 @@ accuracy still need validation for each deployment.
 - [[Optional Optimization Integrations]]
 - [Repository validation notes](https://github.com/aivrar/multi-turboquant/blob/main/docs/optimizations.md)
 - [Dependency-system request, issue #15](https://github.com/aivrar/multi-turboquant/issues/15)
+- [FlashAttention source-build request, issue #17](https://github.com/aivrar/multi-turboquant/issues/17)
