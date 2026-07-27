@@ -27,6 +27,7 @@
 - [[Godzilla KVarN Integration]]
 - [[Integration with vLLM]]
 - [[Optional Optimization Integrations]]
+- [[Isolated Add-on Environments]]
 - [[Using as a Library]]
 
 **Reference**

@@ -5,6 +5,25 @@ compression methods. They are disabled by default and are never imported,
 installed, executed, or monkeypatched merely because Multi-TurboQuant is
 installed.
 
+## Isolated dependency environments
+
+Installable third-party runtimes are managed separately by `mtq-env`. It plans
+and creates a dedicated locked `uv` project instead of changing the active
+Multi-TurboQuant environment:
+
+```bash
+mtq-env list
+mtq-env plan fastdms
+mtq-env plan minference
+mtq-env create minference --yes
+mtq-env check minference
+```
+
+Creation is always explicit, native builds are announced before they run, and
+blocked research projects report the reviewed reason without changing files.
+See [[Isolated Add-on Environments]] for the complete profile table and
+validated runtime versions.
+
 ## Compatibility planner
 
 The optimization planner checks the selected engine, operating system, compute
@@ -67,12 +86,13 @@ those require a dedicated, tested LMCache SERDE.
 
 | Project | Current treatment |
 |---|---|
-| LMCache | Experimental external vLLM launch-plan integration |
+| FlashAttention | Installable isolated CUDA profile |
+| LMCache | Installable isolated profile plus experimental external vLLM launch-plan integration |
 | Maru | Optional LMCache dependency; requires Python 3.12 and CXL `/dev/dax` |
-| MInference | Experimental manifest for model/version-specific vLLM prefill patches |
-| SageAttention | Experimental Python manifest; no maintained llama.cpp/vLLM connector |
+| MInference | Installable isolated native-kernel profile; model-specific sparse configuration remains external |
+| SageAttention | Installable isolated native-kernel profile; no maintained llama.cpp/vLLM connector |
 | Speculative Prefill | Experimental old-vLLM monkeypatch requiring a draft model |
-| FastDMS | Standalone DMS engine; not a vLLM plugin |
+| FastDMS | Installable isolated standalone DMS engine; not a vLLM plugin |
 | RocketKV | Research only; source license restricts derivatives to non-commercial research |
 | Lexico | Research only; WIP and requires per-model dictionaries |
 | AdaDecode | Blocked because the repository has no source license |
@@ -89,3 +109,4 @@ can erase the expected speed and memory gains.
 - [LMCache quickstart](https://docs.lmcache.ai/getting_started/quickstart.html)
 - [LMCache configuration](https://docs.lmcache.ai/api_reference/configurations.html)
 - [Issue #13](https://github.com/aivrar/multi-turboquant/issues/13)
+- [Issue #15](https://github.com/aivrar/multi-turboquant/issues/15)

@@ -17,6 +17,8 @@ multi_turboquant/
     catalog.py             Reviewed optional optimization descriptors
     planner.py             Dependency and conflict planning
     cli.py                 mtq-optimizations command
+    environments.py        Reviewed isolated dependency profiles and lifecycle
+    env_cli.py             mtq-env plan/create/check/run command
 
   methods/
     base.py                CompressionMethod ABC, CompressedKV, MethodInfo

@@ -1,0 +1,89 @@
+# Isolated Add-on Environments
+
+Optional inference runtimes often require mutually incompatible Python,
+PyTorch, CUDA, and native-build stacks. Multi-TurboQuant manages them with the
+separate `mtq-env` command instead of installing them into the core environment.
+
+## Safe workflow
+
+Start with the read-only commands:
+
+```bash
+mtq-env list
+mtq-env plan fastdms
+mtq-env plan minference --json
+```
+
+`plan` checks the operating system, compute backend, required build tools,
+Python request, and CUDA toolkit. It displays the exact top-level requirements
+and warnings without writing files or installing packages.
+
+On a compatible Linux CUDA host, creation requires explicit confirmation:
+
+```bash
+mtq-env create minference --yes
+mtq-env check minference
+mtq-env run minference -- python -c "import minference; print(minference.__version__)"
+```
+
+The default target is `.mtq/environments/<profile>/`, containing a generated
+`pyproject.toml`, `uv.lock`, and `.venv`. The manager refuses to overwrite a
+project without its ownership marker. It never installs GPU drivers, changes
+the system CUDA toolkit, or mutates the active Python environment.
+
+## Installable profiles
+
+| Profile | Locked runtime | Host requirement and validation |
+|---|---|---|
+| `flashattention` | PyTorch 2.7.1 CUDA 12.6 and FlashAttention 2 | Linux, CUDA 12.x, and `nvcc`; imports Torch and FlashAttention |
+| `fastdms` | FastDMS 0.2.x and PyTorch 2.7.1 CUDA 12.6 | Linux, CUDA 12.x, and `nvcc`; imports and exercises FastDMS plus FlashAttention |
+| `lmcache` | LMCache 0.5.2, PyTorch 2.11.0 CUDA 13.0, and OpenAI 2.46.0 | Linux CUDA; validates `lmcache.c_ops`, Torch CUDA, OpenAI, and the CLI |
+| `minference` | Official v0.1.6 source commit, Transformers 4.x, and PyTorch 2.7.1 CUDA 12.6 | Linux, Git, CUDA 12.x, and `nvcc`; builds and imports the native extension |
+| `sageattention` | Audited upstream commit and PyTorch 2.7.1 CUDA 12.6 | Linux, Git, CUDA 12.x, and `nvcc`; builds and imports SageAttention |
+
+Native builds can take several minutes. Parallelism is deliberately limited;
+MInference uses one build worker because its Torch/CUDA compilation is
+memory-intensive. Pinned Git profiles include static metadata so `uv` can
+resolve their legacy build scripts reproducibly.
+
+## Reviewed but blocked profiles
+
+`maru`, `speculative_prefill`, `rocketkv`, `lexico`, `adadecode`, and
+`resonance_yarn` remain visible in `mtq-env list`, but automatic installation is
+blocked. Their reasons include dedicated CXL hardware, legacy runtime pins,
+research-only licensing, missing model artifacts, absent source licensing, or
+the lack of a native serving-backend implementation. Planning them reports the
+reason and changes nothing.
+
+## Python and pyenv
+
+`uv` creates and locks each environment. `pyenv` is not an environment manager
+for these add-ons, but an interpreter installed by pyenv can be selected:
+
+```bash
+mtq-env plan minference --python /opt/pyenv/versions/3.11.9/bin/python
+mtq-env create minference --python /opt/pyenv/versions/3.11.9/bin/python --yes
+```
+
+Passing a plain version such as `--python 3.11` lets `uv` select or provision a
+matching interpreter.
+
+## Native validation record
+
+The installable profiles were validated under Ubuntu 24.04 in WSL2 on an RTX
+3090. FastDMS completed a short generation with a DMS-trained checkpoint;
+FlashAttention, SageAttention, and MInference executed real CUDA kernels;
+LMCache imported its compiled operations and rendered its CLI. MInference's
+compiled index operator ran successfully with MInference 0.1.6.0,
+Transformers 4.57.6, PyTorch 2.7.1+cu126, and Triton 3.3.1.
+
+These checks qualify the isolated packages and native operators. Model-specific
+checkpoints, sparse-head configurations, serving connectors, and workload
+accuracy still need validation for each deployment.
+
+## Related pages
+
+- [[Installation]]
+- [[Optional Optimization Integrations]]
+- [Repository validation notes](https://github.com/aivrar/multi-turboquant/blob/main/docs/optimizations.md)
+- [Dependency-system request, issue #15](https://github.com/aivrar/multi-turboquant/issues/15)

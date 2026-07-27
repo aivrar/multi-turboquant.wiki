@@ -17,8 +17,17 @@ Multi-TurboQuant reimplements algorithms from these repositories. All are MIT or
 | Godzilla + KVarN integration request and issue context | jawadala / issue #9 | Community contribution |
 | Context extension, Resonance RoPE review, UI scanner, and KVarN/TriAttention compatibility request | jawadala / issue #11 | Community contribution |
 | Modular optimization catalog, LMCache/Maru investigation, attention alternatives, and compatibility planning | jawadala / issue #13 | Community contribution |
+| Isolated dependency environments for FastDMS, FlashAttention, and other optional add-ons | jawadala / issue #15 | Community contribution |
 
-We reimplemented the Python-native algorithms in Python under a unified API. Godzilla/KVarN support is a command-generation and compatibility integration only; context-extension support is a llama.cpp command-generation and capability-scanning integration only. The optional optimization catalog does not vendor or automatically import the reviewed projects. Credit goes to the upstream authors for the technical work and to @jawadala for identifying the Godzilla/KVarN integration target in issue #9, the context-extension/UI scanner work in issue #11, and the modular optimization investigation in issue #13.
+We reimplemented the Python-native algorithms in Python under a unified API. Godzilla/KVarN support is a command-generation and compatibility integration only; context-extension support is a llama.cpp command-generation and capability-scanning integration only. The optional optimization catalog does not vendor or automatically import the reviewed projects.
+
+Thanks to [@jawadala](https://github.com/jawadala) for the sustained issue
+reports and feature suggestions covering the Godzilla/KVarN integration in
+issue #9, context-extension and UI scanner work in issue #11, the modular
+optimization investigation in issue #13, and isolated dependency handling in
+[issue #15](https://github.com/aivrar/multi-turboquant/issues/15). These reports
+provided practical direction when defining the integrations and their safety
+boundaries.
 
 ---
 

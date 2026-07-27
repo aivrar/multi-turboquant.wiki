@@ -10,8 +10,8 @@
 
 ```bash
 # Clone the repository
-git clone https://github.com/rookiemann/multi-turboquant
-cd portable-turboquant-server
+git clone https://github.com/aivrar/multi-turboquant
+cd multi-turboquant
 
 # Core install (PyTorch only)
 pip install -e .
@@ -22,6 +22,34 @@ pip install -e ".[calibration]"
 # Full install (all optional dependencies)
 pip install -e ".[all]"
 ```
+
+The core extras do not install the separately managed inference add-ons. Those
+projects have conflicting Python, PyTorch, CUDA, and native-build requirements,
+so they use isolated environments instead.
+
+### Install an optional add-on
+
+Install `uv`, then inspect a profile before creating anything:
+
+```bash
+python -m pip install uv
+mtq-env list
+mtq-env plan minference
+```
+
+`plan` is read-only. On a compatible Linux CUDA host, create and validate the
+selected environment explicitly:
+
+```bash
+mtq-env create minference --yes
+mtq-env check minference
+```
+
+Each profile gets a separate locked project and `.venv` under
+`.mtq/environments/<profile>/`. `pyenv` is optional; pass one of its interpreter
+paths with `--python /path/to/python` when desired. See
+[[Isolated Add-on Environments]] for profiles, safety rules, and native
+validation results.
 
 ### Build llama.cpp (GPU inference)
 

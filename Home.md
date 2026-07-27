@@ -9,6 +9,7 @@
 - [[Installation]] — pip install and setup
 - [[Quick Start]] — first compression in 4 lines
 - [[Web Dashboard]] — browser UI, no code needed
+- [[Isolated Add-on Environments]] - safely install FastDMS, FlashAttention, LMCache, MInference, and SageAttention
 
 ## Understanding the Methods
 
@@ -37,6 +38,7 @@
 - [[Godzilla KVarN Integration]] - KVarN profile, DFlash flags, validation rules
 - [[Integration with vLLM]] — monkeypatch, dtypes
 - [[Optional Optimization Integrations]] - plugin manifests, compatibility planning, LMCache
+- [[Isolated Add-on Environments]] - reviewed, locked dependency profiles for optional runtimes
 - [[Using as a Library]] — drop into your own app
 
 ## Reference
