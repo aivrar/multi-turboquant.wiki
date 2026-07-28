@@ -82,6 +82,11 @@ validation imports. `uv` builds the checkout non-editably by default and
 resolves its dependencies inside that isolated environment. Arbitrary folders
 and blocked profiles are rejected before creation.
 
+A local checkout changes package origin, not its Python, PyTorch, or CUDA ABI.
+It therefore cannot resolve an incompatible `nvcc` major by itself. Both the
+planner and dashboard display this explicitly and direct the operator to a
+matching side-by-side toolkit.
+
 The Setup view exposes the same flow. A recognized FlashAttention, FastDMS,
 LMCache, MInference, or SageAttention checkout has an action that fills the
 matching profile and source path; creation still requires confirmation.
@@ -153,3 +158,4 @@ accuracy still need validation for each deployment.
 - [Local UI workspace request, issue #19](https://github.com/aivrar/multi-turboquant/issues/19)
 - [CUDA toolkit and profile-boundary report, issue #23](https://github.com/aivrar/multi-turboquant/issues/23)
 - [Local source and Godzilla setup request, issue #25](https://github.com/aivrar/multi-turboquant/issues/25)
+- [Local-source and Godzilla follow-up, issue #27](https://github.com/aivrar/multi-turboquant/issues/27)

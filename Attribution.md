@@ -22,6 +22,7 @@ Multi-TurboQuant reimplements algorithms from these repositories. All are MIT or
 | Local UI workspace, persistent defaults, model/add-on discovery, and recent option exposure | jawadala / issue #19 | Community contribution |
 | Side-by-side CUDA toolkit selection and clearer dependency/Godzilla calibration boundaries | jawadala / issue #23 | Community contribution |
 | Local checkout dependency builds and Godzilla source/setup recognition | jawadala / issue #25 | Community contribution |
+| Cancelled-request report and local-source/Godzilla workflow validation | jawadala / issue #27 | Community contribution |
 
 We reimplemented the Python-native algorithms in Python under a unified API. Godzilla/KVarN support is a command-generation, source-inspection, and preparation-workflow integration; context-extension support is a llama.cpp command-generation and capability-scanning integration only. The optional optimization catalog does not vendor or automatically import the reviewed projects.
 
@@ -37,9 +38,11 @@ consolidated quick-run and setup workspace in
 toolkit/profile report in
 [issue #23](https://github.com/aivrar/multi-turboquant/issues/23), and the local
 source and Godzilla setup workflow in
-[issue #25](https://github.com/aivrar/multi-turboquant/issues/25). These reports
+[issue #25](https://github.com/aivrar/multi-turboquant/issues/25), followed by
+the runtime and setup validation report in
+[issue #27](https://github.com/aivrar/multi-turboquant/issues/27). These reports
 provided practical direction when defining the integrations, operator workflow,
-and safety boundaries.
+diagnostics, and safety boundaries.
 
 ---
 

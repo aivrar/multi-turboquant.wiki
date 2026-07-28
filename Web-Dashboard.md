@@ -40,14 +40,19 @@ Patched Godzilla TriAttention expects a model-specific binary
 calibrator from the matching Hugging Face checkpoint; a GGUF alone does not
 contain the required pre-RoPE query statistics. Multi-TurboQuant's Python
 `.pt` calibration output is a different format and is not presented as a
-Godzilla stats file.
+Godzilla stats file. Current Godzilla policy treats TriAttention as
+experimental, opt-in, and manually calibrated.
 
 The Setup view can plan and run Godzilla's own
 `scripts/ensure-triattention.ps1` entry point. It requires a recognized
 checkout, a GGUF inside the saved model root, a calibration Python executable,
-and a compatible calibrator. The exact Hugging Face source model can be entered
-or left to Godzilla's resolver when that script is present. The plan warns that
-the source checkpoint may be downloaded and loaded. KVarN needs no calibration.
+and a compatible calibrator unless the output already exists. The current
+checkout does not bundle `calibrate-triattention.py`, so the UI reports the
+missing prerequisite rather than inventing model statistics. A future bundled
+script is selected automatically. The exact Hugging Face source model can be
+entered or left to Godzilla's resolver when that script is present. The plan
+warns that the source checkpoint may be downloaded and loaded. Existing stats
+are reused without the calibration toolchain. KVarN needs no calibration.
 
 The model library recognizes `.gguf`, `.safetensors`, `.bin`, `.pt`, and `.pth`
 files, plus Transformers directories with `config.json` and weights. It does
@@ -66,19 +71,24 @@ The setup view stores and scans:
 - configured add-on/source roots;
 - an optional FlashAttention source checkout.
 
-Scans stay inside these configured roots, have depth and result limits, do not
-follow directory symlinks, and never import or execute discovered code. The UI
-recognizes FlashAttention, FastDMS, LMCache, MInference, SageAttention, and
-Godzilla/llama.cpp source folders. Python add-ons expose a local-source action
-only when the checkout matches the reviewed profile markers. Godzilla
-inspection reports KVarN/TriAttention features, preparation and resolver
-scripts, and known `llama-server` build locations without executing the source.
+Scans run at startup and shortly after the root list changes. They stay inside
+configured roots, have depth and result limits, report the resolved roots and
+directory count, do not follow directory symlinks, and never import or execute
+discovered code. The UI recognizes FlashAttention, FastDMS, LMCache,
+MInference, SageAttention, and Godzilla/llama.cpp source folders. Renamed
+Godzilla checkouts are recognized by `scripts/godzilla-paths.ps1`. Python
+add-ons expose a local-source action only when the checkout matches the
+reviewed profile markers. Godzilla inspection reports KVarN/TriAttention
+features, preparation/resolver scripts, bundled-calibrator status, and known
+`llama-server` build locations without executing the source.
 
 Dependency profile status comes from the same reviewed profiles used by
 `mtq-env`. Creation runs in a background job and requires the explicit
 downloads/builds confirmation. A local source build is available only when the
 selected profile declares a reviewed source-build path. Blocked profiles are
 shown as informational entries without an automatic Create action.
+A local checkout changes package origin only; it does not change the profile's
+PyTorch/CUDA ABI, and the UI displays that constraint with any toolkit error.
 
 Godzilla TriAttention preparation is a separate confirmed background job. The
 checkout must be inside a saved add-on root, the model must be inside the saved

@@ -72,17 +72,25 @@ llama-server --model /opt/models/model.gguf \
 ## Source Setup and TriAttention
 
 Add the parent of a `godzilla-llama.cpp` checkout to the dashboard's saved
-add-on roots and scan it. A valid tree can populate the Godzilla setup and, if
-found, the Quick Run binary path. Multi-TurboQuant reports the fork's source
-markers and features but does not configure or build the CMake project.
+add-on roots. The dashboard scans automatically at startup and after root
+changes, reports its depth and directory count, and recognizes renamed
+checkouts by `scripts/godzilla-paths.ps1`. A valid tree can populate the
+Godzilla setup and, if found, the Quick Run binary path. Multi-TurboQuant
+reports the fork's source markers and features but does not configure or build
+the CMake project.
 
 TriAttention is model-specific. The preparation plan requires the checkout's
 `scripts/ensure-triattention.ps1`, a GGUF from the saved model root, a Python
 environment with the calibrator dependencies, and a compatible
-`calibrate-triattention.py`. Provide the exact Hugging Face source model when
-metadata resolution is unavailable or ambiguous. Preparation can download and
-load that checkpoint, runs only after confirmation, and verifies the resulting
-binary `.triattention` file.
+`calibrate-triattention.py` unless the expected output already exists. The
+current Godzilla checkout does not bundle that script, and its lab policy
+treats TriAttention as experimental, opt-in, and manually calibrated.
+Multi-TurboQuant will select a future bundled script automatically but does not
+synthesize unverified statistics. Provide the exact Hugging Face source model
+when metadata resolution is unavailable or ambiguous. Preparation can download
+and load that checkpoint, runs only after confirmation, and verifies the
+resulting binary `.triattention` file. An existing output is reused without
+requiring Python, a calibrator, or PowerShell.
 
 KVarN is different: it is selected as the target K/V cache type at launch and
 does not have a calibration artifact. Multi-TurboQuant cannot universally
@@ -103,6 +111,7 @@ model mapping, and architecture-specific instrumentation are not guaranteed.
 - `pytest -q tests --ignore=tests/test_gpu.py`
 - `pytest -q tests`
 - Local UI/API smoke test for KVarN + DFlash command generation
+- Current upstream Godzilla checkout scan, including missing-calibrator reporting
 
 The remaining runtime validation is to run the generated command against a real Godzilla llama.cpp binary with compatible target and DFlash draft GGUF files.
 
@@ -111,6 +120,8 @@ The remaining runtime validation is to run the generated command against a real 
 - `@jawadala` suggested the Godzilla + KVarN integration in issue #9.
 - `@jawadala` suggested the local source-folder and automatic Godzilla setup
   workflow in issue #25.
+- `@jawadala` reported the cancelled-request traceback, scan failure, CUDA
+  confusion, and missing upstream calibrator in issue #27.
 - `atomicmilkshake/godzilla-llama.cpp` provides the Godzilla llama.cpp profile surface, KVarN aliases, DFlash flags, and fork behavior this integration targets.
 - `Anbeeld/beellama.cpp` is part of the BeeLlama/DFlash lineage behind the Godzilla fork.
 - `huawei-csl/KVarN` provides the KVarN research and reference implementation.

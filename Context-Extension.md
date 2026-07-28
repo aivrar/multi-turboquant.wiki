@@ -99,10 +99,14 @@ guardrail in command generation, compatibility checks, and UI warnings.
 Godzilla calibration is a separate per-model offline step. A compatible Python
 calibrator must read the matching Hugging Face checkpoint and emit Godzilla's
 binary `.triattention` format. A GGUF alone cannot provide the required
-pre-RoPE query statistics, so reliable batch calibration needs an explicit
-GGUF-to-source-model mapping plus architecture support in the calibrator.
-Multi-TurboQuant's `mtq-triattention-stats` command emits Python/vLLM `.pt`
-data and is not interchangeable with that runtime file.
+pre-RoPE query statistics. Current Godzilla policy treats TriAttention as
+experimental and manually calibrated, and the checkout does not bundle the
+documented `calibrate-triattention.py`. The older llama-cpp-turboquant
+documentation also points to a script and native calibration flags that are
+absent from its current code. Multi-TurboQuant therefore reuses an existing
+file or requires a separately validated compatible calibrator; it does not
+invent model statistics. Its `mtq-triattention-stats` command emits
+Python/vLLM `.pt` data and is not interchangeable with that runtime file.
 
 ## Sources
 
