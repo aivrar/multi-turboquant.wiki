@@ -8,7 +8,7 @@
 
 - [[Installation]] — pip install and setup
 - [[Quick Start]] — first compression in 4 lines
-- [[Web Dashboard]] — browser UI, no code needed
+- [[Local UI Workspace|Web Dashboard]] — persistent quick-run and advanced setup UI
 - [[Isolated Add-on Environments]] - safely install FastDMS, FlashAttention, LMCache, MInference, and SageAttention
 
 ## Understanding the Methods

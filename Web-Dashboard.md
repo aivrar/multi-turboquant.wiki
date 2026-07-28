@@ -1,26 +1,91 @@
-# Web Dashboard
+# Local UI Workspace
 
-The included `run_ui.py` provides a browser-based dashboard for exploring the library without writing code.
+`run_ui.py` is a persistent localhost workspace for Multi-TurboQuant. Its
+embedded frontend uses the Python standard-library HTTP server, so there is no
+npm install or frontend build step.
 
-### Starting the dashboard
+## Start the UI
 
 ```bash
 python run_ui.py
 ```
 
-Opens `http://localhost:9092` in your browser automatically. Use `--port 8080` for a different port, or `--no-browser` to suppress auto-open.
+It opens `http://localhost:9092` automatically and binds the server to
+`127.0.0.1`. Useful alternatives are:
 
-### What the dashboard shows
+```bash
+python run_ui.py --port 8080
+python run_ui.py --no-browser
+python run_ui.py --settings-file ./private/ui-settings.json
+python run_ui.py --read-only
+```
 
-- **Hardware panel**: Auto-detected GPUs with VRAM, vendor, compute backend
-- **Methods table**: Python-native methods plus backend aliases with bits, ratios, calibration requirements
-- **Presets list**: All 19 named presets
-- **Capacity planner**: Enter model size, agents, context -- get instant feasibility report
-- **Benchmark runner**: Run encode/decode on all methods (CPU or GPU), see cosine similarity and timing
-- **Command generator**: Pick K/V methods, llama.cpp profile, model path, context, and optional DFlash settings -- get the exact llama.cpp command to copy-paste
+`--read-only` retains planning, benchmarking, command generation, and discovery
+while disabling settings writes, dependency creation, and model process
+controls.
 
-### How it works
+## Quick Run
 
-The dashboard is a single Python file using stdlib `http.server`. No Flask, no npm, no build step. The HTML/CSS/JS is embedded in the Python file. It calls the same `multi_turboquant` API functions that your code would call -- `detect_gpus()`, `plan_agents()`, `get_method()`, etc.
+Quick Run groups together the controls changed during normal experimentation:
 
-The dashboard does not run models or serve inference. It is a configuration and planning tool.
+- detected hardware, compression methods, presets, capacity planning, and
+  synthetic benchmarks;
+- llama.cpp binary capability scanning;
+- K/V cache quantization and Godzilla KVarN/DFlash options;
+- CUDA weight-sharing and RoPE/YaRN context-extension options;
+- model selection, command preview, and managed `llama-server` start/stop/logs.
+
+The model library recognizes `.gguf`, `.safetensors`, `.bin`, `.pt`, and `.pth`
+files, plus Transformers directories with `config.json` and weights. It does
+not load model data during discovery. Managed launching is intentionally
+limited to an existing `.gguf` file inside the saved model root. It launches
+the generated argument array without a shell and owns at most one
+`llama-server` process.
+
+## Setup & Add-ons
+
+The setup view stores and scans:
+
+- the default model folder;
+- the isolated environment root;
+- configured add-on/source roots;
+- an optional FlashAttention source checkout.
+
+Scans stay inside these configured roots, have depth and result limits, do not
+follow directory symlinks, and never import or execute discovered code. The UI
+recognizes FlashAttention, FastDMS, LMCache, MInference, SageAttention, and
+llama.cpp source folders. FlashAttention inspection checks its expected source
+markers and reports version and Git remote metadata when available.
+
+Dependency profile status comes from the same reviewed profiles used by
+`mtq-env`. Creation runs in a background job and requires the explicit
+downloads/builds confirmation. A local source build is available only when the
+selected profile declares a reviewed source-build path.
+
+## Remembered settings
+
+The default settings document is:
+
+```text
+~/.multi-turboquant/ui-settings.json
+```
+
+It remembers workspace paths, normal form values, and the active view. Writes
+use atomic replacement. The setup view can export or import the versioned JSON
+document and can reset UI defaults without deleting models, source checkouts,
+or environments.
+
+## Local security boundary
+
+This is a local operator tool, not a remotely exposed service. It binds only to
+`127.0.0.1`, rejects wildcard cross-origin access, caps request bodies, and
+sends a restrictive content security policy. Do not place it behind a public
+proxy without adding authentication and a production HTTP boundary.
+
+## Related pages
+
+- [[Installation]]
+- [[Context Extension]]
+- [[Godzilla KVarN Integration]]
+- [[Isolated Add-on Environments]]
+- [UI changes request, issue #19](https://github.com/aivrar/multi-turboquant/issues/19)

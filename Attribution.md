@@ -19,6 +19,7 @@ Multi-TurboQuant reimplements algorithms from these repositories. All are MIT or
 | Modular optimization catalog, LMCache/Maru investigation, attention alternatives, and compatibility planning | jawadala / issue #13 | Community contribution |
 | Isolated dependency environments for FastDMS, FlashAttention, and other optional add-ons | jawadala / issue #15 | Community contribution |
 | Explicit local source builds for projects that depend on FlashAttention | jawadala / issue #17 | Community contribution |
+| Local UI workspace, persistent defaults, model/add-on discovery, and recent option exposure | jawadala / issue #19 | Community contribution |
 
 We reimplemented the Python-native algorithms in Python under a unified API. Godzilla/KVarN support is a command-generation and compatibility integration only; context-extension support is a llama.cpp command-generation and capability-scanning integration only. The optional optimization catalog does not vendor or automatically import the reviewed projects.
 
@@ -28,9 +29,11 @@ issue #9, context-extension and UI scanner work in issue #11, the modular
 optimization investigation in issue #13, and isolated dependency handling in
 [issue #15](https://github.com/aivrar/multi-turboquant/issues/15), followed by
 the FlashAttention source-build option in
-[issue #17](https://github.com/aivrar/multi-turboquant/issues/17). These reports
-provided practical direction when defining the integrations and their safety
-boundaries.
+[issue #17](https://github.com/aivrar/multi-turboquant/issues/17), and the
+consolidated quick-run and setup workspace in
+[issue #19](https://github.com/aivrar/multi-turboquant/issues/19). These reports
+provided practical direction when defining the integrations, operator workflow,
+and safety boundaries.
 
 ---
 

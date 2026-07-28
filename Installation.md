@@ -51,6 +51,12 @@ paths with `--python /path/to/python` when desired. See
 [[Isolated Add-on Environments]] for profiles, safety rules, and native
 validation results.
 
+The same reviewed profiles are available in the local UI under **Setup &
+Add-ons**. Start it with `python run_ui.py`; dependency creation remains opt-in
+and requires the UI's downloads/builds confirmation. See
+[[Local UI Workspace|Web Dashboard]] for persistent paths, folder scanning,
+and read-only mode.
+
 ### Build llama.cpp (GPU inference)
 
 The library generates configuration for llama.cpp, but you need to build the binary separately:

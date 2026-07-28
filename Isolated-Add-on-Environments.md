@@ -18,6 +18,11 @@ mtq-env plan minference --json
 Python request, and CUDA toolkit. It displays the exact top-level requirements
 and warnings without writing files or installing packages.
 
+The **Setup & Add-ons** view in `run_ui.py` exposes the same profile planning
+and status information. It can create a profile as a background job only after
+the downloads/builds confirmation is checked; `--read-only` disables that
+control entirely.
+
 On a compatible Linux CUDA host, creation requires explicit confirmation:
 
 ```bash
@@ -103,7 +108,9 @@ accuracy still need validation for each deployment.
 ## Related pages
 
 - [[Installation]]
+- [[Local UI Workspace|Web Dashboard]]
 - [[Optional Optimization Integrations]]
 - [Repository validation notes](https://github.com/aivrar/multi-turboquant/blob/main/docs/optimizations.md)
 - [Dependency-system request, issue #15](https://github.com/aivrar/multi-turboquant/issues/15)
 - [FlashAttention source-build request, issue #17](https://github.com/aivrar/multi-turboquant/issues/17)
+- [Local UI workspace request, issue #19](https://github.com/aivrar/multi-turboquant/issues/19)

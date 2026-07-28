@@ -2,7 +2,7 @@
 - [[Home]]
 - [[Installation]]
 - [[Quick Start]]
-- [[Web Dashboard]]
+- [[Local UI Workspace|Web Dashboard]]
 
 **Methods**
 - [[What Is Multi-TurboQuant]]
