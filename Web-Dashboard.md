@@ -36,23 +36,23 @@ Quick Run groups together the controls changed during normal experimentation:
 - model selection, command preview, and managed `llama-server` start/stop/logs.
 
 Patched Godzilla TriAttention expects a model-specific binary
-`.triattention` file. That file is generated offline by a compatible Python
-calibrator from the matching Hugging Face checkpoint; a GGUF alone does not
-contain the required pre-RoPE query statistics. Multi-TurboQuant's Python
-`.pt` calibration output is a different format and is not presented as a
-Godzilla stats file. Current Godzilla policy treats TriAttention as
-experimental, opt-in, and manually calibrated.
+`.triattention` file. The default **Official Python** mode runs the official
+WeianMao `scripts/calibrate.py`, retains its `.pt` output, converts it to
+Godzilla v1, and reads the final artifact back before reporting success. A GGUF
+alone does not contain the required pre-RoPE query statistics.
 
-The Setup view can plan and run Godzilla's own
-`scripts/ensure-triattention.ps1` entry point. It requires a recognized
-checkout, a GGUF inside the saved model root, a calibration Python executable,
-and a compatible calibrator unless the output already exists. The current
-checkout does not bundle `calibrate-triattention.py`, so the UI reports the
-missing prerequisite rather than inventing model statistics. A future bundled
-script is selected automatically. The exact Hugging Face source model can be
-entered or left to Godzilla's resolver when that script is present. The plan
-warns that the source checkpoint may be downloaded and loaded. Existing stats
-are reused without the calibration toolchain. KVarN needs no calibration.
+The plan requires a recognized Godzilla checkout, a GGUF inside the saved model
+root, the official calibrator, a non-empty text file, the exact Hugging Face
+model, and a calibration Python executable. It does not use `llama-cli`; the
+current Godzilla binary has no implemented native calibration command. The
+older checkout-owned script mode remains available for compatible trees. The
+official script can download model data and uses `trust_remote_code=True`, so
+the job requires confirmation. Existing stats are reused only after strict v1
+validation. See [[TriAttention Calibration]]. KVarN needs no calibration.
+
+CUDA weight-share fields now include inline explanations for `LD_PRELOAD`,
+allocation size/tolerance, IPC naming, worker wait time, suppression, and
+tracing. See [[CUDA Weight Sharing]] for the safe discovery and launch sequence.
 
 The model library recognizes `.gguf`, `.safetensors`, `.bin`, `.pt`, and `.pth`
 files, plus Transformers directories with `config.json` and weights. It does
@@ -75,12 +75,14 @@ Scans run at startup and shortly after the root list changes. They stay inside
 configured roots, have depth and result limits, report the resolved roots and
 directory count, do not follow directory symlinks, and never import or execute
 discovered code. The UI recognizes FlashAttention, FastDMS, LMCache,
-MInference, SageAttention, and Godzilla/llama.cpp source folders. Renamed
+MInference, SageAttention, official TriAttention, and Godzilla/llama.cpp source
+folders. Renamed
 Godzilla checkouts are recognized by `scripts/godzilla-paths.ps1`. Python
 add-ons expose a local-source action only when the checkout matches the
 reviewed profile markers. Godzilla inspection reports KVarN/TriAttention
 features, preparation/resolver scripts, bundled-calibrator status, and known
-`llama-server` build locations without executing the source.
+`llama-server` build locations without executing the source. Official
+TriAttention inspection validates and can select `scripts/calibrate.py`.
 
 Dependency profile status comes from the same reviewed profiles used by
 `mtq-env`. Creation runs in a background job and requires the explicit
@@ -122,7 +124,10 @@ proxy without adding authentication and a production HTTP boundary.
 - [[Installation]]
 - [[Context Extension]]
 - [[Godzilla KVarN Integration]]
+- [[TriAttention Calibration]]
+- [[CUDA Weight Sharing]]
 - [[Isolated Add-on Environments]]
 - [UI changes request, issue #19](https://github.com/aivrar/multi-turboquant/issues/19)
 - [CUDA toolkit and profile-boundary report, issue #23](https://github.com/aivrar/multi-turboquant/issues/23)
 - [Local source and Godzilla setup request, issue #25](https://github.com/aivrar/multi-turboquant/issues/25)
+- [TriAttention calibration and weight-share request, issue #29](https://github.com/aivrar/multi-turboquant/issues/29)

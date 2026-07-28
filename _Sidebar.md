@@ -25,6 +25,8 @@
 - [[Integration with llama.cpp]]
 - [[Context Extension]]
 - [[Godzilla KVarN Integration]]
+- [[TriAttention Calibration]]
+- [[CUDA Weight Sharing]]
 - [[Integration with vLLM]]
 - [[Optional Optimization Integrations]]
 - [[Isolated Add-on Environments]]

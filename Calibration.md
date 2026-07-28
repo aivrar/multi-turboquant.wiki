@@ -8,7 +8,8 @@
 | TCQ (turbo2_tcq/turbo3_tcq) | `turboquant_kv.json` | Same as TurboQuant |
 | IsoQuant (iso3/iso4) | **None** | Parameters are baked into the algorithm |
 | PlanarQuant (planar3/planar4) | **None** | Parameters are baked into the algorithm |
-| TriAttention | `triattention_stats.pt` | Frequency analysis from model forward passes |
+| TriAttention (Python/vLLM) | `triattention_stats.pt` | Multi-TurboQuant frequency analysis |
+| TriAttention (Godzilla) | `.triattention` | Official WeianMao `.pt` calibration plus validated Godzilla v1 conversion |
 
 ### Generating TurboQuant calibration
 
@@ -55,3 +56,7 @@ By convention, calibration files are stored alongside the model:
 ```
 
 For GGUF models, the calibration file goes in the same directory as the GGUF file.
+
+Godzilla's format and Multi-TurboQuant's Python/vLLM stats schema are different.
+See [[TriAttention Calibration]] for the official no-`llama-cli` workflow,
+conversion command, validation rules, and trust boundary.

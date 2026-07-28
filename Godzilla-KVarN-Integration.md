@@ -14,8 +14,10 @@ Issue #9 requested a special integration with `atomicmilkshake/godzilla-llama.cp
 - Web dashboard/API support and three presets: `godzilla_kvarn4`, `godzilla_kvarn2_max`, and `godzilla_kvarn8_quality`.
 - Read-only checkout inspection for KVarN/TriAttention features, preparation
   scripts, and existing `llama-server` builds.
-- A bounded, confirmed background workflow around Godzilla's own
-  `ensure-triattention.ps1` preparation script.
+- A bounded, confirmed official TriAttention Python calibration, Godzilla v1
+  conversion, and strict artifact-validation workflow.
+- The older `ensure-triattention.ps1` workflow as an explicit fallback for
+  compatible Godzilla checkouts.
 
 ## Why It Is a Profile
 
@@ -79,23 +81,25 @@ Godzilla setup and, if found, the Quick Run binary path. Multi-TurboQuant
 reports the fork's source markers and features but does not configure or build
 the CMake project.
 
-TriAttention is model-specific. The preparation plan requires the checkout's
-`scripts/ensure-triattention.ps1`, a GGUF from the saved model root, a Python
-environment with the calibrator dependencies, and a compatible
-`calibrate-triattention.py` unless the expected output already exists. The
-current Godzilla checkout does not bundle that script, and its lab policy
-treats TriAttention as experimental, opt-in, and manually calibrated.
-Multi-TurboQuant will select a future bundled script automatically but does not
-synthesize unverified statistics. Provide the exact Hugging Face source model
-when metadata resolution is unavailable or ambiguous. Preparation can download
-and load that checkpoint, runs only after confirmation, and verifies the
-resulting binary `.triattention` file. An existing output is reused without
-requiring Python, a calibrator, or PowerShell.
+TriAttention is model-specific. The default **Official Python** plan requires
+the official WeianMao `scripts/calibrate.py`, a coherent text file, the exact
+Hugging Face source model, a GGUF from the saved model root, and a Python
+environment with PyTorch and Transformers. It runs the official calibrator,
+retains the `.pt` payload, converts it to Godzilla v1, writes atomically, and
+reads the result back with strict metadata, vector, index, and file-size checks.
+
+This path does not use `llama-cli`; the current Godzilla binary has no
+implemented native calibration command. **Godzilla checkout script** retains
+the older `scripts/ensure-triattention.ps1` workflow for compatible trees.
+Preparation can download and load the checkpoint and the official script uses
+`trust_remote_code=True`, so it runs only after explicit confirmation. Existing
+output is reused only after the same strict Godzilla v1 validation.
 
 KVarN is different: it is selected as the target K/V cache type at launch and
 does not have a calibration artifact. Multi-TurboQuant cannot universally
 calibrate an arbitrary GGUF because the needed pre-RoPE statistics, source
 model mapping, and architecture-specific instrumentation are not guaranteed.
+See [[TriAttention Calibration]] for commands and detailed setup.
 
 ## Presets
 
@@ -121,7 +125,9 @@ The remaining runtime validation is to run the generated command against a real 
 - `@jawadala` suggested the local source-folder and automatic Godzilla setup
   workflow in issue #25.
 - `@jawadala` reported the cancelled-request traceback, scan failure, CUDA
-  confusion, and missing upstream calibrator in issue #27.
+  confusion, and missing Godzilla-bundled calibrator in issue #27.
+- `@jawadala` identified the official TriAttention calibrator and requested the
+  no-`llama-cli` workflow and CUDA weight-share explanations in issue #29.
 - `atomicmilkshake/godzilla-llama.cpp` provides the Godzilla llama.cpp profile surface, KVarN aliases, DFlash flags, and fork behavior this integration targets.
 - `Anbeeld/beellama.cpp` is part of the BeeLlama/DFlash lineage behind the Godzilla fork.
 - `huawei-csl/KVarN` provides the KVarN research and reference implementation.

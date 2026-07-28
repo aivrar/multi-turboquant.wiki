@@ -40,6 +40,15 @@ Use `fork_profile="godzilla"` for `atomicmilkshake/godzilla-llama.cpp`. KVarN ca
 
 See [[Godzilla KVarN Integration]] for the full usage example, validation rules, and credits.
 
+Patched Godzilla TriAttention needs a model-specific `.triattention` artifact.
+See [[TriAttention Calibration]] for the official Python calibration and
+conversion commands. The current binary does not expose a native `llama-cli`
+calibration command.
+
+For Linux/CUDA multi-process model-weight sharing, see [[CUDA Weight Sharing]].
+Multi-TurboQuant constructs the external helper's environment prefix; it does
+not vendor the preload library or share KV caches.
+
 ### Context extension
 
 Use `LlamaCppContextExtensionConfig` to generate llama.cpp startup flags for
