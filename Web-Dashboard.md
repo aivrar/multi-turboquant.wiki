@@ -21,8 +21,8 @@ python run_ui.py --read-only
 ```
 
 `--read-only` retains planning, benchmarking, command generation, and discovery
-while disabling settings writes, dependency creation, and model process
-controls.
+while disabling settings writes, dependency creation, Godzilla preparation,
+and model process controls.
 
 ## Quick Run
 
@@ -41,6 +41,13 @@ calibrator from the matching Hugging Face checkpoint; a GGUF alone does not
 contain the required pre-RoPE query statistics. Multi-TurboQuant's Python
 `.pt` calibration output is a different format and is not presented as a
 Godzilla stats file.
+
+The Setup view can plan and run Godzilla's own
+`scripts/ensure-triattention.ps1` entry point. It requires a recognized
+checkout, a GGUF inside the saved model root, a calibration Python executable,
+and a compatible calibrator. The exact Hugging Face source model can be entered
+or left to Godzilla's resolver when that script is present. The plan warns that
+the source checkpoint may be downloaded and loaded. KVarN needs no calibration.
 
 The model library recognizes `.gguf`, `.safetensors`, `.bin`, `.pt`, and `.pth`
 files, plus Transformers directories with `config.json` and weights. It does
@@ -62,14 +69,22 @@ The setup view stores and scans:
 Scans stay inside these configured roots, have depth and result limits, do not
 follow directory symlinks, and never import or execute discovered code. The UI
 recognizes FlashAttention, FastDMS, LMCache, MInference, SageAttention, and
-llama.cpp source folders. FlashAttention inspection checks its expected source
-markers and reports version and Git remote metadata when available.
+Godzilla/llama.cpp source folders. Python add-ons expose a local-source action
+only when the checkout matches the reviewed profile markers. Godzilla
+inspection reports KVarN/TriAttention features, preparation and resolver
+scripts, and known `llama-server` build locations without executing the source.
 
 Dependency profile status comes from the same reviewed profiles used by
 `mtq-env`. Creation runs in a background job and requires the explicit
 downloads/builds confirmation. A local source build is available only when the
 selected profile declares a reviewed source-build path. Blocked profiles are
 shown as informational entries without an automatic Create action.
+
+Godzilla TriAttention preparation is a separate confirmed background job. The
+checkout must be inside a saved add-on root, the model must be inside the saved
+model root, and custom outputs are limited to the checkout or model folder.
+Multi-TurboQuant does not automatically configure or compile Godzilla's CMake
+project.
 
 ## Remembered settings
 
@@ -100,3 +115,4 @@ proxy without adding authentication and a production HTTP boundary.
 - [[Isolated Add-on Environments]]
 - [UI changes request, issue #19](https://github.com/aivrar/multi-turboquant/issues/19)
 - [CUDA toolkit and profile-boundary report, issue #23](https://github.com/aivrar/multi-turboquant/issues/23)
+- [Local source and Godzilla setup request, issue #25](https://github.com/aivrar/multi-turboquant/issues/25)

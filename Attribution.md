@@ -21,8 +21,9 @@ Multi-TurboQuant reimplements algorithms from these repositories. All are MIT or
 | Explicit local source builds for projects that depend on FlashAttention | jawadala / issue #17 | Community contribution |
 | Local UI workspace, persistent defaults, model/add-on discovery, and recent option exposure | jawadala / issue #19 | Community contribution |
 | Side-by-side CUDA toolkit selection and clearer dependency/Godzilla calibration boundaries | jawadala / issue #23 | Community contribution |
+| Local checkout dependency builds and Godzilla source/setup recognition | jawadala / issue #25 | Community contribution |
 
-We reimplemented the Python-native algorithms in Python under a unified API. Godzilla/KVarN support is a command-generation and compatibility integration only; context-extension support is a llama.cpp command-generation and capability-scanning integration only. The optional optimization catalog does not vendor or automatically import the reviewed projects.
+We reimplemented the Python-native algorithms in Python under a unified API. Godzilla/KVarN support is a command-generation, source-inspection, and preparation-workflow integration; context-extension support is a llama.cpp command-generation and capability-scanning integration only. The optional optimization catalog does not vendor or automatically import the reviewed projects.
 
 Thanks to [@jawadala](https://github.com/jawadala) for the sustained issue
 reports and feature suggestions covering the Godzilla/KVarN integration in
@@ -34,7 +35,9 @@ the FlashAttention source-build option in
 consolidated quick-run and setup workspace in
 [issue #19](https://github.com/aivrar/multi-turboquant/issues/19), and the CUDA
 toolkit/profile report in
-[issue #23](https://github.com/aivrar/multi-turboquant/issues/23). These reports
+[issue #23](https://github.com/aivrar/multi-turboquant/issues/23), and the local
+source and Godzilla setup workflow in
+[issue #25](https://github.com/aivrar/multi-turboquant/issues/25). These reports
 provided practical direction when defining the integrations, operator workflow,
 and safety boundaries.
 

@@ -65,6 +65,27 @@ FlashAttention's own force-build setting, bypasses the shared package cache,
 and reinstalls FlashAttention so an existing environment cannot skip the local
 CUDA/C++ build. Profiles without a reviewed source-build path reject the flag.
 
+### Build a reviewed package from an existing checkout
+
+The five installable profiles can instead use their primary package from a
+local source folder you already have:
+
+```bash
+mtq-env plan fastdms --local-source /opt/addons/FastDMS
+mtq-env create fastdms --local-source /opt/addons/FastDMS --yes
+```
+
+This is separate from the FlashAttention force-build flag. Planning verifies
+profile-specific markers, replaces only the matching package with a local
+`[tool.uv.sources]` path, and keeps the profile's other pins, CUDA checks, and
+validation imports. `uv` builds the checkout non-editably by default and
+resolves its dependencies inside that isolated environment. Arbitrary folders
+and blocked profiles are rejected before creation.
+
+The Setup view exposes the same flow. A recognized FlashAttention, FastDMS,
+LMCache, MInference, or SageAttention checkout has an action that fills the
+matching profile and source path; creation still requires confirmation.
+
 The default target is `.mtq/environments/<profile>/`, containing a generated
 `pyproject.toml`, `uv.lock`, and `.venv`. The manager refuses to overwrite a
 project without its ownership marker. It never installs GPU drivers, changes
@@ -131,3 +152,4 @@ accuracy still need validation for each deployment.
 - [FlashAttention source-build request, issue #17](https://github.com/aivrar/multi-turboquant/issues/17)
 - [Local UI workspace request, issue #19](https://github.com/aivrar/multi-turboquant/issues/19)
 - [CUDA toolkit and profile-boundary report, issue #23](https://github.com/aivrar/multi-turboquant/issues/23)
+- [Local source and Godzilla setup request, issue #25](https://github.com/aivrar/multi-turboquant/issues/25)

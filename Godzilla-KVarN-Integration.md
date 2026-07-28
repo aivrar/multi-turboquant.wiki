@@ -12,6 +12,10 @@ Issue #9 requested a special integration with `atomicmilkshake/godzilla-llama.cp
 - `LlamaCppSpeculativeConfig` for canonical Godzilla `--spec-*` flags, including DFlash and `draft-mtp`.
 - Compatibility checks for profile, CUDA, K/V pairing, head dimension, and TriAttention conflicts.
 - Web dashboard/API support and three presets: `godzilla_kvarn4`, `godzilla_kvarn2_max`, and `godzilla_kvarn8_quality`.
+- Read-only checkout inspection for KVarN/TriAttention features, preparation
+  scripts, and existing `llama-server` builds.
+- A bounded, confirmed background workflow around Godzilla's own
+  `ensure-triattention.ps1` preparation script.
 
 ## Why It Is a Profile
 
@@ -65,6 +69,26 @@ llama-server --model /opt/models/model.gguf \
 - `head_dim` must be 128, 256, 384, or 512.
 - Draft cache types cannot use KVarN aliases; Godzilla only accepts KVarN aliases for target cache types.
 
+## Source Setup and TriAttention
+
+Add the parent of a `godzilla-llama.cpp` checkout to the dashboard's saved
+add-on roots and scan it. A valid tree can populate the Godzilla setup and, if
+found, the Quick Run binary path. Multi-TurboQuant reports the fork's source
+markers and features but does not configure or build the CMake project.
+
+TriAttention is model-specific. The preparation plan requires the checkout's
+`scripts/ensure-triattention.ps1`, a GGUF from the saved model root, a Python
+environment with the calibrator dependencies, and a compatible
+`calibrate-triattention.py`. Provide the exact Hugging Face source model when
+metadata resolution is unavailable or ambiguous. Preparation can download and
+load that checkpoint, runs only after confirmation, and verifies the resulting
+binary `.triattention` file.
+
+KVarN is different: it is selected as the target K/V cache type at launch and
+does not have a calibration artifact. Multi-TurboQuant cannot universally
+calibrate an arbitrary GGUF because the needed pre-RoPE statistics, source
+model mapping, and architecture-specific instrumentation are not guaranteed.
+
 ## Presets
 
 | Preset | Config | Use |
@@ -85,6 +109,8 @@ The remaining runtime validation is to run the generated command against a real 
 ## Credits
 
 - `@jawadala` suggested the Godzilla + KVarN integration in issue #9.
+- `@jawadala` suggested the local source-folder and automatic Godzilla setup
+  workflow in issue #25.
 - `atomicmilkshake/godzilla-llama.cpp` provides the Godzilla llama.cpp profile surface, KVarN aliases, DFlash flags, and fork behavior this integration targets.
 - `Anbeeld/beellama.cpp` is part of the BeeLlama/DFlash lineage behind the Godzilla fork.
 - `huawei-csl/KVarN` provides the KVarN research and reference implementation.

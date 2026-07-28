@@ -27,6 +27,8 @@ multi_turboquant.integration.get_llamacpp_command(
 )
 multi_turboquant.integration.LlamaCppProfile
 multi_turboquant.integration.LlamaCppSpeculativeConfig
+multi_turboquant.integration.inspect_godzilla_checkout(path)
+multi_turboquant.integration.plan_godzilla_triattention(checkout, gguf, ...)
 multi_turboquant.integration.patch_vllm(config)
 multi_turboquant.integration.is_vllm_patched()
 multi_turboquant.integration.LMCacheIntegrationConfig(...)
@@ -40,6 +42,7 @@ multi_turboquant.integration.BridgeAdapter(config)
 multi_turboquant.optimizations.create_builtin_registry()
 multi_turboquant.optimizations.detect_optimization_context(engine="vllm")
 multi_turboquant.optimizations.plan_optimizations(["lmcache"], context)
+multi_turboquant.optimizations.inspect_profile_source("fastdms", path)
 ```
 
 ### Hardware functions
