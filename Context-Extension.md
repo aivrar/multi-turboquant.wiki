@@ -96,6 +96,14 @@ llama.cpp. The Godzilla code path rejects that pair until KVarN-aware
 TriAttention pruning is implemented (KVX-2). Multi-TurboQuant mirrors that
 guardrail in command generation, compatibility checks, and UI warnings.
 
+Godzilla calibration is a separate per-model offline step. A compatible Python
+calibrator must read the matching Hugging Face checkpoint and emit Godzilla's
+binary `.triattention` format. A GGUF alone cannot provide the required
+pre-RoPE query statistics, so reliable batch calibration needs an explicit
+GGUF-to-source-model mapping plus architecture support in the calibrator.
+Multi-TurboQuant's `mtq-triattention-stats` command emits Python/vLLM `.pt`
+data and is not interchangeable with that runtime file.
+
 ## Sources
 
 - llama.cpp server docs: https://github.com/ggml-org/llama.cpp/blob/master/tools/server/README.md

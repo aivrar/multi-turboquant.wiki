@@ -18,6 +18,21 @@ mtq-env plan minference --json
 Python request, and CUDA toolkit. It displays the exact top-level requirements
 and warnings without writing files or installing packages.
 
+Profiles that compile native extensions require an `nvcc` toolkit with the same
+CUDA major as their PyTorch build. A newer NVIDIA driver can remain installed;
+select a matching toolkit side by side by passing its root or compiler path:
+
+```bash
+mtq-env plan fastdms --cuda-toolkit /usr/local/cuda-12.6
+mtq-env create fastdms --cuda-toolkit /usr/local/cuda-12.6 --yes
+mtq-env check fastdms --cuda-toolkit /usr/local/cuda-12.6
+```
+
+The selected root is exported as `CUDA_HOME` and `CUDA_PATH`, and its `bin`
+directory is placed first on `PATH` for creation, validation, and managed
+commands. Driver backward compatibility does not make a CUDA 13 compiler
+interchangeable with a CUDA 12 PyTorch native-extension build.
+
 The **Setup & Add-ons** view in `run_ui.py` exposes the same profile planning
 and status information. It can create a profile as a background job only after
 the downloads/builds confirmation is checked; `--read-only` disables that
@@ -77,7 +92,8 @@ resolve their legacy build scripts reproducibly.
 blocked. Their reasons include dedicated CXL hardware, legacy runtime pins,
 research-only licensing, missing model artifacts, absent source licensing, or
 the lack of a native serving-backend implementation. Planning them reports the
-reason and changes nothing.
+reason and changes nothing. They are informational catalog entries, not failed
+installations, and the UI intentionally does not offer a Create action.
 
 ## Python and pyenv
 
@@ -114,3 +130,4 @@ accuracy still need validation for each deployment.
 - [Dependency-system request, issue #15](https://github.com/aivrar/multi-turboquant/issues/15)
 - [FlashAttention source-build request, issue #17](https://github.com/aivrar/multi-turboquant/issues/17)
 - [Local UI workspace request, issue #19](https://github.com/aivrar/multi-turboquant/issues/19)
+- [CUDA toolkit and profile-boundary report, issue #23](https://github.com/aivrar/multi-turboquant/issues/23)

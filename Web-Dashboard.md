@@ -35,6 +35,13 @@ Quick Run groups together the controls changed during normal experimentation:
 - CUDA weight-sharing and RoPE/YaRN context-extension options;
 - model selection, command preview, and managed `llama-server` start/stop/logs.
 
+Patched Godzilla TriAttention expects a model-specific binary
+`.triattention` file. That file is generated offline by a compatible Python
+calibrator from the matching Hugging Face checkpoint; a GGUF alone does not
+contain the required pre-RoPE query statistics. Multi-TurboQuant's Python
+`.pt` calibration output is a different format and is not presented as a
+Godzilla stats file.
+
 The model library recognizes `.gguf`, `.safetensors`, `.bin`, `.pt`, and `.pth`
 files, plus Transformers directories with `config.json` and weights. It does
 not load model data during discovery. Managed launching is intentionally
@@ -48,6 +55,7 @@ The setup view stores and scans:
 
 - the default model folder;
 - the isolated environment root;
+- an optional side-by-side CUDA toolkit root or `nvcc` path for native builds;
 - configured add-on/source roots;
 - an optional FlashAttention source checkout.
 
@@ -60,7 +68,8 @@ markers and reports version and Git remote metadata when available.
 Dependency profile status comes from the same reviewed profiles used by
 `mtq-env`. Creation runs in a background job and requires the explicit
 downloads/builds confirmation. A local source build is available only when the
-selected profile declares a reviewed source-build path.
+selected profile declares a reviewed source-build path. Blocked profiles are
+shown as informational entries without an automatic Create action.
 
 ## Remembered settings
 
@@ -71,9 +80,10 @@ The default settings document is:
 ```
 
 It remembers workspace paths, normal form values, and the active view. Writes
-use atomic replacement. The setup view can export or import the versioned JSON
-document and can reset UI defaults without deleting models, source checkouts,
-or environments.
+use atomic replacement. Because the default file is outside the Git checkout,
+normal pulls do not remove these settings. The setup view can export or import
+the versioned JSON document and can reset UI defaults without deleting models,
+source checkouts, or environments.
 
 ## Local security boundary
 
@@ -89,3 +99,4 @@ proxy without adding authentication and a production HTTP boundary.
 - [[Godzilla KVarN Integration]]
 - [[Isolated Add-on Environments]]
 - [UI changes request, issue #19](https://github.com/aivrar/multi-turboquant/issues/19)
+- [CUDA toolkit and profile-boundary report, issue #23](https://github.com/aivrar/multi-turboquant/issues/23)
