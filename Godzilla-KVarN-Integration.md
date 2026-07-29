@@ -84,9 +84,18 @@ the CMake project.
 TriAttention is model-specific. The default **Official Python** plan requires
 the official WeianMao `scripts/calibrate.py`, a coherent text file, the exact
 Hugging Face source model, a GGUF from the saved model root, and a Python
-environment with PyTorch and Transformers. It runs the official calibrator,
-retains the `.pt` payload, converts it to Godzilla v1, writes atomically, and
-reads the result back with strict metadata, vector, index, and file-size checks.
+environment with PyTorch, Transformers, Accelerate, and CUDA access. A recognized
+official checkout selects its isolated `triattention` profile; after that
+environment passes its import checks, the dashboard uses its Python
+automatically. It runs the official calibrator, retains the `.pt` payload,
+converts it to Godzilla v1, writes atomically, and reads the result back with
+strict metadata, vector, index, and file-size checks.
+
+**Convert existing official .pt** skips another model forward pass when the
+official payload already exists, while retaining model-configuration and output
+validation. A manual dependency override can acknowledge a known preflight
+false negative, but is visibly unverified, warns about runtime failure, and
+does not bypass artifact checks.
 
 This path does not use `llama-cli`; the current Godzilla binary has no
 implemented native calibration command. **Godzilla checkout script** retains
@@ -128,6 +137,8 @@ The remaining runtime validation is to run the generated command against a real 
   confusion, and missing Godzilla-bundled calibrator in issue #27.
 - `@jawadala` identified the official TriAttention calibrator and requested the
   no-`llama-cli` workflow and CUDA weight-share explanations in issue #29.
+- `@jawadala` requested bounded local builds, installed-environment validation,
+  and the streamlined existing-stats path in issue #31.
 - `atomicmilkshake/godzilla-llama.cpp` provides the Godzilla llama.cpp profile surface, KVarN aliases, DFlash flags, and fork behavior this integration targets.
 - `Anbeeld/beellama.cpp` is part of the BeeLlama/DFlash lineage behind the Godzilla fork.
 - `huawei-csl/KVarN` provides the KVarN research and reference implementation.

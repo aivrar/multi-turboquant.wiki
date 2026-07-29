@@ -67,12 +67,16 @@ CUDA/C++ build. Profiles without a reviewed source-build path reject the flag.
 
 ### Build a reviewed package from an existing checkout
 
-The five installable profiles can instead use their primary package from a
+The six installable profiles can instead use their primary package from a
 local source folder you already have:
 
 ```bash
 mtq-env plan fastdms --local-source /opt/addons/FastDMS
 mtq-env create fastdms --local-source /opt/addons/FastDMS --yes
+
+# Build the official TriAttention calibration environment
+mtq-env plan triattention --local-source /opt/addons/triattention --max-jobs 2
+mtq-env create triattention --local-source /opt/addons/triattention --max-jobs 2 --yes
 ```
 
 This is separate from the FlashAttention force-build flag. Planning verifies
@@ -82,14 +86,22 @@ validation imports. `uv` builds the checkout non-editably by default and
 resolves its dependencies inside that isolated environment. Arbitrary folders
 and blocked profiles are rejected before creation.
 
+Local-checkout and forced-source builds use `MAX_JOBS=2` by default. Pass
+`--max-jobs N` with a value from 1 through 64 to select another bounded build
+concurrency. The value applies only to the child environment-sync process.
+
 A local checkout changes package origin, not its Python, PyTorch, or CUDA ABI.
 It therefore cannot resolve an incompatible `nvcc` major by itself. Both the
 planner and dashboard display this explicitly and direct the operator to a
 matching side-by-side toolkit.
 
 The Setup view exposes the same flow. A recognized FlashAttention, FastDMS,
-LMCache, MInference, or SageAttention checkout has an action that fills the
-matching profile and source path; creation still requires confirmation.
+LMCache, MInference, SageAttention, or official TriAttention checkout has an
+action that fills the matching profile and source path; creation still requires
+confirmation. Before suggesting Create or Repair, the UI validates an existing
+environment by running its declared imports. A manual override is available for
+a known false negative, but labels the environment as manually accepted and
+warns that add-on execution can still fail at runtime.
 
 The default target is `.mtq/environments/<profile>/`, containing a generated
 `pyproject.toml`, `uv.lock`, and `.venv`. The manager refuses to overwrite a
@@ -105,6 +117,7 @@ the system CUDA toolkit, or mutates the active Python environment.
 | `lmcache` | LMCache 0.5.2, PyTorch 2.11.0 CUDA 13.0, and OpenAI 2.46.0 | Linux CUDA; validates `lmcache.c_ops`, Torch CUDA, OpenAI, and the CLI |
 | `minference` | Official v0.1.6 source commit, Transformers 4.x, and PyTorch 2.7.1 CUDA 12.6 | Linux, Git, CUDA 12.x, and `nvcc`; builds and imports the native extension |
 | `sageattention` | Audited upstream commit and PyTorch 2.7.1 CUDA 12.6 | Linux, Git, CUDA 12.x, and `nvcc`; builds and imports SageAttention |
+| `triattention` | Official commit `81552bb`, PyTorch 2.7.1 CUDA 12.6, Transformers, Accelerate, and SentencePiece | Linux CUDA and Git; imports the official calibration stack and supplies the UI's automatic calibration Python |
 
 Native builds can take several minutes. Parallelism is deliberately limited;
 MInference uses one build worker because its Torch/CUDA compilation is
@@ -159,3 +172,4 @@ accuracy still need validation for each deployment.
 - [CUDA toolkit and profile-boundary report, issue #23](https://github.com/aivrar/multi-turboquant/issues/23)
 - [Local source and Godzilla setup request, issue #25](https://github.com/aivrar/multi-turboquant/issues/25)
 - [Local-source and Godzilla follow-up, issue #27](https://github.com/aivrar/multi-turboquant/issues/27)
+- [Bounded builds and dependency-state follow-up, issue #31](https://github.com/aivrar/multi-turboquant/issues/31)
