@@ -5,6 +5,10 @@ The official `WeianMao/triattention` project writes a PyTorch `.pt` payload
 instead. Multi-TurboQuant now runs the official calibrator, converts that
 payload to Godzilla v1, and validates the finished artifact.
 
+The separate `domvox/triattention-ggml` project writes a TRIA v2 binary. It is
+not directly interchangeable with either the official `.pt` payload or
+Godzilla v1, so the domvox path below is an explicitly experimental adapter.
+
 ## Recommended command
 
 ```bash
@@ -20,7 +24,10 @@ mtq-godzilla-triattention calibrate \
 
 Use coherent, non-repetitive plain text. Longer input, up to the selected token
 limit, gives broader calibration coverage. The command retains the official
-payload as `model.official.pt`.
+payload as `model.official.pt`. Values from 128 through 200,000 tokens are
+accepted; above 32,768 requires explicit long-calibration acknowledgement and
+the upstream script is treated as one high-memory sequence rather than silently
+chunked input.
 
 The exact Hugging Face checkpoint is required. A GGUF alone does not contain
 the pre-RoPE query statistics or a guaranteed source-model mapping. The
@@ -56,6 +63,35 @@ The converter validates model shape, GQA head divisibility, RoPE metadata,
 sampled layer/head indices, vector dimensions, finite numeric values, and exact
 file length. It writes atomically and reads the result back before success.
 
+## domvox TRIA v2 (experimental)
+
+Inspect a domvox checkout by selecting its local source folder in the dashboard,
+or run the adapter directly:
+
+```bash
+mtq-godzilla-triattention domvox \
+  --calibrator /path/to/triattention-ggml/triattention_calibrate.py \
+  --python /path/to/calibration/python \
+  --model organization/original-model \
+  --input calibration.txt \
+  --output model.triattention \
+  --max-length 32768 \
+  --device cuda \
+  --accept-lossy
+```
+
+The source inspector requires `triattention_calibrate.py`,
+`triattention_common.py`, and `TRIA_FORMAT.md`. The adapter validates the TRIA
+v2 header, dimensions, RoPE theta, finite vectors, and exact file size before
+writing Godzilla v1. Conversion is intentionally lossy: Godzilla v1 has no
+fields for domvox layer-budget scales or attention scale, and the report names
+those dropped fields. Matching Hugging Face model metadata is required; a GGUF
+alone is not enough.
+
+Use `--allow-long-calibration` only after reviewing the memory/runtime impact of
+one sequence above 32,768 tokens. The hard maximum is 200,000 tokens and the UI
+shows the same warning and acknowledgement.
+
 ## Why there is no llama-cli mode
 
 This workflow does not use `llama-cli`. The current Godzilla binary does not
@@ -88,6 +124,10 @@ still loads the matching Hugging Face configuration and applies the full
 Godzilla v1 validation. The background job requires explicit confirmation.
 Existing artifacts are reused only after the same strict validation.
 
+For domvox, choose the `domvox TriAttention` source profile and then the
+experimental calibration mode. The UI fills the calibrator path only after the
+checkout markers pass; it never imports or executes an unreviewed source folder.
+
 ## Related
 
 - [[Calibration]]
@@ -95,3 +135,4 @@ Existing artifacts are reused only after the same strict validation.
 - [[Local UI Workspace|Web Dashboard]]
 - [Calibration workflow request, issue #29](https://github.com/aivrar/multi-turboquant/issues/29)
 - [Calibration and dependency follow-up, issue #31](https://github.com/aivrar/multi-turboquant/issues/31)
+- [domvox calibrator, 200k-token, source-picker, and UI request, issue #32](https://github.com/aivrar/multi-turboquant/issues/32)

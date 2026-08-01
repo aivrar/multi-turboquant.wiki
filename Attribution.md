@@ -10,6 +10,7 @@ Multi-TurboQuant reimplements algorithms from these repositories. All are MIT or
 | PlanarQuant (Givens rotation) | scrya-com / rotorquant (ParaMind2025) | MIT |
 | llama.cpp iso/planar CUDA+Metal kernels | johndpope / llama-cpp-turboquant | MIT |
 | TriAttention (trigonometric token eviction) | WeianMao / triattention | Apache-2.0 |
+| domvox TRIA v2 format and calibrator | domvox / triattention-ggml | See upstream |
 | Godzilla llama.cpp profile, KVarN alias surface, DFlash flags | atomicmilkshake / godzilla-llama.cpp | MIT |
 | BeeLlama / DFlash lineage | Anbeeld / beellama.cpp | MIT |
 | KVarN research and reference implementation | huawei-csl / KVarN | See upstream |
@@ -24,6 +25,7 @@ Multi-TurboQuant reimplements algorithms from these repositories. All are MIT or
 | Local checkout dependency builds and Godzilla source/setup recognition | jawadala / issue #25 | Community contribution |
 | Cancelled-request report and local-source/Godzilla workflow validation | jawadala / issue #27 | Community contribution |
 | Official TriAttention calibration discovery, no-llama-cli workflow, and CUDA weight-share documentation | jawadala / issue #29 | Community contribution |
+| domvox TRIA v2 calibration, 200k-token ceiling, local blocked-source inspection, and UI progressive disclosure | jawadala / issue #32 | Community contribution |
 
 We reimplemented the Python-native algorithms in Python under a unified API. Godzilla/KVarN support is a command-generation, source-inspection, and preparation-workflow integration; context-extension support is a llama.cpp command-generation and capability-scanning integration only. The optional optimization catalog does not vendor or automatically import the reviewed projects.
 
@@ -46,6 +48,11 @@ and the official calibration and weight-sharing clarification in
 [issue #29](https://github.com/aivrar/multi-turboquant/issues/29) provided
 practical direction when defining the integrations, operator workflow,
 diagnostics, and safety boundaries.
+
+Thank you to [@jawadala](https://github.com/jawadala) for the sustained issue
+reports and concrete suggestions that led to the experimental domvox adapter,
+read-only blocked-source inspector, long-calibration guardrails, and the more
+focused UI workflow.
 
 ---
 

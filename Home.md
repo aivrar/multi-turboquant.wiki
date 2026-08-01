@@ -10,6 +10,7 @@
 - [[Quick Start]] — first compression in 4 lines
 - [[Local UI Workspace|Web Dashboard]] — persistent quick-run and advanced setup UI
 - [[Isolated Add-on Environments]] - safely install FastDMS, FlashAttention, LMCache, MInference, and SageAttention
+- [[TriAttention Calibration]] - official and experimental domvox-to-Godzilla calibration paths
 
 ## Understanding the Methods
 

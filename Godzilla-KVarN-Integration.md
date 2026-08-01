@@ -97,6 +97,14 @@ validation. A manual dependency override can acknowledge a known preflight
 false negative, but is visibly unverified, warns about runtime failure, and
 does not bypass artifact checks.
 
+The experimental **domvox TRIA v2** mode recognizes a local
+`domvox/triattention-ggml` checkout and adapts its binary output to Godzilla v1
+only after explicit lossy-conversion acknowledgement. The adapter checks model
+dimensions, RoPE metadata, finite values, and exact file size; domvox layer
+budget scales and attention scale cannot be represented by Godzilla v1 and are
+reported as dropped. Lengths above 32,768 need explicit acknowledgement, with a
+hard limit of 200,000 and a one-shot memory/runtime warning.
+
 This path does not use `llama-cli`; the current Godzilla binary has no
 implemented native calibration command. **Godzilla checkout script** retains
 the older `scripts/ensure-triattention.ps1` workflow for compatible trees.
@@ -139,6 +147,8 @@ The remaining runtime validation is to run the generated command against a real 
   no-`llama-cli` workflow and CUDA weight-share explanations in issue #29.
 - `@jawadala` requested bounded local builds, installed-environment validation,
   and the streamlined existing-stats path in issue #31.
+- `@jawadala` requested domvox calibration, a 200k-token ceiling, local
+  blocked-source selection, and a less-cluttered UI in issue #32.
 - `atomicmilkshake/godzilla-llama.cpp` provides the Godzilla llama.cpp profile surface, KVarN aliases, DFlash flags, and fork behavior this integration targets.
 - `Anbeeld/beellama.cpp` is part of the BeeLlama/DFlash lineage behind the Godzilla fork.
 - `huawei-csl/KVarN` provides the KVarN research and reference implementation.

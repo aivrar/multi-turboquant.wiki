@@ -42,7 +42,7 @@ multi_turboquant/
   calibration/
     generate_metadata.py    TurboQuant weight-norm calibration
     generate_stats.py       TriAttention frequency stats
-    godzilla_triattention.py Official .pt conversion and Godzilla v1 verification
+    godzilla_triattention.py Official/domvox conversion and Godzilla v1 verification
     auto_calibrate.py       Unified calibration dispatcher
 
   integration/

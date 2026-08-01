@@ -134,6 +134,13 @@ the lack of a native serving-backend implementation. Planning them reports the
 reason and changes nothing. They are informational catalog entries, not failed
 installations, and the UI intentionally does not offer a Create action.
 
+The Setup source picker can nevertheless inspect a local folder for any of these
+blocked profiles. Inspection is read-only: it checks reviewed marker files and
+reports source metadata without importing or executing the checkout. Selecting
+one does not make the profile installable. The picker also recognizes
+`domvox/triattention-ggml` for the separate experimental TriAttention-to-Godzilla
+adapter; domvox is not an isolated Python add-on profile.
+
 ## Python and pyenv
 
 `uv` creates and locks each environment. `pyenv` is not an environment manager
@@ -173,3 +180,4 @@ accuracy still need validation for each deployment.
 - [Local source and Godzilla setup request, issue #25](https://github.com/aivrar/multi-turboquant/issues/25)
 - [Local-source and Godzilla follow-up, issue #27](https://github.com/aivrar/multi-turboquant/issues/27)
 - [Bounded builds and dependency-state follow-up, issue #31](https://github.com/aivrar/multi-turboquant/issues/31)
+- [domvox calibrator, 200k-token, source-picker, and UI request, issue #32](https://github.com/aivrar/multi-turboquant/issues/32)

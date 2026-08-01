@@ -24,6 +24,11 @@ blocked research projects report the reviewed reason without changing files.
 See [[Isolated Add-on Environments]] for the complete profile table and
 validated runtime versions.
 
+The dashboard's source picker can inspect a local folder for a blocked profile
+without importing or executing it. This is a read-only compatibility check, not
+an installation path; domvox TriAttention is similarly inspected as a separate
+experimental calibration adapter rather than an optional runtime profile.
+
 ## Compatibility planner
 
 The optimization planner checks the selected engine, operating system, compute
@@ -110,3 +115,4 @@ can erase the expected speed and memory gains.
 - [LMCache configuration](https://docs.lmcache.ai/api_reference/configurations.html)
 - [Issue #13](https://github.com/aivrar/multi-turboquant/issues/13)
 - [Issue #15](https://github.com/aivrar/multi-turboquant/issues/15)
+- [Issue #32](https://github.com/aivrar/multi-turboquant/issues/32)

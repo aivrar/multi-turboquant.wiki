@@ -35,6 +35,10 @@ Quick Run groups together the controls changed during normal experimentation:
 - CUDA weight-sharing and RoPE/YaRN context-extension options;
 - model selection, command preview, and managed `llama-server` start/stop/logs.
 
+Less-frequently changed context-extension, speculative-decoding, TriAttention,
+and weight-sharing controls are grouped in collapsed advanced sections. Setup
+sections use the same progressive disclosure so the common path stays compact.
+
 Patched Godzilla TriAttention expects a model-specific binary
 `.triattention` file. The default **Official Python** mode runs the official
 WeianMao `scripts/calibrate.py`, retains its `.pt` output, converts it to
@@ -49,6 +53,15 @@ older checkout-owned script mode remains available for compatible trees. The
 official script can download model data and uses `trust_remote_code=True`, so
 the job requires confirmation. Existing stats are reused only after strict v1
 validation. See [[TriAttention Calibration]]. KVarN needs no calibration.
+
+The **domvox TRIA v2 (experimental)** mode recognizes a local
+`domvox/triattention-ggml` checkout and its `triattention_calibrate.py` script.
+It validates dimensions, RoPE metadata, finite values, and exact file length,
+then adapts the result to Godzilla v1 only after the explicit lossy-conversion
+acknowledgement. Layer-budget scales and attention scale are not represented by
+Godzilla v1 and are reported as dropped. Calibration above 32,768 tokens needs
+the long-calibration acknowledgement and is treated as one high-memory
+sequence; the hard maximum is 200,000.
 
 CUDA weight-share fields now include inline explanations for `LD_PRELOAD`,
 allocation size/tolerance, IPC naming, worker wait time, suppression, and
@@ -83,6 +96,12 @@ reviewed profile markers. Godzilla inspection reports KVarN/TriAttention
 features, preparation/resolver scripts, bundled-calibrator status, and known
 `llama-server` build locations without executing the source. Official
 TriAttention inspection validates and can select `scripts/calibrate.py`.
+
+The source picker also offers read-only inspection for the six reviewed-but-
+blocked profiles (`maru`, `speculative_prefill`, `rocketkv`, `lexico`,
+`adadecode`, and `resonance_yarn`) and for domvox. Blocked profiles remain
+informational and do not receive a Create action simply because a local folder
+was selected.
 
 Dependency profile status comes from the same reviewed profiles used by
 `mtq-env`. Creation runs in a background job and requires the explicit
@@ -131,3 +150,4 @@ proxy without adding authentication and a production HTTP boundary.
 - [CUDA toolkit and profile-boundary report, issue #23](https://github.com/aivrar/multi-turboquant/issues/23)
 - [Local source and Godzilla setup request, issue #25](https://github.com/aivrar/multi-turboquant/issues/25)
 - [TriAttention calibration and weight-share request, issue #29](https://github.com/aivrar/multi-turboquant/issues/29)
+- [domvox calibrator, 200k-token, source-picker, and UI request, issue #32](https://github.com/aivrar/multi-turboquant/issues/32)

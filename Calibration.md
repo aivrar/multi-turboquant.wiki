@@ -9,7 +9,7 @@
 | IsoQuant (iso3/iso4) | **None** | Parameters are baked into the algorithm |
 | PlanarQuant (planar3/planar4) | **None** | Parameters are baked into the algorithm |
 | TriAttention (Python/vLLM) | `triattention_stats.pt` | Multi-TurboQuant frequency analysis |
-| TriAttention (Godzilla) | `.triattention` | Official WeianMao `.pt` calibration plus validated Godzilla v1 conversion |
+| TriAttention (Godzilla) | `.triattention` | Official WeianMao `.pt` calibration plus validated Godzilla v1 conversion, or experimental domvox TRIA v2 adaptation |
 
 ### Generating TurboQuant calibration
 
@@ -59,4 +59,6 @@ For GGUF models, the calibration file goes in the same directory as the GGUF fil
 
 Godzilla's format and Multi-TurboQuant's Python/vLLM stats schema are different.
 See [[TriAttention Calibration]] for the official no-`llama-cli` workflow,
-conversion command, validation rules, and trust boundary.
+conversion command, domvox adapter, validation rules, long-calibration gate,
+and trust boundary. The domvox adapter is lossy by design and requires explicit
+acknowledgement; it is not a drop-in format match.
