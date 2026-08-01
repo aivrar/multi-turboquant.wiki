@@ -103,7 +103,12 @@ only after explicit lossy-conversion acknowledgement. The adapter checks model
 dimensions, RoPE metadata, finite values, and exact file size; domvox layer
 budget scales and attention scale cannot be represented by Godzilla v1 and are
 reported as dropped. Lengths above 32,768 need explicit acknowledgement, with a
-hard limit of 200,000 and a one-shot memory/runtime warning.
+hard limit of 200,000 and a one-shot memory/runtime warning. The dashboard
+allows only one calibration job at a time, reports current CUDA free/total
+VRAM, can preflight and repair its pinned managed TriAttention environment,
+automatically rechecks the plan after repair, and can create schema-marked,
+no-clobber offline starter text. These guardrails do not make RAM
+interchangeable with VRAM or guarantee that one 200k sequence fits.
 
 This path does not use `llama-cli`; the current Godzilla binary has no
 implemented native calibration command. **Godzilla checkout script** retains

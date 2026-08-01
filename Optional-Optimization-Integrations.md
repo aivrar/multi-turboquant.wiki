@@ -93,7 +93,7 @@ those require a dedicated, tested LMCache SERDE.
 |---|---|
 | FlashAttention | Installable isolated CUDA profile |
 | LMCache | Installable isolated profile plus experimental external vLLM launch-plan integration |
-| Maru | Optional LMCache dependency; requires Python 3.12 and CXL `/dev/dax` |
+| Maru | Guided host setup; current Python-project layout is recognized, but Python 3.12, CXL `/dev/dax`, and host services remain external requirements |
 | MInference | Installable isolated native-kernel profile; model-specific sparse configuration remains external |
 | SageAttention | Installable isolated native-kernel profile; no maintained llama.cpp/vLLM connector |
 | Speculative Prefill | Experimental old-vLLM monkeypatch requiring a draft model |

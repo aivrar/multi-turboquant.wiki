@@ -60,6 +60,8 @@ multi_turboquant.hardware.get_recommended_engine(platform)
 ```python
 multi_turboquant.calibration.generate_turboquant_metadata(model_path, recipe)
 multi_turboquant.calibration.generate_triattention_stats(model, tokenizer, prompts)
+multi_turboquant.calibration.CALIBRATION_CORPUS_SCHEMA_VERSION
+multi_turboquant.calibration.generate_calibration_text(output_path, target_tokens=2048)
 multi_turboquant.calibration.convert_official_triattention_stats(input_path, output_path, ...)
 multi_turboquant.calibration.convert_domvox_triattention_stats(input_path, output_path, ...)
 multi_turboquant.calibration.calibrate_domvox_triattention_for_godzilla(...)
@@ -67,6 +69,10 @@ multi_turboquant.calibration.inspect_domvox_triattention_checkout(path)
 multi_turboquant.calibration.inspect_domvox_triattention_file(path)
 multi_turboquant.calibration.auto_calibrate(config, model_path)
 ```
+
+`generate_calibration_text` returns the output path, requested-token target,
+character count, reuse flag, generic-data flag, and corpus schema. It refuses
+unrelated or incomplete existing files and does not clobber concurrent writers.
 
 ### Compatibility functions
 

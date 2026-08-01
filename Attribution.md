@@ -26,6 +26,7 @@ Multi-TurboQuant reimplements algorithms from these repositories. All are MIT or
 | Cancelled-request report and local-source/Godzilla workflow validation | jawadala / issue #27 | Community contribution |
 | Official TriAttention calibration discovery, no-llama-cli workflow, and CUDA weight-share documentation | jawadala / issue #29 | Community contribution |
 | domvox TRIA v2 calibration, 200k-token ceiling, local blocked-source inspection, and UI progressive disclosure | jawadala / issue #32 | Community contribution |
+| TriAttention environment repair, memory reporting, offline starter text, and current Maru source recognition | jawadala / issue #35 | Community contribution |
 
 We reimplemented the Python-native algorithms in Python under a unified API. Godzilla/KVarN support is a command-generation, source-inspection, and preparation-workflow integration; context-extension support is a llama.cpp command-generation and capability-scanning integration only. The optional optimization catalog does not vendor or automatically import the reviewed projects.
 
@@ -52,7 +53,9 @@ diagnostics, and safety boundaries.
 Thank you to [@jawadala](https://github.com/jawadala) for the sustained issue
 reports and concrete suggestions that led to the experimental domvox adapter,
 read-only blocked-source inspector, long-calibration guardrails, and the more
-focused UI workflow.
+focused UI workflow. The follow-up in issue #35 identified the incomplete
+dependency and stale Maru marker directly and informed the repair and resource
+reporting improvements.
 
 ---
 

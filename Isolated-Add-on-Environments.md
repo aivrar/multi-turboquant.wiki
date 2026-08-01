@@ -103,6 +103,14 @@ environment by running its declared imports. A manual override is available for
 a known false negative, but labels the environment as manually accepted and
 warns that add-on execution can still fail at runtime.
 
+Godzilla calibration plans provide a direct repair action when the automatically
+selected managed TriAttention interpreter is incomplete and the profile's
+host/tool preflight succeeds. The action ignores unrelated interpreter and
+local-source overrides, reuses the pinned reviewed environment workflow with a
+conservative two-job limit, validates the completed environment, and
+automatically checks the preparation plan again. It does not modify a manually
+selected Python installation.
+
 The default target is `.mtq/environments/<profile>/`, containing a generated
 `pyproject.toml`, `uv.lock`, and `.venv`. The manager refuses to overwrite a
 project without its ownership marker. It never installs GPU drivers, changes
@@ -136,8 +144,12 @@ installations, and the UI intentionally does not offer a Create action.
 
 The Setup source picker can nevertheless inspect a local folder for any of these
 blocked profiles. Inspection is read-only: it checks reviewed marker files and
-reports source metadata without importing or executing the checkout. Selecting
-one does not make the profile installable. The picker also recognizes
+reports source metadata plus repository-specific host, licensing, runtime, and
+artifact requirements without importing or executing the checkout. Selecting
+one does not make the profile installable. Current Maru checkouts are recognized
+through `pyproject.toml`/`setup.py` and `maru_resource_manager`, `maru_server`,
+or `maru`; no root `CMakeLists.txt` is required. Automatic Maru setup stays
+disabled because upstream requires CXL DAX configuration and host services. The picker also recognizes
 `domvox/triattention-ggml` for the separate experimental TriAttention-to-Godzilla
 adapter; domvox is not an isolated Python add-on profile.
 
@@ -181,3 +193,4 @@ accuracy still need validation for each deployment.
 - [Local-source and Godzilla follow-up, issue #27](https://github.com/aivrar/multi-turboquant/issues/27)
 - [Bounded builds and dependency-state follow-up, issue #31](https://github.com/aivrar/multi-turboquant/issues/31)
 - [domvox calibrator, 200k-token, source-picker, and UI request, issue #32](https://github.com/aivrar/multi-turboquant/issues/32)
+- [Calibration repair and add-on setup follow-up, issue #35](https://github.com/aivrar/multi-turboquant/issues/35)

@@ -27,7 +27,10 @@ limit, gives broader calibration coverage. The command retains the official
 payload as `model.official.pt`. Values from 128 through 200,000 tokens are
 accepted; above 32,768 requires explicit long-calibration acknowledgement and
 the upstream script is treated as one high-memory sequence rather than silently
-chunked input.
+chunked input. The dashboard allows one calibration job at a time and reports
+the selected CUDA device's free/total VRAM after dependency preflight. This
+prevents overlapping model loads but does not reduce or predict the memory used
+by the one long sequence.
 
 The exact Hugging Face checkpoint is required. A GGUF alone does not contain
 the pre-RoPE query statistics or a guaranteed source-model mapping. The
@@ -49,6 +52,15 @@ mtq-env check triattention
 Local-checkout builds use `MAX_JOBS=2` by default. `--max-jobs N` accepts a
 bounded value from 1 through 64 when the host needs different build
 parallelism.
+
+When the automatically selected managed interpreter cannot import `accelerate`
+or another declared package, the dashboard offers **Repair TriAttention
+dependencies** after first checking the profile's host and tool requirements.
+After confirmation it ignores unrelated interpreter/local-source overrides,
+re-synchronizes the pinned owned environment with a conservative two-job limit,
+validates Torch, Transformers, Accelerate, and TriAttention, and automatically
+checks the preparation plan again. A manually chosen Python is never modified
+by this action.
 
 ## Convert or inspect separately
 
@@ -92,6 +104,11 @@ Use `--allow-long-calibration` only after reviewing the memory/runtime impact of
 one sequence above 32,768 tokens. The hard maximum is 200,000 tokens and the UI
 shows the same warning and acknowledgement.
 
+The Hardware card displays host RAM and GPU VRAM separately. Its optional
+combined number is only capacity inventory: system RAM cannot replace discrete
+VRAM for CUDA model loading or attention allocations. Apple unified memory is
+not double-counted.
+
 ## Why there is no llama-cli mode
 
 This workflow does not use `llama-cli`. The current Godzilla binary does not
@@ -124,6 +141,14 @@ still loads the matching Hugging Face configuration and applies the full
 Godzilla v1 validation. The background job requires explicit confirmation.
 Existing artifacts are reused only after the same strict validation.
 
+For an initial setup check, **Generate generic starter text** creates a
+deterministic offline corpus under `<model-root>/.mtq/calibration/`, refuses to
+overwrite unrelated files, and selects it automatically. The schema and
+completion markers prevent partial-file reuse; concurrent requests cannot
+clobber each other, including on filesystems without hard-link support. Exact
+tokenization is model-dependent; representative domain text remains preferable
+for final quality qualification.
+
 For domvox, choose the `domvox TriAttention` source profile and then the
 experimental calibration mode. The UI fills the calibrator path only after the
 checkout markers pass; it never imports or executes an unreviewed source folder.
@@ -136,3 +161,4 @@ checkout markers pass; it never imports or executes an unreviewed source folder.
 - [Calibration workflow request, issue #29](https://github.com/aivrar/multi-turboquant/issues/29)
 - [Calibration and dependency follow-up, issue #31](https://github.com/aivrar/multi-turboquant/issues/31)
 - [domvox calibrator, 200k-token, source-picker, and UI request, issue #32](https://github.com/aivrar/multi-turboquant/issues/32)
+- [Calibration repair, memory reporting, text generation, and Maru follow-up, issue #35](https://github.com/aivrar/multi-turboquant/issues/35)

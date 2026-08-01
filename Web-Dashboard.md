@@ -61,7 +61,17 @@ then adapts the result to Godzilla v1 only after the explicit lossy-conversion
 acknowledgement. Layer-budget scales and attention scale are not represented by
 Godzilla v1 and are reported as dropped. Calibration above 32,768 tokens needs
 the long-calibration acknowledgement and is treated as one high-memory
-sequence; the hard maximum is 200,000.
+sequence; the hard maximum is 200,000. The dashboard runs at most one
+calibration job at a time and reports the selected CUDA device's current
+free/total VRAM without claiming that the snapshot guarantees a 200k run.
+
+If the managed TriAttention Python is missing `accelerate` or another declared
+dependency, the plan exposes a confirmed repair action only after its host/tool
+preflight succeeds. Repair uses the pinned managed profile, ignores unrelated
+manual overrides, validates the result, and automatically checks the plan
+again. The same panel can generate deterministic, schema-marked offline starter
+text beneath the saved model root without clobbering concurrent or unrelated
+files; representative domain text is still recommended for final qualification.
 
 CUDA weight-share fields now include inline explanations for `LD_PRELOAD`,
 allocation size/tolerance, IPC naming, worker wait time, suppression, and
@@ -101,7 +111,12 @@ The source picker also offers read-only inspection for the six reviewed-but-
 blocked profiles (`maru`, `speculative_prefill`, `rocketkv`, `lexico`,
 `adadecode`, and `resonance_yarn`) and for domvox. Blocked profiles remain
 informational and do not receive a Create action simply because a local folder
-was selected.
+was selected. Their inspection reports repository-specific host, license,
+runtime, and artifact requirements. Current Maru source is recognized through
+its Python project metadata and `maru_resource_manager`, `maru_server`, or
+`maru`; a root `CMakeLists.txt` is no longer required. Maru remains guided-only
+because upstream setup needs Linux host services and CXL DAX access or its
+documented emulation.
 
 Dependency profile status comes from the same reviewed profiles used by
 `mtq-env`. Creation runs in a background job and requires the explicit
@@ -116,6 +131,10 @@ checkout must be inside a saved add-on root, the model must be inside the saved
 model root, and custom outputs are limited to the checkout or model folder.
 Multi-TurboQuant does not automatically configure or compile Godzilla's CMake
 project.
+
+The Hardware card reports host RAM and GPU VRAM independently and can show an
+optional combined capacity inventory. RAM does not substitute for discrete
+VRAM, and Apple unified memory is not double-counted.
 
 ## Remembered settings
 
@@ -151,3 +170,4 @@ proxy without adding authentication and a production HTTP boundary.
 - [Local source and Godzilla setup request, issue #25](https://github.com/aivrar/multi-turboquant/issues/25)
 - [TriAttention calibration and weight-share request, issue #29](https://github.com/aivrar/multi-turboquant/issues/29)
 - [domvox calibrator, 200k-token, source-picker, and UI request, issue #32](https://github.com/aivrar/multi-turboquant/issues/32)
+- [Calibration and add-on setup follow-up, issue #35](https://github.com/aivrar/multi-turboquant/issues/35)
