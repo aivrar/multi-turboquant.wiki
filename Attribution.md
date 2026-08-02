@@ -15,6 +15,8 @@ Multi-TurboQuant reimplements algorithms from these repositories. All are MIT or
 | BeeLlama / DFlash lineage | Anbeeld / beellama.cpp | MIT |
 | KVarN research and reference implementation | huawei-csl / KVarN | See upstream |
 | Context extension research notes: Position Interpolation, YaRN, Resonance RoPE, LongRoPE | ggml-org / llama.cpp, sheryc / resonance_rope, published papers | See upstream |
+| Gigatoken Python tokenizer accelerator | marcelroed / gigatoken | MIT |
+| Experimental Gigatoken llama.cpp integration | chynggi / gigatoken-llama.cpp | MIT |
 | Godzilla + KVarN integration request and issue context | jawadala / issue #9 | Community contribution |
 | Context extension, Resonance RoPE review, UI scanner, and KVarN/TriAttention compatibility request | jawadala / issue #11 | Community contribution |
 | Modular optimization catalog, LMCache/Maru investigation, attention alternatives, and compatibility planning | jawadala / issue #13 | Community contribution |
@@ -27,6 +29,8 @@ Multi-TurboQuant reimplements algorithms from these repositories. All are MIT or
 | Official TriAttention calibration discovery, no-llama-cli workflow, and CUDA weight-share documentation | jawadala / issue #29 | Community contribution |
 | domvox TRIA v2 calibration, 200k-token ceiling, local blocked-source inspection, and UI progressive disclosure | jawadala / issue #32 | Community contribution |
 | TriAttention environment repair, memory reporting, offline starter text, and current Maru source recognition | jawadala / issue #35 | Community contribution |
+| Linux managed-interpreter symlink regression report | jawadala / issue #37 | Community contribution |
+| Gigatoken calibration, environment discovery, and llama.cpp integration proposal | jawadala / issue #38 | Community contribution |
 
 We reimplemented the Python-native algorithms in Python under a unified API. Godzilla/KVarN support is a command-generation, source-inspection, and preparation-workflow integration; context-extension support is a llama.cpp command-generation and capability-scanning integration only. The optional optimization catalog does not vendor or automatically import the reviewed projects.
 
@@ -56,6 +60,10 @@ read-only blocked-source inspector, long-calibration guardrails, and the more
 focused UI workflow. The follow-up in issue #35 identified the incomplete
 dependency and stale Maru marker directly and informed the repair and resource
 reporting improvements.
+The reports in issues #37 and #38 identified the POSIX virtual-environment
+symlink regression and prompted the bounded, parity-checked Gigatoken
+calibration integration and explicit separation from the experimental llama.cpp
+fork.
 
 ---
 

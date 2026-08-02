@@ -60,5 +60,6 @@ For GGUF models, the calibration file goes in the same directory as the GGUF fil
 Godzilla's format and Multi-TurboQuant's Python/vLLM stats schema are different.
 See [[TriAttention Calibration]] for the official no-`llama-cli` workflow,
 conversion command, domvox adapter, validation rules, long-calibration gate,
+the optional exact-parity Gigatoken tokenizer backend,
 and trust boundary. The domvox adapter is lossy by design and requires explicit
 acknowledgement; it is not a drop-in format match.

@@ -125,7 +125,7 @@ the system CUDA toolkit, or mutates the active Python environment.
 | `lmcache` | LMCache 0.5.2, PyTorch 2.11.0 CUDA 13.0, and OpenAI 2.46.0 | Linux CUDA; validates `lmcache.c_ops`, Torch CUDA, OpenAI, and the CLI |
 | `minference` | Official v0.1.6 source commit, Transformers 4.x, and PyTorch 2.7.1 CUDA 12.6 | Linux, Git, CUDA 12.x, and `nvcc`; builds and imports the native extension |
 | `sageattention` | Audited upstream commit and PyTorch 2.7.1 CUDA 12.6 | Linux, Git, CUDA 12.x, and `nvcc`; builds and imports SageAttention |
-| `triattention` | Official commit `81552bb`, PyTorch 2.7.1 CUDA 12.6, Transformers, Accelerate, and SentencePiece | Linux CUDA and Git; imports the official calibration stack and supplies the UI's automatic calibration Python |
+| `triattention` | Official commit `81552bb`, PyTorch 2.7.1 CUDA 12.6, Transformers, Accelerate, SentencePiece, and Gigatoken 0.10.0 | Linux CUDA and Git; imports the official calibration stack and supplies the UI's automatic calibration Python |
 
 Native builds can take several minutes. Parallelism is deliberately limited;
 MInference uses one build worker because its Torch/CUDA compilation is
@@ -149,9 +149,12 @@ artifact requirements without importing or executing the checkout. Selecting
 one does not make the profile installable. Current Maru checkouts are recognized
 through `pyproject.toml`/`setup.py` and `maru_resource_manager`, `maru_server`,
 or `maru`; no root `CMakeLists.txt` is required. Automatic Maru setup stays
-disabled because upstream requires CXL DAX configuration and host services. The picker also recognizes
-`domvox/triattention-ggml` for the separate experimental TriAttention-to-Godzilla
+disabled because upstream requires CXL DAX configuration and host services. The
+picker also recognizes `domvox/triattention-ggml` for the separate experimental TriAttention-to-Godzilla
 adapter; domvox is not an isolated Python add-on profile.
+The picker also recognizes `chynggi/gigatoken-llama.cpp` as an informational
+experimental Windows x64 runtime fork. It is separate from Godzilla and receives
+no automatic environment, build, patch, or execution action.
 
 ## Python and pyenv
 
@@ -165,6 +168,14 @@ mtq-env create minference --python /opt/pyenv/versions/3.11.9/bin/python --yes
 
 Passing a plain version such as `--python 3.11` lets `uv` select or provision a
 matching interpreter.
+
+Managed POSIX `.venv/bin/python` paths are kept lexical. They are commonly
+symlinks to a base executable, but invoking the symlink is what preserves the
+virtual environment's prefix and packages. The dashboard's Gigatoken selector
+can inspect up to 64 candidates from current, `PATH`, active virtual/Conda,
+managed `.mtq`, and conventional pyenv locations without recursively scanning
+a drive. Gigatoken is an opt-in backend for official TriAttention calibration;
+the complete selected text must have exact token-ID parity with Hugging Face.
 
 ## Native validation record
 
@@ -194,3 +205,5 @@ accuracy still need validation for each deployment.
 - [Bounded builds and dependency-state follow-up, issue #31](https://github.com/aivrar/multi-turboquant/issues/31)
 - [domvox calibrator, 200k-token, source-picker, and UI request, issue #32](https://github.com/aivrar/multi-turboquant/issues/32)
 - [Calibration repair and add-on setup follow-up, issue #35](https://github.com/aivrar/multi-turboquant/issues/35)
+- [Linux managed-interpreter symlink report, issue #37](https://github.com/aivrar/multi-turboquant/issues/37)
+- [Gigatoken environment-discovery proposal, issue #38](https://github.com/aivrar/multi-turboquant/issues/38)

@@ -22,6 +22,13 @@ mtq-godzilla-triattention calibrate \
   --attn-implementation sdpa
 ```
 
+Hugging Face remains the default tokenizer. Add
+`--tokenizer-backend gigatoken` to opt into the reviewed Gigatoken 0.10.x
+Python API. Before loading the model, Multi-TurboQuant tokenizes the complete
+selected calibration text with both backends using the same truncation and
+maximum length and requires exact token-ID parity. Any mismatch stops the run.
+Gigatoken is available only with the recommended official calibrator mode.
+
 Use coherent, non-repetitive plain text. Longer input, up to the selected token
 limit, gives broader calibration coverage. The command retains the official
 payload as `model.official.pt`. Values from 128 through 200,000 tokens are
@@ -40,7 +47,8 @@ the model source before running it.
 ## Isolated calibrator environment
 
 The reviewed `triattention` dependency profile pins the official project and
-its PyTorch, Transformers, Accelerate, and SentencePiece dependencies. To build
+its PyTorch, Transformers, Accelerate, SentencePiece, and Gigatoken 0.10.0
+dependencies. To build
 the environment from an official checkout:
 
 ```bash
@@ -58,9 +66,17 @@ or another declared package, the dashboard offers **Repair TriAttention
 dependencies** after first checking the profile's host and tool requirements.
 After confirmation it ignores unrelated interpreter/local-source overrides,
 re-synchronizes the pinned owned environment with a conservative two-job limit,
-validates Torch, Transformers, Accelerate, and TriAttention, and automatically
-checks the preparation plan again. A manually chosen Python is never modified
+validates Torch, Transformers, Accelerate, Gigatoken, and TriAttention, then
+automatically checks the preparation plan again. A manually chosen Python is never modified
 by this action.
+
+On Linux and macOS, the managed `.venv/bin/python` path is deliberately not
+resolved through its final symlink. Invoking that symlink preserves the virtual
+environment prefix; replacing it with the `uv` or system base executable loses
+the environment's installed packages. The dashboard can also inspect a bounded
+set of current, `PATH`, active virtual/Conda, managed `.mtq`, and conventional
+pyenv interpreters for a compatible Gigatoken installation. It never scans an
+entire drive.
 
 ## Convert or inspect separately
 
@@ -123,7 +139,7 @@ parents) to saved add-on roots. The scanner recognizes the official
 `scripts/calibrate.py`, selects its dependency profile, and can automatically
 use the validated `.mtq/environments/triattention` interpreter. Select:
 
-- **Official Python** mode;
+- **Generate stats + convert** mode;
 - a Python environment containing PyTorch and Transformers;
 - the official calibrator;
 - a non-empty calibration text file;
@@ -134,6 +150,8 @@ The UI checks Torch, Transformers, Accelerate, the Torch CUDA build, and CUDA
 access before starting. An explicit dependency override is available for a
 known false negative, but remains visibly unverified and warns that calibration
 may fail at runtime. It does not bypass input or output artifact validation.
+The planner also identifies when a domvox calibrator was selected in official
+mode, or an official calibrator in domvox mode, and names the correct mode.
 
 Choose **Convert existing official .pt** when the official calibrator has
 already produced its payload. This skips the expensive model forward pass but
@@ -153,6 +171,13 @@ For domvox, choose the `domvox TriAttention` source profile and then the
 experimental calibration mode. The UI fills the calibrator path only after the
 checkout markers pass; it never imports or executes an unreviewed source folder.
 
+The separate `chynggi/gigatoken-llama.cpp` project is recognized by source
+inspection as an informational-only experimental Windows x64 runtime fork. It
+is not a Godzilla extension, and Multi-TurboQuant does not build or patch it.
+Using that implementation with Godzilla would require a revision-specific port
+and differential tokenization tests; the Python calibration option makes no
+runtime compatibility claim.
+
 ## Related
 
 - [[Calibration]]
@@ -162,3 +187,5 @@ checkout markers pass; it never imports or executes an unreviewed source folder.
 - [Calibration and dependency follow-up, issue #31](https://github.com/aivrar/multi-turboquant/issues/31)
 - [domvox calibrator, 200k-token, source-picker, and UI request, issue #32](https://github.com/aivrar/multi-turboquant/issues/32)
 - [Calibration repair, memory reporting, text generation, and Maru follow-up, issue #35](https://github.com/aivrar/multi-turboquant/issues/35)
+- [Linux managed-interpreter symlink report, issue #37](https://github.com/aivrar/multi-turboquant/issues/37)
+- [Gigatoken calibration and runtime proposal, issue #38](https://github.com/aivrar/multi-turboquant/issues/38)

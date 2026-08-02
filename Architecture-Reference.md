@@ -11,6 +11,8 @@ multi_turboquant/
   planner.py               Capacity planning for any GPU/model/agent config
   hardware.py              GPU auto-detection (NVIDIA, AMD, Metal)
   compatibility.py         Method/platform compatibility matrix
+  _paths.py                Symlink-preserving executable path helpers
+  tokenizer_backends.py    Bounded Gigatoken interpreter discovery
 
   optimizations/
     core.py                Plugin protocol, immutable manifests, probes
@@ -43,6 +45,7 @@ multi_turboquant/
     generate_metadata.py    TurboQuant weight-norm calibration
     generate_stats.py       TriAttention frequency stats
     godzilla_triattention.py Official/domvox conversion and Godzilla v1 verification
+    gigatoken_runner.py     Fail-closed official-calibrator tokenizer wrapper
     auto_calibrate.py       Unified calibration dispatcher
 
   integration/

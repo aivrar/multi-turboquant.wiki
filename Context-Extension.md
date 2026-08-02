@@ -96,17 +96,20 @@ llama.cpp. The Godzilla code path rejects that pair until KVarN-aware
 TriAttention pruning is implemented (KVX-2). Multi-TurboQuant mirrors that
 guardrail in command generation, compatibility checks, and UI warnings.
 
-Godzilla calibration is a separate per-model offline step. A compatible Python
-calibrator must read the matching Hugging Face checkpoint and emit Godzilla's
-binary `.triattention` format. A GGUF alone cannot provide the required
-pre-RoPE query statistics. Current Godzilla policy treats TriAttention as
-experimental and manually calibrated, and the checkout does not bundle the
-documented `calibrate-triattention.py`. The older llama-cpp-turboquant
-documentation also points to a script and native calibration flags that are
-absent from its current code. Multi-TurboQuant therefore reuses an existing
-file or requires a separately validated compatible calibrator; it does not
-invent model statistics. Its `mtq-triattention-stats` command emits
-Python/vLLM `.pt` data and is not interchangeable with that runtime file.
+Godzilla calibration is a separate per-model offline step. Multi-TurboQuant can
+run the official WeianMao Python calibrator against the matching Hugging Face
+checkpoint, convert its `.pt` payload to Godzilla's binary `.triattention`
+format, and validate the finished artifact. A GGUF alone cannot provide the
+required pre-RoPE query statistics. The optional domvox adapter is separately
+marked experimental and lossy. `mtq-triattention-stats` still emits Python/vLLM
+`.pt` data and is not interchangeable with the Godzilla runtime file.
+
+Gigatoken may be used only as an opt-in tokenizer accelerator for the official
+Python calibration step. Exact full-input token-ID parity with Hugging Face is
+required before model loading. The independent
+`chynggi/gigatoken-llama.cpp` Windows x64 fork is not part of Godzilla and does
+not relax the KVarN/TriAttention guardrail; a runtime integration would require
+a revision-specific port and differential testing.
 
 ## Sources
 
@@ -119,3 +122,5 @@ Python/vLLM `.pt` data and is not interchangeable with that runtime file.
 - Godzilla llama.cpp: https://github.com/atomicmilkshake/godzilla-llama.cpp
 - KVarN: https://arxiv.org/abs/2606.03458
 - TriAttention: https://arxiv.org/abs/2604.04921
+- Gigatoken: https://github.com/marcelroed/gigatoken
+- Gigatoken llama.cpp fork: https://github.com/chynggi/gigatoken-llama.cpp

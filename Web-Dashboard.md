@@ -40,8 +40,8 @@ and weight-sharing controls are grouped in collapsed advanced sections. Setup
 sections use the same progressive disclosure so the common path stays compact.
 
 Patched Godzilla TriAttention expects a model-specific binary
-`.triattention` file. The default **Official Python** mode runs the official
-WeianMao `scripts/calibrate.py`, retains its `.pt` output, converts it to
+`.triattention` file. The default **Generate stats + convert** mode runs the
+official WeianMao `scripts/calibrate.py`, retains its `.pt` output, converts it to
 Godzilla v1, and reads the final artifact back before reporting success. A GGUF
 alone does not contain the required pre-RoPE query statistics.
 
@@ -72,6 +72,15 @@ manual overrides, validates the result, and automatically checks the plan
 again. The same panel can generate deterministic, schema-marked offline starter
 text beneath the saved model root without clobbering concurrent or unrelated
 files; representative domain text is still recommended for final qualification.
+
+Hugging Face remains the default tokenizer. The opt-in **Gigatoken (parity
+required)** choice is limited to official calibration and accepts the reviewed
+0.10.x API. Before model loading it requires exact token-ID parity for the
+complete selected text. The adjacent scanner checks a bounded set of current,
+`PATH`, active virtual/Conda, managed `.mtq`, and conventional pyenv Python
+locations. On POSIX, managed `.venv/bin/python` paths retain their symlink path
+so the virtual-environment prefix is not replaced by `uv`'s base interpreter.
+The planner explicitly diagnoses official/domvox script-mode mismatches.
 
 CUDA weight-share fields now include inline explanations for `LD_PRELOAD`,
 allocation size/tolerance, IPC naming, worker wait time, suppression, and
@@ -117,6 +126,11 @@ its Python project metadata and `maru_resource_manager`, `maru_server`, or
 `maru`; a root `CMakeLists.txt` is no longer required. Maru remains guided-only
 because upstream setup needs Linux host services and CXL DAX access or its
 documented emulation.
+
+The source picker also identifies `chynggi/gigatoken-llama.cpp` as a separate
+experimental Windows x64 runtime fork. It does not claim Godzilla compatibility
+or offer automatic compilation; a Godzilla integration would need a targeted
+port and differential tokenization validation.
 
 Dependency profile status comes from the same reviewed profiles used by
 `mtq-env`. Creation runs in a background job and requires the explicit
@@ -171,3 +185,5 @@ proxy without adding authentication and a production HTTP boundary.
 - [TriAttention calibration and weight-share request, issue #29](https://github.com/aivrar/multi-turboquant/issues/29)
 - [domvox calibrator, 200k-token, source-picker, and UI request, issue #32](https://github.com/aivrar/multi-turboquant/issues/32)
 - [Calibration and add-on setup follow-up, issue #35](https://github.com/aivrar/multi-turboquant/issues/35)
+- [Linux managed-interpreter symlink report, issue #37](https://github.com/aivrar/multi-turboquant/issues/37)
+- [Gigatoken calibration and runtime proposal, issue #38](https://github.com/aivrar/multi-turboquant/issues/38)

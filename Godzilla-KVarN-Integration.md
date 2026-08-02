@@ -81,8 +81,8 @@ Godzilla setup and, if found, the Quick Run binary path. Multi-TurboQuant
 reports the fork's source markers and features but does not configure or build
 the CMake project.
 
-TriAttention is model-specific. The default **Official Python** plan requires
-the official WeianMao `scripts/calibrate.py`, a coherent text file, the exact
+TriAttention is model-specific. The default **Generate stats + convert** plan
+requires the official WeianMao `scripts/calibrate.py`, a coherent text file, the exact
 Hugging Face source model, a GGUF from the saved model root, and a Python
 environment with PyTorch, Transformers, Accelerate, and CUDA access. A recognized
 official checkout selects its isolated `triattention` profile; after that
@@ -90,6 +90,14 @@ environment passes its import checks, the dashboard uses its Python
 automatically. It runs the official calibrator, retains the `.pt` payload,
 converts it to Godzilla v1, writes atomically, and reads the result back with
 strict metadata, vector, index, and file-size checks.
+
+Hugging Face tokenization is the default. Gigatoken 0.10.x can be selected as
+an opt-in CPU tokenizer accelerator for official calibration only. The wrapper
+requires exact token-ID parity for the complete selected text before model
+loading and fails closed on a mismatch. The dashboard searches only bounded
+current, `PATH`, active virtual/Conda, managed `.mtq`, and conventional pyenv
+interpreter locations. On POSIX it preserves the `.venv/bin/python` symlink path
+so the virtual-environment prefix is not lost to a resolved base interpreter.
 
 **Convert existing official .pt** skips another model forward pass when the
 official payload already exists, while retaining model-configuration and output
@@ -123,6 +131,12 @@ calibrate an arbitrary GGUF because the needed pre-RoPE statistics, source
 model mapping, and architecture-specific instrumentation are not guaranteed.
 See [[TriAttention Calibration]] for commands and detailed setup.
 
+`chynggi/gigatoken-llama.cpp` is a separate experimental Windows x64 runtime
+fork, not a component of Godzilla. Source inspection can recognize and explain
+it, but Multi-TurboQuant does not build, patch, or claim compatibility for it.
+A Godzilla runtime port needs revision-specific integration and differential
+tokenization testing; the Python calibration backend does not provide that.
+
 ## Presets
 
 | Preset | Config | Use |
@@ -154,6 +168,9 @@ The remaining runtime validation is to run the generated command against a real 
   and the streamlined existing-stats path in issue #31.
 - `@jawadala` requested domvox calibration, a 200k-token ceiling, local
   blocked-source selection, and a less-cluttered UI in issue #32.
+- `@jawadala` reported the managed Linux interpreter symlink regression in
+  issue #37 and proposed the Gigatoken calibration/runtime investigation in
+  issue #38.
 - `atomicmilkshake/godzilla-llama.cpp` provides the Godzilla llama.cpp profile surface, KVarN aliases, DFlash flags, and fork behavior this integration targets.
 - `Anbeeld/beellama.cpp` is part of the BeeLlama/DFlash lineage behind the Godzilla fork.
 - `huawei-csl/KVarN` provides the KVarN research and reference implementation.
