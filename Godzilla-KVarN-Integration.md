@@ -1,6 +1,6 @@
 # Godzilla KVarN Integration
 
-Multi-TurboQuant exposes KVarN as an explicit Godzilla llama.cpp backend profile. It does not vendor or reimplement Godzilla, BeeLlama, or KVarN runtime code.
+Multi-TurboQuant exposes KVarN as an explicit Godzilla llama.cpp backend profile. The repository does not bundle or reimplement Godzilla, BeeLlama, or KVarN runtime trees. The separate [[Godzilla Gigatoken Runtime]] workflow can clone exact upstream revisions into a new combined source destination.
 
 ## What Changed
 
@@ -79,7 +79,8 @@ changes, reports its depth and directory count, and recognizes renamed
 checkouts by `scripts/godzilla-paths.ps1`. A valid tree can populate the
 Godzilla setup and, if found, the Quick Run binary path. Multi-TurboQuant
 reports the fork's source markers and features but does not configure or build
-the CMake project.
+an ordinary selected CMake project. Use `mtq-godzilla-gigatoken` only for the
+separate pinned v0.3.7 combined runtime described in [[Godzilla Gigatoken Runtime]].
 
 TriAttention is model-specific. The default **Generate stats + convert** plan
 requires the official WeianMao `scripts/calibrate.py`, a coherent text file, the exact
@@ -131,11 +132,11 @@ calibrate an arbitrary GGUF because the needed pre-RoPE statistics, source
 model mapping, and architecture-specific instrumentation are not guaranteed.
 See [[TriAttention Calibration]] for commands and detailed setup.
 
-`chynggi/gigatoken-llama.cpp` is a separate experimental Windows x64 runtime
-fork, not a component of Godzilla. Source inspection can recognize and explain
-it, but Multi-TurboQuant does not build, patch, or claim compatibility for it.
-A Godzilla runtime port needs revision-specific integration and differential
-tokenization testing; the Python calibration backend does not provide that.
+The standalone `chynggi/gigatoken-llama.cpp` checkout remains a separate
+informational source target. Multi-TurboQuant does not run a selected checkout
+directly; `mtq-godzilla-gigatoken` performs the revision-specific port into a
+new, pinned Godzilla v0.3.7 tree and runs differential qualification. See
+[[Godzilla Gigatoken Runtime]].
 
 ## Presets
 
@@ -152,8 +153,11 @@ tokenization testing; the Python calibration backend does not provide that.
 - `pytest -q tests`
 - Local UI/API smoke test for KVarN + DFlash command generation
 - Current upstream Godzilla checkout scan, including missing-calibrator reporting
+- Pinned v0.3.7 + Gigatoken CPU server build, 9/9 differential tokenizer tests, and 15/15 legacy tokenizer fixtures
 
-The remaining runtime validation is to run the generated command against a real Godzilla llama.cpp binary with compatible target and DFlash draft GGUF files.
+KVarN/DFlash model-specific serving still requires compatible target and draft
+GGUF files. The Gigatoken integration itself has a compiled server and tokenizer
+validation record; see [[Godzilla Gigatoken Runtime]].
 
 ## Credits
 
@@ -171,6 +175,8 @@ The remaining runtime validation is to run the generated command against a real 
 - `@jawadala` reported the managed Linux interpreter symlink regression in
   issue #37 and proposed the Gigatoken calibration/runtime investigation in
   issue #38.
+- `@jawadala` requested direct Gigatoken tokenization for Godzilla
+  runtime/inference in issue #39.
 - `atomicmilkshake/godzilla-llama.cpp` provides the Godzilla llama.cpp profile surface, KVarN aliases, DFlash flags, and fork behavior this integration targets.
 - `Anbeeld/beellama.cpp` is part of the BeeLlama/DFlash lineage behind the Godzilla fork.
 - `huawei-csl/KVarN` provides the KVarN research and reference implementation.

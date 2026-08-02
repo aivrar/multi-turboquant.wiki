@@ -40,6 +40,11 @@ Use `fork_profile="godzilla"` for `atomicmilkshake/godzilla-llama.cpp`. KVarN ca
 
 See [[Godzilla KVarN Integration]] for the full usage example, validation rules, and credits.
 
+For direct native Gigatoken tokenization during Godzilla inference, see
+[[Godzilla Gigatoken Runtime]]. The confirmed workflow creates a new pinned
+v0.3.7 source tree, builds `LLAMA_GIGATOKEN=ON`, and runs differential plus
+legacy tokenizer suites; it does not patch an arbitrary checkout.
+
 Patched Godzilla TriAttention needs a model-specific `.triattention` artifact.
 See [[TriAttention Calibration]] for the official Python calibration and
 conversion commands. The current binary does not expose a native `llama-cli`

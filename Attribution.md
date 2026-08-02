@@ -16,7 +16,7 @@ Multi-TurboQuant reimplements algorithms from these repositories. All are MIT or
 | KVarN research and reference implementation | huawei-csl / KVarN | See upstream |
 | Context extension research notes: Position Interpolation, YaRN, Resonance RoPE, LongRoPE | ggml-org / llama.cpp, sheryc / resonance_rope, published papers | See upstream |
 | Gigatoken Python tokenizer accelerator | marcelroed / gigatoken | MIT |
-| Experimental Gigatoken llama.cpp integration | chynggi / gigatoken-llama.cpp | MIT |
+| Gigatoken llama.cpp runtime bridge lineage | chynggi / gigatoken-llama.cpp | MIT |
 | Godzilla + KVarN integration request and issue context | jawadala / issue #9 | Community contribution |
 | Context extension, Resonance RoPE review, UI scanner, and KVarN/TriAttention compatibility request | jawadala / issue #11 | Community contribution |
 | Modular optimization catalog, LMCache/Maru investigation, attention alternatives, and compatibility planning | jawadala / issue #13 | Community contribution |
@@ -31,8 +31,14 @@ Multi-TurboQuant reimplements algorithms from these repositories. All are MIT or
 | TriAttention environment repair, memory reporting, offline starter text, and current Maru source recognition | jawadala / issue #35 | Community contribution |
 | Linux managed-interpreter symlink regression report | jawadala / issue #37 | Community contribution |
 | Gigatoken calibration, environment discovery, and llama.cpp integration proposal | jawadala / issue #38 | Community contribution |
+| Direct Gigatoken tokenization for Godzilla runtime/inference | jawadala / issue #39 | Community contribution |
 
-We reimplemented the Python-native algorithms in Python under a unified API. Godzilla/KVarN support is a command-generation, source-inspection, and preparation-workflow integration; context-extension support is a llama.cpp command-generation and capability-scanning integration only. The optional optimization catalog does not vendor or automatically import the reviewed projects.
+We reimplemented the Python-native algorithms in Python under a unified API.
+Godzilla/KVarN support includes command generation, source inspection, bounded
+preparation workflows, and the opt-in pinned Gigatoken runtime integration;
+context-extension support is a llama.cpp command-generation and
+capability-scanning integration only. The optional optimization catalog does not
+vendor or automatically import the reviewed projects.
 
 Thanks to [@jawadala](https://github.com/jawadala) for the sustained issue
 reports and feature suggestions covering the Godzilla/KVarN integration in
@@ -53,6 +59,11 @@ and the official calibration and weight-sharing clarification in
 [issue #29](https://github.com/aivrar/multi-turboquant/issues/29) provided
 practical direction when defining the integrations, operator workflow,
 diagnostics, and safety boundaries.
+
+The follow-up Gigatoken requests in issues #38 and #39 led first to the
+fail-closed calibration tokenizer and then to the pinned Godzilla v0.3.7 native
+runtime preparation/build workflow. Thank you to `@jawadala` for identifying
+the practical runtime target and continuing to test the integration boundary.
 
 Thank you to [@jawadala](https://github.com/jawadala) for the sustained issue
 reports and concrete suggestions that led to the experimental domvox adapter,

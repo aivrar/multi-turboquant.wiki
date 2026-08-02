@@ -11,6 +11,7 @@
 - [[Local UI Workspace|Web Dashboard]] — persistent quick-run and advanced setup UI
 - [[Isolated Add-on Environments]] - safely install FastDMS, FlashAttention, LMCache, MInference, and SageAttention
 - [[TriAttention Calibration]] - official and experimental domvox-to-Godzilla calibration paths
+- [[Godzilla Gigatoken Runtime]] - pinned native inference tokenizer build and qualification
 
 ## Understanding the Methods
 
@@ -37,6 +38,7 @@
 - [[Integration with llama.cpp]] — flags, forks, cmake
 - [[Context Extension]] - RoPE/YaRN context scaling, scanner, research notes
 - [[Godzilla KVarN Integration]] - KVarN profile, DFlash flags, validation rules
+- [[Godzilla Gigatoken Runtime]] - direct Gigatoken tokenization for the pinned Godzilla runtime
 - [[Integration with vLLM]] — monkeypatch, dtypes
 - [[Optional Optimization Integrations]] - plugin manifests, compatibility planning, LMCache
 - [[Isolated Add-on Environments]] - reviewed, locked dependency profiles for optional runtimes

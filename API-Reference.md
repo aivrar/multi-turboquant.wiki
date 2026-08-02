@@ -29,6 +29,10 @@ multi_turboquant.integration.LlamaCppProfile
 multi_turboquant.integration.LlamaCppSpeculativeConfig
 multi_turboquant.integration.inspect_godzilla_checkout(path)
 multi_turboquant.integration.plan_godzilla_triattention(checkout, gguf, ...)
+multi_turboquant.integration.plan_godzilla_gigatoken(target, action="prepare")
+multi_turboquant.integration.prepare_godzilla_gigatoken(plan, confirmed=True)
+multi_turboquant.integration.build_godzilla_gigatoken(plan, confirmed=True)
+multi_turboquant.integration.verify_godzilla_gigatoken(plan)
 multi_turboquant.integration.patch_vllm(config)
 multi_turboquant.integration.is_vllm_patched()
 multi_turboquant.integration.LMCacheIntegrationConfig(...)
