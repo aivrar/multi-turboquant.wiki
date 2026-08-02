@@ -6,16 +6,19 @@ Python Gigatoken option used for TriAttention calibration.
 
 ## Reviewed source boundary
 
-The workflow deliberately targets Godzilla v0.3.7 rather than a moving branch:
+The workflow deliberately targets one of two exact reviewed Godzilla profiles
+rather than a moving branch:
 
-- Godzilla v0.3.7 commit `ea1e79925b588bc4492b7a9e492e8fa97dce548f`
+- default `v0.3.7`: commit `ea1e79925b588bc4492b7a9e492e8fa97dce548f`
+- compatibility `09214b160`: commit `09214b160b402011359f0ef9d5fa8f8be1112e85`
 - Gigatoken llama.cpp review commit `b47a0fc5b5cc8ba13ab08895e99566001400e70b`
 - Gigatoken 0.10.0 commit `34a1599f0c0ae7d7cd0d1c530e6522320158b360`
 - Rust toolchain `nightly-2026-07-22`
 
-Godzilla's development tip was not selected because the independently tested
-tree did not compile before any Gigatoken changes were applied. The v0.3.7
-release compiled and provided a stable integration boundary.
+The default stays on v0.3.7 because it includes later fixes. The older profile
+exists for deployments that need the issue #40 source baseline. Both contain
+KVarN and TriAttention, and both reject using them together until KVarN-aware
+pruning is implemented.
 
 Preparation downloads the pinned commit comparison, verifies its complete
 SHA-256, selects only the reviewed tokenizer files, verifies the selected
@@ -32,6 +35,10 @@ the command created.
 ```bash
 # Read-only plan
 mtq-godzilla-gigatoken plan /opt/godzilla-gigatoken
+
+# Select the older compatibility baseline explicitly
+mtq-godzilla-gigatoken plan /opt/godzilla-gigatoken \
+  --godzilla-profile 09214b160
 
 # Complete conservative CPU qualification
 mtq-godzilla-gigatoken all /opt/godzilla-gigatoken \
@@ -75,6 +82,9 @@ minutes, mostly in the first Rust dependency build. The CUDA command is
 available but must pass the same suite on the target CUDA/toolkit combination;
 the published validation above is a CPU compile and runtime test.
 
+The exact `09214b160` profile was also prepared through the same source
+pipeline, built on Linux CPU, and passed the 9 differential tokenizer tests.
+
 ## Runtime behavior
 
 For supported BPE and SentencePiece pre-tokenizers, the backend is created at
@@ -108,3 +118,4 @@ GGUF model path and the same Godzilla cache/speculative options documented in
 - `marcelroed/gigatoken` provides Gigatoken 0.10.0.
 - `atomicmilkshake/godzilla-llama.cpp` provides the target inference runtime.
 - `@jawadala` requested direct Gigatoken tokenization for Godzilla runtime/inference in issue #39.
+- `@jawadala` requested the exact `09214b160` compatibility baseline in issue #40.

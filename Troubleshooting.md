@@ -47,3 +47,32 @@ GPU tests require:
 - Test model at `/opt/models/qwen2.5-1.5b-instruct-q4_k_m.gguf`
 
 Run `pytest tests/test_gpu.py -v` to see which prerequisites are missing.
+
+### TriAttention still reports missing Accelerate on Linux
+
+First preserve the lexical `.venv/bin/python` path; do not replace it with the
+resolved `uv` or system interpreter. Then collect a redacted report:
+
+```bash
+mtq-env diagnose triattention --output triattention-diagnostics.json
+```
+
+If the managed environment is incomplete, recreate it cleanly:
+
+```bash
+mtq-env create triattention --recreate --yes
+```
+
+The old owned `.venv` is preserved. A failed synchronization restores it and
+keeps the incomplete replacement for inspection. Debian 12 and 13 are explicit
+qualified Linux releases; the report includes `/etc/os-release`, interpreter
+prefixes, module import tracebacks, Accelerate, Torch/CUDA, uv, Git,
+`nvidia-smi`, and `nvcc` details.
+
+### CUDA weight-share source is rejected
+
+The source inspector requires the upstream `pontostroy/cuda-llm-weight-share`
+origin at exact commit `15bcecaebdbcec479f13df1c4396d5318b5bb85d`.
+Use `mtq-weight-share inspect SOURCE` before `plan` or `build`. Builds require
+Linux x86-64, GCC, CUDA runtime headers, `file`, `nm`, and `ldd`; an existing
+output is never overwritten.

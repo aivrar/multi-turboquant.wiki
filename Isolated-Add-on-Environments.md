@@ -46,6 +46,20 @@ mtq-env check minference
 mtq-env run minference -- python -c "import minference; print(minference.__version__)"
 ```
 
+Debian 12 and Debian 13 are explicitly identified and covered by the Linux CI
+matrix with Python 3.11 and 3.13. For an incomplete owned environment:
+
+```bash
+mtq-env create triattention --recreate --yes
+mtq-env diagnose triattention --output triattention-diagnostics.json
+```
+
+Clean recreation moves the old `.venv` to a timestamped backup. If `uv sync`
+fails, the incomplete replacement is kept for inspection and the old
+environment is restored. The diagnostic JSON redacts secret-like values and
+records distro, lexical/resolved interpreter paths, prefixes, import failures,
+Torch/CUDA, Accelerate, uv, Git, `nvidia-smi`, and `nvcc`.
+
 ### Force FlashAttention to build locally
 
 The normal `flashattention` and `fastdms` profiles prefer a compatible wheel
@@ -174,7 +188,7 @@ symlinks to a base executable, but invoking the symlink is what preserves the
 virtual environment's prefix and packages. The dashboard's Gigatoken selector
 can inspect up to 64 candidates from current, `PATH`, active virtual/Conda,
 managed `.mtq`, and conventional pyenv locations without recursively scanning
-a drive. Gigatoken is an opt-in backend for official TriAttention calibration;
+a drive. Gigatoken is an opt-in backend for reviewed official and domvox TriAttention calibration;
 the complete selected text must have exact token-ID parity with Hugging Face.
 
 ## Native validation record
@@ -207,3 +221,4 @@ accuracy still need validation for each deployment.
 - [Calibration repair and add-on setup follow-up, issue #35](https://github.com/aivrar/multi-turboquant/issues/35)
 - [Linux managed-interpreter symlink report, issue #37](https://github.com/aivrar/multi-turboquant/issues/37)
 - [Gigatoken environment-discovery proposal, issue #38](https://github.com/aivrar/multi-turboquant/issues/38)
+- [Debian and diagnostics follow-up, issue #40](https://github.com/aivrar/multi-turboquant/issues/40)

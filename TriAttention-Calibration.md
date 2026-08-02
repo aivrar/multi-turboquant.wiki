@@ -27,7 +27,8 @@ Hugging Face remains the default tokenizer. Add
 Python API. Before loading the model, Multi-TurboQuant tokenizes the complete
 selected calibration text with both backends using the same truncation and
 maximum length and requires exact token-ID parity. Any mismatch stops the run.
-Gigatoken is available only with the recommended official calibrator mode.
+The same fail-closed wrapper is available for the reviewed official and domvox
+Python calibrators. Existing-stat conversion does not tokenize.
 
 Use coherent, non-repetitive plain text. Longer input, up to the selected token
 limit, gives broader calibration coverage. The command retains the official
@@ -55,6 +56,10 @@ the environment from an official checkout:
 mtq-env plan triattention --local-source /opt/addons/triattention --max-jobs 2
 mtq-env create triattention --local-source /opt/addons/triattention --max-jobs 2 --yes
 mtq-env check triattention
+
+# Clean repair plus a redacted troubleshooting bundle
+mtq-env create triattention --recreate --yes
+mtq-env diagnose triattention --output triattention-diagnostics.json
 ```
 
 Local-checkout builds use `MAX_JOBS=2` by default. `--max-jobs N` accepts a
@@ -77,6 +82,13 @@ the environment's installed packages. The dashboard can also inspect a bounded
 set of current, `PATH`, active virtual/Conda, managed `.mtq`, and conventional
 pyenv interpreters for a compatible Gigatoken installation. It never scans an
 entire drive.
+
+Debian 12 and 13 are explicitly detected and covered by Linux CI. Clean repair
+preserves the old owned `.venv`, creates and validates a replacement, and
+restores the previous environment after a failed sync. Diagnostics include
+distro, lexical/resolved interpreter paths, Python prefixes, import tracebacks,
+Accelerate, Torch/CUDA, uv, Git, `nvidia-smi`, and `nvcc`, with secret-like
+values redacted.
 
 ## Convert or inspect separately
 
@@ -105,6 +117,7 @@ mtq-godzilla-triattention domvox \
   --output model.triattention \
   --max-length 32768 \
   --device cuda \
+  --tokenizer-backend gigatoken \
   --accept-lossy
 ```
 
@@ -115,6 +128,8 @@ writing Godzilla v1. Conversion is intentionally lossy: Godzilla v1 has no
 fields for domvox layer-budget scales or attention scale, and the report names
 those dropped fields. Matching Hugging Face model metadata is required; a GGUF
 alone is not enough.
+When Gigatoken is selected, exact parity must pass before domvox receives its
+supported calibration arguments.
 
 Use `--allow-long-calibration` only after reviewing the memory/runtime impact of
 one sequence above 32,768 tokens. The hard maximum is 200,000 tokens and the UI
@@ -171,12 +186,11 @@ For domvox, choose the `domvox TriAttention` source profile and then the
 experimental calibration mode. The UI fills the calibrator path only after the
 checkout markers pass; it never imports or executes an unreviewed source folder.
 
-The separate `chynggi/gigatoken-llama.cpp` project is recognized by source
-inspection as an informational-only experimental Windows x64 runtime fork. It
-is not a Godzilla extension, and Multi-TurboQuant does not build or patch it.
-Using that implementation with Godzilla would require a revision-specific port
-and differential tokenization tests; the Python calibration option makes no
-runtime compatibility claim.
+The separate `chynggi/gigatoken-llama.cpp` project remains an informational
+source target. The explicit [[Godzilla Gigatoken Runtime]] workflow ports its
+reviewed tokenizer changes into a new exact v0.3.7 or `09214b160` Godzilla tree
+and runs differential plus legacy qualification. The Python calibration option
+still makes no inference-runtime claim.
 
 ## Related
 
@@ -189,3 +203,4 @@ runtime compatibility claim.
 - [Calibration repair, memory reporting, text generation, and Maru follow-up, issue #35](https://github.com/aivrar/multi-turboquant/issues/35)
 - [Linux managed-interpreter symlink report, issue #37](https://github.com/aivrar/multi-turboquant/issues/37)
 - [Gigatoken calibration and runtime proposal, issue #38](https://github.com/aivrar/multi-turboquant/issues/38)
+- [Debian, domvox/Gigatoken, diagnostics, and exact Godzilla profile request, issue #40](https://github.com/aivrar/multi-turboquant/issues/40)

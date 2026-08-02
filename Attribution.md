@@ -32,6 +32,7 @@ Multi-TurboQuant reimplements algorithms from these repositories. All are MIT or
 | Linux managed-interpreter symlink regression report | jawadala / issue #37 | Community contribution |
 | Gigatoken calibration, environment discovery, and llama.cpp integration proposal | jawadala / issue #38 | Community contribution |
 | Direct Gigatoken tokenization for Godzilla runtime/inference | jawadala / issue #39 | Community contribution |
+| Debian 12/13 hardening, exact Godzilla `09214b160` profile, domvox/Gigatoken support, diagnostics, and reviewed CUDA weight-share source workflow | jawadala / issue #40 | Community contribution |
 
 We reimplemented the Python-native algorithms in Python under a unified API.
 Godzilla/KVarN support includes command generation, source inspection, bounded
@@ -60,10 +61,11 @@ and the official calibration and weight-sharing clarification in
 practical direction when defining the integrations, operator workflow,
 diagnostics, and safety boundaries.
 
-The follow-up Gigatoken requests in issues #38 and #39 led first to the
-fail-closed calibration tokenizer and then to the pinned Godzilla v0.3.7 native
-runtime preparation/build workflow. Thank you to `@jawadala` for identifying
-the practical runtime target and continuing to test the integration boundary.
+The follow-up Gigatoken requests in issues #38 through #40 led first to the
+fail-closed calibration tokenizer, then to exact Godzilla native runtime
+profiles, domvox parity support, Debian diagnostics/repair, and the reviewed
+weight-share source workflow. Thank you to `@jawadala` for identifying the
+practical runtime targets and continuing to test the integration boundary.
 
 Thank you to [@jawadala](https://github.com/jawadala) for the sustained issue
 reports and concrete suggestions that led to the experimental domvox adapter,

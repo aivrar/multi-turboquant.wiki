@@ -74,7 +74,7 @@ text beneath the saved model root without clobbering concurrent or unrelated
 files; representative domain text is still recommended for final qualification.
 
 Hugging Face remains the default tokenizer. The opt-in **Gigatoken (parity
-required)** choice is limited to official calibration and accepts the reviewed
+required)** choice supports the reviewed official and domvox Python modes and accepts the reviewed
 0.10.x API. Before model loading it requires exact token-ID parity for the
 complete selected text. The adjacent scanner checks a bounded set of current,
 `PATH`, active virtual/Conda, managed `.mtq`, and conventional pyenv Python
@@ -82,9 +82,16 @@ locations. On POSIX, managed `.venv/bin/python` paths retain their symlink path
 so the virtual-environment prefix is not replaced by `uv`'s base interpreter.
 The planner explicitly diagnoses official/domvox script-mode mismatches.
 
+Managed Linux plans report Debian 12 and 13. Clean repair preserves the old
+owned `.venv`, restores it after a failed sync, and keeps the incomplete
+replacement for inspection. `mtq-env diagnose PROFILE` writes a redacted
+distro, interpreter/prefix, import, Accelerate, Torch/CUDA, and toolchain report.
+
 CUDA weight-share fields now include inline explanations for `LD_PRELOAD`,
 allocation size/tolerance, IPC naming, worker wait time, suppression, and
 tracing. See [[CUDA Weight Sharing]] for the safe discovery and launch sequence.
+The source picker recognizes only the reviewed upstream origin and exact commit;
+the dedicated CLI plans, builds, and validates the ELF helper outside the UI.
 
 The model library recognizes `.gguf`, `.safetensors`, `.bin`, `.pt`, and `.pth`
 files, plus Transformers directories with `config.json` and weights. It does
@@ -118,7 +125,8 @@ TriAttention inspection validates and can select `scripts/calibrate.py`.
 
 The source picker also offers read-only inspection for the six reviewed-but-
 blocked profiles (`maru`, `speculative_prefill`, `rocketkv`, `lexico`,
-`adadecode`, and `resonance_yarn`) and for domvox. Blocked profiles remain
+`adadecode`, and `resonance_yarn`), domvox, and the reviewed CUDA weight-share
+source. Blocked profiles remain
 informational and do not receive a Create action simply because a local folder
 was selected. Their inspection reports repository-specific host, license,
 runtime, and artifact requirements. Current Maru source is recognized through
@@ -128,9 +136,9 @@ because upstream setup needs Linux host services and CXL DAX access or its
 documented emulation.
 
 The source picker also identifies `chynggi/gigatoken-llama.cpp` as a separate
-experimental Windows x64 runtime fork. It does not claim Godzilla compatibility
-or offer automatic compilation; a Godzilla integration would need a targeted
-port and differential tokenization validation.
+experimental source fork. It does not compile that selected folder. The
+explicit native workflow instead creates a new exact v0.3.7 or `09214b160`
+Godzilla target and runs differential plus legacy tokenization validation.
 
 Dependency profile status comes from the same reviewed profiles used by
 `mtq-env`. Creation runs in a background job and requires the explicit

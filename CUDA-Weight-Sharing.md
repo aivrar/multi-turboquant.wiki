@@ -1,8 +1,24 @@
 # CUDA Weight Sharing
 
-Multi-TurboQuant can prefix a llama.cpp command for an external Linux/CUDA
-`LD_PRELOAD` weight-sharing helper. It does not vendor or reimplement that
-helper.
+Multi-TurboQuant can inspect, build, and validate the exact reviewed
+`pontostroy/cuda-llm-weight-share` source on Linux/CUDA x86-64, then prefix a
+llama.cpp command with its `LD_PRELOAD` environment. The source is not vendored.
+
+## Reviewed source build
+
+```bash
+git clone https://github.com/pontostroy/cuda-llm-weight-share.git
+git -C cuda-llm-weight-share checkout 15bcecaebdbcec479f13df1c4396d5318b5bb85d
+mtq-weight-share inspect cuda-llm-weight-share
+mtq-weight-share plan cuda-llm-weight-share --cuda-toolkit /usr/local/cuda
+mtq-weight-share build cuda-llm-weight-share --cuda-toolkit /usr/local/cuda --yes
+mtq-weight-share validate cuda-llm-weight-share/cuda-llm-weight-share.so
+```
+
+Planning is read-only. Compilation requires explicit confirmation and refuses
+an existing output. The build requires GCC, CUDA runtime headers, and
+`file`/`nm`/`ldd`. Validation requires an ELF shared object with exported
+`cudaMalloc` and `cudaFree` hooks and no hard `libcudart` dependency.
 
 ```python
 from multi_turboquant.integration import CudaWeightShareConfig, get_llamacpp_command
@@ -35,7 +51,7 @@ cmd = get_llamacpp_command(
 
 ## Safe setup sequence
 
-1. Build and review the external helper for the target Linux/CUDA system.
+1. Inspect, build, and validate the exact pinned source for the target system.
 2. Run one trusted process with `MODEL_SIZE=0` to discover the model-weight
    allocation.
 3. Put the reported byte count into `MODEL_SIZE` for the master and workers.
@@ -45,8 +61,8 @@ cmd = get_llamacpp_command(
    behavior or diagnostics require them.
 
 Weight sharing shares model weights. It does not share KV cache entries or
-contexts, reduce a single process's VRAM usage, or replace the external helper.
-The helper owns the final variable semantics; Multi-TurboQuant validates values
+contexts or reduce a single process's VRAM usage. The upstream helper owns the
+final variable semantics; Multi-TurboQuant validates values
 and constructs the environment-prefixed command.
 
 ## Related
@@ -54,3 +70,4 @@ and constructs the environment-prefixed command.
 - [[Integration with llama.cpp]]
 - [[Local UI Workspace|Web Dashboard]]
 - [Clarification request, issue #29](https://github.com/aivrar/multi-turboquant/issues/29)
+- [Reviewed source-build request, issue #40](https://github.com/aivrar/multi-turboquant/issues/40)

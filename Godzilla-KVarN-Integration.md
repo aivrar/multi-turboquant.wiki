@@ -79,8 +79,8 @@ changes, reports its depth and directory count, and recognizes renamed
 checkouts by `scripts/godzilla-paths.ps1`. A valid tree can populate the
 Godzilla setup and, if found, the Quick Run binary path. Multi-TurboQuant
 reports the fork's source markers and features but does not configure or build
-an ordinary selected CMake project. Use `mtq-godzilla-gigatoken` only for the
-separate pinned v0.3.7 combined runtime described in [[Godzilla Gigatoken Runtime]].
+an ordinary selected CMake project. Use `mtq-godzilla-gigatoken` only for a
+separate exact v0.3.7 or `09214b160` combined runtime described in [[Godzilla Gigatoken Runtime]].
 
 TriAttention is model-specific. The default **Generate stats + convert** plan
 requires the official WeianMao `scripts/calibrate.py`, a coherent text file, the exact
@@ -93,7 +93,7 @@ converts it to Godzilla v1, writes atomically, and reads the result back with
 strict metadata, vector, index, and file-size checks.
 
 Hugging Face tokenization is the default. Gigatoken 0.10.x can be selected as
-an opt-in CPU tokenizer accelerator for official calibration only. The wrapper
+an opt-in CPU tokenizer accelerator for reviewed official and domvox calibration. The wrapper
 requires exact token-ID parity for the complete selected text before model
 loading and fails closed on a mismatch. The dashboard searches only bounded
 current, `PATH`, active virtual/Conda, managed `.mtq`, and conventional pyenv
@@ -118,6 +118,7 @@ VRAM, can preflight and repair its pinned managed TriAttention environment,
 automatically rechecks the plan after repair, and can create schema-marked,
 no-clobber offline starter text. These guardrails do not make RAM
 interchangeable with VRAM or guarantee that one 200k sequence fits.
+The same exact-parity guard runs before domvox when Gigatoken is selected.
 
 This path does not use `llama-cli`; the current Godzilla binary has no
 implemented native calibration command. **Godzilla checkout script** retains
@@ -135,7 +136,7 @@ See [[TriAttention Calibration]] for commands and detailed setup.
 The standalone `chynggi/gigatoken-llama.cpp` checkout remains a separate
 informational source target. Multi-TurboQuant does not run a selected checkout
 directly; `mtq-godzilla-gigatoken` performs the revision-specific port into a
-new, pinned Godzilla v0.3.7 tree and runs differential qualification. See
+new, exact Godzilla v0.3.7 or `09214b160` tree and runs differential qualification. See
 [[Godzilla Gigatoken Runtime]].
 
 ## Presets
@@ -154,6 +155,7 @@ new, pinned Godzilla v0.3.7 tree and runs differential qualification. See
 - Local UI/API smoke test for KVarN + DFlash command generation
 - Current upstream Godzilla checkout scan, including missing-calibrator reporting
 - Pinned v0.3.7 + Gigatoken CPU server build, 9/9 differential tokenizer tests, and 15/15 legacy tokenizer fixtures
+- Exact `09214b160` + Gigatoken Linux CPU build and 9/9 differential tokenizer tests
 
 KVarN/DFlash model-specific serving still requires compatible target and draft
 GGUF files. The Gigatoken integration itself has a compiled server and tokenizer
@@ -177,6 +179,9 @@ validation record; see [[Godzilla Gigatoken Runtime]].
   issue #38.
 - `@jawadala` requested direct Gigatoken tokenization for Godzilla
   runtime/inference in issue #39.
+- `@jawadala` requested Debian hardening, domvox/Gigatoken support, detailed
+  diagnostics, reviewed weight-share source handling, and the exact
+  `09214b160` Godzilla profile in issue #40.
 - `atomicmilkshake/godzilla-llama.cpp` provides the Godzilla llama.cpp profile surface, KVarN aliases, DFlash flags, and fork behavior this integration targets.
 - `Anbeeld/beellama.cpp` is part of the BeeLlama/DFlash lineage behind the Godzilla fork.
 - `huawei-csl/KVarN` provides the KVarN research and reference implementation.

@@ -51,6 +51,18 @@ paths with `--python /path/to/python` when desired. See
 [[Isolated Add-on Environments]] for profiles, safety rules, and native
 validation results.
 
+Debian 12 and 13 are explicitly detected and covered in Linux CI. To replace
+an incomplete owned environment while retaining rollback and diagnostic data:
+
+```bash
+mtq-env create triattention --recreate --yes
+mtq-env diagnose triattention --output triattention-diagnostics.json
+```
+
+The diagnostic report redacts secret-like values and includes distro,
+lexical/resolved Python paths, prefixes, import tracebacks, Accelerate,
+Torch/CUDA, and toolchain state.
+
 The same reviewed profiles are available in the local UI under **Setup &
 Add-ons**. Start it with `python run_ui.py`; dependency creation remains opt-in
 and requires the UI's downloads/builds confirmation. See

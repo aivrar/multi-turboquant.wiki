@@ -33,11 +33,13 @@ experimental calibration adapter rather than an optional runtime profile.
 
 The optimization planner checks the selected engine, operating system, compute
 backend, KV format, Python version, required packages and executables, hardware
-capabilities, dependencies, and known conflicts before launch:
+capabilities, architecture, dependencies, and known conflicts before launch:
 
 ```bash
 mtq-optimizations --engine vllm --kv-format fp16 --select lmcache
 mtq-optimizations --engine vllm --select lmcache --select maru --json
+mtq-optimizations --engine godzilla --select triattention --select gigatoken
+mtq-optimizations --engine godzilla --active-feature kvarn --select triattention
 ```
 
 ```python
@@ -98,6 +100,9 @@ those require a dedicated, tested LMCache SERDE.
 | SageAttention | Installable isolated native-kernel profile; no maintained llama.cpp/vLLM connector |
 | Speculative Prefill | Experimental old-vLLM monkeypatch requiring a draft model |
 | FastDMS | Installable isolated standalone DMS engine; not a vLLM plugin |
+| TriAttention | Experimental Godzilla calibration; conflicts with KVarN in both reviewed source profiles |
+| Gigatoken | Optional TriAttention tokenizer requiring exact full-text token-ID parity |
+| CUDA LLM Weight Share | Reviewed Linux/CUDA/x86-64 source and preload workflow; shares model weights, not KV cache |
 | RocketKV | Research only; source license restricts derivatives to non-commercial research |
 | Lexico | Research only; WIP and requires per-model dictionaries |
 | AdaDecode | Blocked because the repository has no source license |
@@ -107,6 +112,10 @@ Token-eviction and cache-representation methods are treated as alternatives
 unless a combination has a dedicated implementation and accuracy evaluation.
 The planner does not insert conversion adapters automatically because conversion
 can erase the expected speed and memory gains.
+Gigatoken calibration depends on TriAttention. Godzilla KVarN and TriAttention
+remain mutually exclusive. CUDA weight sharing requires Linux CUDA x86-64 and
+a validated pinned source build. Add-ons targeting different engines are kept
+in separate processes or environments instead of being patched together.
 
 ## References
 
@@ -116,3 +125,4 @@ can erase the expected speed and memory gains.
 - [Issue #13](https://github.com/aivrar/multi-turboquant/issues/13)
 - [Issue #15](https://github.com/aivrar/multi-turboquant/issues/15)
 - [Issue #32](https://github.com/aivrar/multi-turboquant/issues/32)
+- [Issue #40](https://github.com/aivrar/multi-turboquant/issues/40)

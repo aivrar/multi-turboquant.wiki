@@ -20,7 +20,7 @@ multi_turboquant/
     planner.py             Dependency and conflict planning
     cli.py                 mtq-optimizations command
     environments.py        Reviewed isolated dependency profiles and lifecycle
-    env_cli.py             mtq-env plan/create/check/run command
+    env_cli.py             mtq-env plan/create/check/diagnose/run command
 
   methods/
     base.py                CompressionMethod ABC, CompressedKV, MethodInfo
@@ -45,13 +45,15 @@ multi_turboquant/
     generate_metadata.py    TurboQuant weight-norm calibration
     generate_stats.py       TriAttention frequency stats
     godzilla_triattention.py Official/domvox conversion and Godzilla v1 verification
-    gigatoken_runner.py     Fail-closed official-calibrator tokenizer wrapper
+    gigatoken_runner.py     Fail-closed official/domvox tokenizer wrapper
     auto_calibrate.py       Unified calibration dispatcher
 
   integration/
     llamacpp_args.py        Generate llama.cpp CLI flags
     vllm_patch.py           Monkeypatch vLLM for all methods
     lmcache.py              Side-effect-free LMCache/vLLM launch plans
+    godzilla_gigatoken.py   Exact-profile combined runtime preparation/build
+    weight_share.py         Pinned CUDA preload source build and launch contract
     bridge_adapter.py       Adapter for Llama_TQ bridge apps
     example_app_integration.py  Usage examples
 

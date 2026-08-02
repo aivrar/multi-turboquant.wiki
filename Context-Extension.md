@@ -104,12 +104,12 @@ required pre-RoPE query statistics. The optional domvox adapter is separately
 marked experimental and lossy. `mtq-triattention-stats` still emits Python/vLLM
 `.pt` data and is not interchangeable with the Godzilla runtime file.
 
-Gigatoken may be used only as an opt-in tokenizer accelerator for the official
-Python calibration step. Exact full-input token-ID parity with Hugging Face is
-required before model loading. The independent
-`chynggi/gigatoken-llama.cpp` Windows x64 fork is not part of Godzilla and does
-not relax the KVarN/TriAttention guardrail; a runtime integration would require
-a revision-specific port and differential testing.
+Gigatoken may be used as an opt-in tokenizer accelerator for the reviewed
+official or domvox Python calibration step. Exact full-input token-ID parity
+with Hugging Face is required before model loading. The native workflow ports
+the reviewed tokenizer changes into either exact Godzilla v0.3.7 or
+`09214b160` profile and runs differential plus legacy tests. Neither path
+relaxes the KVarN/TriAttention guardrail.
 
 ## Sources
 
