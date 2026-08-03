@@ -33,6 +33,7 @@ Multi-TurboQuant reimplements algorithms from these repositories. All are MIT or
 | Gigatoken calibration, environment discovery, and llama.cpp integration proposal | jawadala / issue #38 | Community contribution |
 | Direct Gigatoken tokenization for Godzilla runtime/inference | jawadala / issue #39 | Community contribution |
 | Debian 12/13 hardening, exact Godzilla `09214b160` profile, domvox/Gigatoken support, diagnostics, and reviewed CUDA weight-share source workflow | jawadala / issue #40 | Community contribution |
+| Compatible TriAttention interpreter discovery, fail-closed dependency checks, exact-environment domvox conversion, and detailed calibration failure reports | jawadala / issue #42 | Community contribution |
 
 We reimplemented the Python-native algorithms in Python under a unified API.
 Godzilla/KVarN support includes command generation, source inspection, bounded

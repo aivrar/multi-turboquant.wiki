@@ -66,14 +66,21 @@ Local-checkout builds use `MAX_JOBS=2` by default. `--max-jobs N` accepts a
 bounded value from 1 through 64 when the host needs different build
 parallelism.
 
-When the automatically selected managed interpreter cannot import `accelerate`
-or another declared package, the dashboard offers **Repair TriAttention
-dependencies** after first checking the profile's host and tool requirements.
-After confirmation it ignores unrelated interpreter/local-source overrides,
-re-synchronizes the pinned owned environment with a conservative two-job limit,
-validates Torch, Transformers, Accelerate, Gigatoken, and TriAttention, then
-automatically checks the preparation plan again. A manually chosen Python is never modified
-by this action.
+When no calibration Python is selected, the dashboard probes at most eight
+interpreters in order: the owned TriAttention environment, active virtual/Conda,
+current Python, other managed environments, `PATH`, and conventional pyenv
+locations. A candidate passes only after isolated imports of Torch,
+Transformers, Accelerate, NumPy, Safetensors, Hugging Face Hub, Tokenizers, and
+SentencePiece; Gigatoken and FlashAttention are conditional on the selected
+options. It does not combine packages from different environments.
+
+If no candidate passes, the dashboard offers **Repair TriAttention
+dependencies** after checking the profile's host and tool requirements. After
+confirmation it clears an incompatible custom selection without modifying that
+environment, re-synchronizes the pinned owned environment with a conservative
+two-job limit, validates it, and checks the preparation plan again. Missing
+imports are fail-closed and cannot be bypassed by a dependency override. The
+exact selected interpreter is checked again immediately before launch.
 
 On Linux and macOS, the managed `.venv/bin/python` path is deliberately not
 resolved through its final symlink. Invoking that symlink preserves the virtual
@@ -129,7 +136,20 @@ fields for domvox layer-budget scales or attention scale, and the report names
 those dropped fields. Matching Hugging Face model metadata is required; a GGUF
 alone is not enough.
 When Gigatoken is selected, exact parity must pass before domvox receives its
-supported calibration arguments.
+supported calibration arguments. The forward pass and the Transformers-backed
+Godzilla conversion both run under the exact preflighted Python; the dashboard's
+host interpreter is not used as a fallback.
+
+## Failure reports
+
+A failed dashboard calibration displays a redacted diagnostic bundle and writes
+an atomic `<output>.<job-id>.diagnostics.json` beside the requested artifact
+when that directory is writable. The report includes the exact command and
+working directory, return code and log tails, host and selected Python
+paths/prefixes, every required-module import and traceback, discovery attempts,
+source revisions, relevant file/path state, OS and disk details, CUDA/VRAM,
+`uv`, Git, `nvidia-smi`, `nvcc`, and recovery steps. Credential assignments,
+bearer and Hugging Face tokens, and authenticated URLs are redacted.
 
 Use `--allow-long-calibration` only after reviewing the memory/runtime impact of
 one sequence above 32,768 tokens. The hard maximum is 200,000 tokens and the UI
@@ -155,16 +175,16 @@ parents) to saved add-on roots. The scanner recognizes the official
 use the validated `.mtq/environments/triattention` interpreter. Select:
 
 - **Generate stats + convert** mode;
-- a Python environment containing PyTorch and Transformers;
+- a compatible Python environment, or leave the field empty for bounded discovery;
 - the official calibrator;
 - a non-empty calibration text file;
 - the matching Hugging Face model and GGUF;
 - output, token limit, device, and attention implementation.
 
-The UI checks Torch, Transformers, Accelerate, the Torch CUDA build, and CUDA
-access before starting. An explicit dependency override is available for a
-known false negative, but remains visibly unverified and warns that calibration
-may fail at runtime. It does not bypass input or output artifact validation.
+The UI checks the complete calibration import stack, the Torch CUDA build, and
+CUDA access before starting, then repeats that check at job launch. A known
+missing import cannot be overridden. `flash_attention_2` is accepted only for
+the official CUDA path and requires an importable FlashAttention package.
 The planner also identifies when a domvox calibrator was selected in official
 mode, or an official calibrator in domvox mode, and names the correct mode.
 
@@ -204,3 +224,4 @@ still makes no inference-runtime claim.
 - [Linux managed-interpreter symlink report, issue #37](https://github.com/aivrar/multi-turboquant/issues/37)
 - [Gigatoken calibration and runtime proposal, issue #38](https://github.com/aivrar/multi-turboquant/issues/38)
 - [Debian, domvox/Gigatoken, diagnostics, and exact Godzilla profile request, issue #40](https://github.com/aivrar/multi-turboquant/issues/40)
+- [Compatible calibration environment and detailed failure-report request, issue #42](https://github.com/aivrar/multi-turboquant/issues/42)

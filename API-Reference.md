@@ -71,12 +71,20 @@ multi_turboquant.calibration.convert_domvox_triattention_stats(input_path, outpu
 multi_turboquant.calibration.calibrate_domvox_triattention_for_godzilla(...)
 multi_turboquant.calibration.inspect_domvox_triattention_checkout(path)
 multi_turboquant.calibration.inspect_domvox_triattention_file(path)
+multi_turboquant.calibration.select_compatible_calibration_python(...)
 multi_turboquant.calibration.auto_calibrate(config, model_path)
 ```
 
 `generate_calibration_text` returns the output path, requested-token target,
 character count, reuse flag, generic-data flag, and corpus schema. It refuses
 unrelated or incomplete existing files and does not clobber concurrent writers.
+
+`select_compatible_calibration_python` performs bounded, isolated import probes
+and returns the selected lexical interpreter plus every attempted candidate and
+its module-level report. Failed Godzilla jobs use
+`multi_turboquant.integration.collect_godzilla_calibration_diagnostics(...)` to
+build the redacted process, path, interpreter, source, toolchain, and recovery
+bundle shown by the dashboard.
 
 ### Compatibility functions
 

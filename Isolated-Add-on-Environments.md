@@ -118,12 +118,12 @@ a known false negative, but labels the environment as manually accepted and
 warns that add-on execution can still fail at runtime.
 
 Godzilla calibration plans provide a direct repair action when the automatically
-selected managed TriAttention interpreter is incomplete and the profile's
-host/tool preflight succeeds. The action ignores unrelated interpreter and
-local-source overrides, reuses the pinned reviewed environment workflow with a
-conservative two-job limit, validates the completed environment, and
-automatically checks the preparation plan again. It does not modify a manually
-selected Python installation.
+selected TriAttention interpreter is incomplete and the profile's host/tool
+preflight succeeds. The action clears an incompatible selection without
+modifying that environment, reuses the pinned reviewed workflow with a
+conservative two-job limit, validates the completed environment, and checks the
+preparation plan again. Unlike the general add-on override above, calibration
+imports are fail-closed and cannot be overridden.
 
 The default target is `.mtq/environments/<profile>/`, containing a generated
 `pyproject.toml`, `uv.lock`, and `.venv`. The manager refuses to overwrite a
@@ -190,6 +190,8 @@ can inspect up to 64 candidates from current, `PATH`, active virtual/Conda,
 managed `.mtq`, and conventional pyenv locations without recursively scanning
 a drive. Gigatoken is an opt-in backend for reviewed official and domvox TriAttention calibration;
 the complete selected text must have exact token-ID parity with Hugging Face.
+Calibration itself probes at most eight of these candidates, requires the full
+calibration import stack, and rechecks the selected interpreter at job launch.
 
 ## Native validation record
 
@@ -222,3 +224,4 @@ accuracy still need validation for each deployment.
 - [Linux managed-interpreter symlink report, issue #37](https://github.com/aivrar/multi-turboquant/issues/37)
 - [Gigatoken environment-discovery proposal, issue #38](https://github.com/aivrar/multi-turboquant/issues/38)
 - [Debian and diagnostics follow-up, issue #40](https://github.com/aivrar/multi-turboquant/issues/40)
+- [Compatible calibration environment and detailed failure report, issue #42](https://github.com/aivrar/multi-turboquant/issues/42)

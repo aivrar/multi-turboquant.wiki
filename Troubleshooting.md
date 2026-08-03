@@ -69,6 +69,19 @@ qualified Linux releases; the report includes `/etc/os-release`, interpreter
 prefixes, module import tracebacks, Accelerate, Torch/CUDA, uv, Git,
 `nvidia-smi`, and `nvcc` details.
 
+For dashboard calibration, leave the Python field empty to run bounded
+compatible-environment discovery. The planner checks the owned TriAttention
+environment first, followed by active, current, other managed, `PATH`, and
+conventional pyenv candidates. It reports every failed required import. Do not
+copy `site-packages` or add another environment to `sys.path`; Torch and native
+CUDA packages must remain in one ABI-compatible environment.
+
+Calibration dependency failures cannot be manually overridden. The selected
+Python is checked again immediately before launch. If a job fails later, attach
+the redacted `<output>.<job-id>.diagnostics.json` created next to the requested
+artifact; it includes process, path, import, source, OS, CUDA/VRAM, toolchain,
+disk, and recovery details without common credentials.
+
 ### CUDA weight-share source is rejected
 
 The source inspector requires the upstream `pontostroy/cuda-llm-weight-share`

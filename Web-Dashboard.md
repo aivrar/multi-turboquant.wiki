@@ -47,7 +47,10 @@ alone does not contain the required pre-RoPE query statistics.
 
 The plan requires a recognized Godzilla checkout, a GGUF inside the saved model
 root, the official calibrator, a non-empty text file, the exact Hugging Face
-model, and a calibration Python executable. It does not use `llama-cli`; the
+model, and a compatible calibration Python. If the Python field is empty, the
+planner probes at most eight bounded managed, active, current, `PATH`, and pyenv
+candidates and displays every attempted environment and import failure. It does
+not mix packages between environments. It does not use `llama-cli`; the
 current Godzilla binary has no implemented native calibration command. The
 older checkout-owned script mode remains available for compatible trees. The
 official script can download model data and uses `trust_remote_code=True`, so
@@ -68,8 +71,10 @@ free/total VRAM without claiming that the snapshot guarantees a 200k run.
 If the managed TriAttention Python is missing `accelerate` or another declared
 dependency, the plan exposes a confirmed repair action only after its host/tool
 preflight succeeds. Repair uses the pinned managed profile, ignores unrelated
-manual overrides, validates the result, and automatically checks the plan
-again. The same panel can generate deterministic, schema-marked offline starter
+manual overrides, clears an incompatible selection without modifying it,
+validates the result, and automatically checks the plan again. Missing imports
+cannot be overridden, and the exact interpreter is checked again immediately
+before launch. The same panel can generate deterministic, schema-marked offline starter
 text beneath the saved model root without clobbering concurrent or unrelated
 files; representative domain text is still recommended for final qualification.
 
@@ -81,6 +86,14 @@ complete selected text. The adjacent scanner checks a bounded set of current,
 locations. On POSIX, managed `.venv/bin/python` paths retain their symlink path
 so the virtual-environment prefix is not replaced by `uv`'s base interpreter.
 The planner explicitly diagnoses official/domvox script-mode mismatches.
+domvox also requires `triattention_common.py`, and its calibration and
+conversion both run under the selected interpreter.
+
+If a calibration fails, the job card displays a detailed redacted bundle and
+writes `<output>.<job-id>.diagnostics.json` beside the requested artifact. The
+bundle includes commands, paths, interpreter prefixes and import tracebacks,
+discovery attempts, source revision, OS/CUDA/VRAM/tool and disk state, log tails,
+and recovery steps.
 
 Managed Linux plans report Debian 12 and 13. Clean repair preserves the old
 owned `.venv`, restores it after a failed sync, and keeps the incomplete

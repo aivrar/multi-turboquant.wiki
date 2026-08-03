@@ -100,11 +100,15 @@ current, `PATH`, active virtual/Conda, managed `.mtq`, and conventional pyenv
 interpreter locations. On POSIX it preserves the `.venv/bin/python` symlink path
 so the virtual-environment prefix is not lost to a resolved base interpreter.
 
+With no explicit Python, the planner checks no more than eight candidates in a
+deterministic priority order and reports all missing imports for each attempt.
+It never combines `site-packages` from multiple environments, and the exact
+selected interpreter is checked again immediately before launch.
+
 **Convert existing official .pt** skips another model forward pass when the
 official payload already exists, while retaining model-configuration and output
-validation. A manual dependency override can acknowledge a known preflight
-false negative, but is visibly unverified, warns about runtime failure, and
-does not bypass artifact checks.
+validation. Calibration import failures are fail-closed and cannot be bypassed
+by a manual dependency override.
 
 The experimental **domvox TRIA v2** mode recognizes a local
 `domvox/triattention-ggml` checkout and adapts its binary output to Godzilla v1
@@ -119,6 +123,13 @@ automatically rechecks the plan after repair, and can create schema-marked,
 no-clobber offline starter text. These guardrails do not make RAM
 interchangeable with VRAM or guarantee that one 200k sequence fits.
 The same exact-parity guard runs before domvox when Gigatoken is selected.
+The domvox calibrator's sibling `triattention_common.py` is validated, and both
+calibration and conversion execute under the same preflighted Python.
+
+Any failed background job exposes a redacted diagnostic bundle and writes an
+atomic JSON copy beside the requested artifact. It covers the process, paths,
+interpreters and imports, discovery attempts, source revision, OS, CUDA/VRAM,
+toolchain and disk state, log tails, and recovery guidance.
 
 This path does not use `llama-cli`; the current Godzilla binary has no
 implemented native calibration command. **Godzilla checkout script** retains
