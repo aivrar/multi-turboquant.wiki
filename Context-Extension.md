@@ -73,9 +73,12 @@ The web UI command generator includes a `llama-server` binary scanner. It runs
 - TriAttention flags
 - speculative decoding flags
 - DFlash flags
+- PFlash and KVFlash flags
+- DDTree and SpecLA flags
 - `/props` support
 
-The scanner is advisory. It does not install or patch llama.cpp.
+The scanner also classifies recognized Godzilla, Lucebox, and PFlash/KVFlash
+runtime families. It is advisory and does not install or patch llama.cpp.
 
 ## Research notes
 
@@ -86,6 +89,11 @@ The scanner is advisory. It does not install or patch llama.cpp.
 - Resonance RoPE is useful research, but the public implementation is not a
   drop-in llama.cpp wrapper. Proper support would need backend RoPE changes or
   model conversion/training work.
+- The catalog's narrower `resonance_jetlong` record is mutually allowlisted
+  only with JetLong's `yarn`/`jetlong_freq` path. It remains a planner-only
+  research composition requiring a separately generated artifact plus
+  correctness, quality, long-context, performance, memory, and fallback gates;
+  it does not claim arbitrary Qwen3 checkpoint compatibility.
 - LongRoPE uses non-uniform positional interpolation and progressive
   fine-tuning. It is a model/runtime method, not a simple `llama-server` flag.
 

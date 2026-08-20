@@ -1,6 +1,9 @@
 # Attribution
 
-Multi-TurboQuant reimplements algorithms from these repositories. All are MIT or Apache-2.0 licensed. Credit goes to these authors for the mathematical ideas and research:
+Multi-TurboQuant reimplements selected algorithms and integrates reviewed
+external workflows from these repositories. Upstream licensing varies; a
+missing or restricted grant remains an explicit catalog block. Credit goes to
+these authors for the mathematical ideas and research:
 
 | Contribution | Author / Repo | License |
 |-------------|---------------|---------|
@@ -34,6 +37,7 @@ Multi-TurboQuant reimplements algorithms from these repositories. All are MIT or
 | Direct Gigatoken tokenization for Godzilla runtime/inference | jawadala / issue #39 | Community contribution |
 | Debian 12/13 hardening, exact Godzilla `09214b160` profile, domvox/Gigatoken support, diagnostics, and reviewed CUDA weight-share source workflow | jawadala / issue #40 | Community contribution |
 | Compatible TriAttention interpreter discovery, fail-closed dependency checks, exact-environment domvox conversion, and detailed calibration failure reports | jawadala / issue #42 | Community contribution |
+| JetSpec, Lucebox, Proxima, Jet-Long, ChunkLlama, RaBitQCache, ScoPE, DuoAttention, IceCache, PFlash/KVFlash, and Resonance-JetLong review; pinned profiles, source contracts, scanner coverage, and fail-closed composition | jawadala / issue #43 | Community contribution |
 
 We reimplemented the Python-native algorithms in Python under a unified API.
 Godzilla/KVarN support includes command generation, source inspection, bounded
@@ -78,6 +82,11 @@ The reports in issues #37 and #38 identified the POSIX virtual-environment
 symlink regression and prompted the bounded, parity-checked Gigatoken
 calibration integration and explicit separation from the experimental llama.cpp
 fork.
+
+Issue #43 broadened the optimization catalog while keeping unsupported
+combinations fail-closed. Thank you to
+[@jawadala](https://github.com/jawadala) for identifying these projects and
+for continuing to provide concrete runtime and integration feedback.
 
 ---
 

@@ -126,9 +126,9 @@ The setup view stores and scans:
 Scans run at startup and shortly after the root list changes. They stay inside
 configured roots, have depth and result limits, report the resolved roots and
 directory count, do not follow directory symlinks, and never import or execute
-discovered code. The UI recognizes FlashAttention, FastDMS, LMCache,
-MInference, SageAttention, official TriAttention, and Godzilla/llama.cpp source
-folders. Renamed
+discovered code. The UI recognizes FlashAttention, FastDMS, JetSpec, Jet-Long,
+LMCache, MInference, Proxima, SageAttention, official TriAttention, and
+Godzilla/llama.cpp source folders. Renamed
 Godzilla checkouts are recognized by `scripts/godzilla-paths.ps1`. Python
 add-ons expose a local-source action only when the checkout matches the
 reviewed profile markers. Godzilla inspection reports KVarN/TriAttention
@@ -136,10 +136,11 @@ features, preparation/resolver scripts, bundled-calibrator status, and known
 `llama-server` build locations without executing the source. Official
 TriAttention inspection validates and can select `scripts/calibrate.py`.
 
-The source picker also offers read-only inspection for the six reviewed-but-
-blocked profiles (`maru`, `speculative_prefill`, `rocketkv`, `lexico`,
-`adadecode`, and `resonance_yarn`), domvox, and the reviewed CUDA weight-share
-source. Blocked profiles remain
+The source picker also offers read-only inspection for guided and blocked
+profiles including Maru, Speculative Prefill, RocketKV, Lexico, AdaDecode,
+Resonance YaRN, Lucebox, ChunkLlama, RaBitQCache, ScoPE, DuoAttention,
+IceCache, and the PFlash/KVFlash llama.cpp fork, plus domvox and the reviewed
+CUDA weight-share source. Blocked profiles remain
 informational and do not receive a Create action simply because a local folder
 was selected. Their inspection reports repository-specific host, license,
 runtime, and artifact requirements. Current Maru source is recognized through
@@ -208,3 +209,4 @@ proxy without adding authentication and a production HTTP boundary.
 - [Calibration and add-on setup follow-up, issue #35](https://github.com/aivrar/multi-turboquant/issues/35)
 - [Linux managed-interpreter symlink report, issue #37](https://github.com/aivrar/multi-turboquant/issues/37)
 - [Gigatoken calibration and runtime proposal, issue #38](https://github.com/aivrar/multi-turboquant/issues/38)
+- [Optimization profiles and safe-composition request, issue #43](https://github.com/aivrar/multi-turboquant/issues/43)

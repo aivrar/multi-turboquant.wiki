@@ -81,7 +81,7 @@ CUDA/C++ build. Profiles without a reviewed source-build path reject the flag.
 
 ### Build a reviewed package from an existing checkout
 
-The six installable profiles can instead use their primary package from a
+The nine installable profiles can instead use their primary package from a
 local source folder you already have:
 
 ```bash
@@ -110,7 +110,7 @@ planner and dashboard display this explicitly and direct the operator to a
 matching side-by-side toolkit.
 
 The Setup view exposes the same flow. A recognized FlashAttention, FastDMS,
-LMCache, MInference, SageAttention, or official TriAttention checkout has an
+JetSpec, Jet-Long, LMCache, MInference, Proxima, SageAttention, or official TriAttention checkout has an
 action that fills the matching profile and source path; creation still requires
 confirmation. Before suggesting Create or Repair, the UI validates an existing
 environment by running its declared imports. A manual override is available for
@@ -140,6 +140,9 @@ the system CUDA toolkit, or mutates the active Python environment.
 | `minference` | Official v0.1.6 source commit, Transformers 4.x, and PyTorch 2.7.1 CUDA 12.6 | Linux, Git, CUDA 12.x, and `nvcc`; builds and imports the native extension |
 | `sageattention` | Audited upstream commit and PyTorch 2.7.1 CUDA 12.6 | Linux, Git, CUDA 12.x, and `nvcc`; builds and imports SageAttention |
 | `triattention` | Official commit `81552bb`, PyTorch 2.7.1 CUDA 12.6, Transformers, Accelerate, SentencePiece, and Gigatoken 0.10.0 | Linux CUDA and Git; imports the official calibration stack and supplies the UI's automatic calibration Python |
+| `jetspec` | Reviewed JetSpec commit, PyTorch 2.7.1 CUDA 12.6, and Transformers 4.57.1 | Linux CUDA and Git; validates the isolated JetSpec engine; a matching draft head remains required |
+| `proxima` | Reviewed Proxima commit and source-pinned vLLM 0.10.1.1 baseline | Linux CUDA and Git; validates imports; serving requires a separately calibrated STAR-KV checkpoint |
+| `jetlong` | Reviewed Jet-Long commit, Python 3.12, PyTorch 2.9.1 CUDA 13.0, Transformers 5.3, and FlashAttention 2.8.3 | Linux CUDA 13, Git, and `nvcc`; validates the reference path; fused SM90 remains separate |
 
 Native builds can take several minutes. Parallelism is deliberately limited;
 MInference uses one build worker because its Torch/CUDA compilation is
@@ -148,16 +151,20 @@ resolve their legacy build scripts reproducibly.
 
 ## Reviewed but blocked profiles
 
-`maru`, `speculative_prefill`, `rocketkv`, `lexico`, `adadecode`, and
-`resonance_yarn` remain visible in `mtq-env list`, but automatic installation is
+`maru`, `speculative_prefill`, `rocketkv`, `lexico`, `adadecode`,
+`resonance_yarn`, `jetlong_fused`, `lucebox`, `chunkllama`, `rabitqcache`,
+`scope_pe`, `duoattention`, `icecache`, `pflash_llamacpp`, and
+`resonance_jetlong` remain visible in `mtq-env list`, but automatic installation is
 blocked. Their reasons include dedicated CXL hardware, legacy runtime pins,
 research-only licensing, missing model artifacts, absent source licensing, or
 the lack of a native serving-backend implementation. Planning them reports the
 reason and changes nothing. They are informational catalog entries, not failed
 installations, and the UI intentionally does not offer a Create action.
 
-The Setup source picker can nevertheless inspect a local folder for any of these
-blocked profiles. Inspection is read-only: it checks reviewed marker files and
+The Setup source picker can nevertheless inspect a local folder for entries
+that have a standalone reviewed checkout. The fused Jet-Long and
+Resonance-JetLong composition records remain planner-only and have no separate
+source action. Inspection is read-only: it checks reviewed marker files and
 reports source metadata plus repository-specific host, licensing, runtime, and
 artifact requirements without importing or executing the checkout. Selecting
 one does not make the profile installable. Current Maru checkouts are recognized
@@ -169,6 +176,9 @@ adapter; domvox is not an isolated Python add-on profile.
 The picker also recognizes `chynggi/gigatoken-llama.cpp` as an informational
 experimental Windows x64 runtime fork. It is separate from Godzilla and receives
 no automatic environment, build, patch, or execution action.
+Lucebox and the HawgAuto PFlash/KVFlash fork are likewise separate runtime
+families. Their source inspection and binary capability results are advisory;
+they are not patched into a Godzilla checkout.
 
 ## Python and pyenv
 

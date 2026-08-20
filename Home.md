@@ -9,7 +9,7 @@
 - [[Installation]] — pip install and setup
 - [[Quick Start]] — first compression in 4 lines
 - [[Local UI Workspace|Web Dashboard]] — persistent quick-run and advanced setup UI
-- [[Isolated Add-on Environments]] - safely install FastDMS, FlashAttention, LMCache, MInference, and SageAttention
+- [[Isolated Add-on Environments]] - safely plan nine installable profiles and inspect guided research sources
 - [[TriAttention Calibration]] - official and experimental domvox-to-Godzilla calibration paths
 - [[Godzilla Gigatoken Runtime]] - pinned native inference tokenizer build and qualification
 
@@ -40,7 +40,7 @@
 - [[Godzilla KVarN Integration]] - KVarN profile, DFlash flags, validation rules
 - [[Godzilla Gigatoken Runtime]] - direct Gigatoken tokenization for the pinned Godzilla runtime
 - [[Integration with vLLM]] — monkeypatch, dtypes
-- [[Optional Optimization Integrations]] - plugin manifests, compatibility planning, LMCache
+- [[Optional Optimization Integrations]] - guarded composition planning, source profiles, separate runtimes, and LMCache
 - [[Isolated Add-on Environments]] - reviewed, locked dependency profiles for optional runtimes
 - [[Using as a Library]] — drop into your own app
 

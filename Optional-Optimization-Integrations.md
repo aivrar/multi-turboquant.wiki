@@ -33,13 +33,15 @@ experimental calibration adapter rather than an optional runtime profile.
 
 The optimization planner checks the selected engine, operating system, compute
 backend, KV format, Python version, required packages and executables, hardware
-capabilities, architecture, dependencies, and known conflicts before launch:
+capabilities, architecture, dependencies, required artifacts, validation gates,
+quality risk, and known conflicts before launch:
 
 ```bash
 mtq-optimizations --engine vllm --kv-format fp16 --select lmcache
 mtq-optimizations --engine vllm --select lmcache --select maru --json
 mtq-optimizations --engine godzilla --select triattention --select gigatoken
 mtq-optimizations --engine godzilla --active-feature kvarn --select triattention
+mtq-optimizations --engine transformers --select jetlong --select resonance_jetlong
 ```
 
 ```python
@@ -107,8 +109,28 @@ those require a dedicated, tested LMCache SERDE.
 | Lexico | Research only; WIP and requires per-model dictionaries |
 | AdaDecode | Blocked because the repository has no source license |
 | Resonance YaRN | Native backend work required; its fine-tuning fork is not a llama.cpp plugin |
+| JetSpec | Installable pinned isolated source profile; requires a matching draft head and separate runtime qualification |
+| Lucebox | Guided separate CUDA/ROCm runtime; not installed into Godzilla or another llama.cpp tree |
+| Proxima | Installable pinned vLLM 0.10.1.1 source profile; requires a separately calibrated STAR-KV checkpoint |
+| Jet-Long | Installable reference profile for the exact Qwen3 research stack; fused SM90 path remains separately blocked |
+| ChunkLlama | Guided DCA research reference with separate non-commercial data/weight terms |
+| RaBitQCache | Blocked because no usable repository software license was found |
+| ScoPE | Guided TorchTitan training system, not an existing-checkpoint serving add-on |
+| DuoAttention | Guided model-specific research source requiring head patterns and native CUDA qualification |
+| IceCache | Guided multi-source native build requiring M-DCI, OpenBLAS/OpenMP, and high CPU parallelism |
+| PFlash/KVFlash llama.cpp | Guided separate HawgAuto runtime family; not an arbitrary Godzilla patch |
+| Resonance-JetLong | Planner-only research composition, limited to JetLong `yarn`/`jetlong_freq` with explicit evaluation gates |
 
-Token-eviction and cache-representation methods are treated as alternatives
+Each catalog entry declares the attention, KV-cache, position-encoding,
+speculative-decoding, or runtime domains it changes. Overlapping selections are
+rejected with `unvalidated_composition` unless both entries explicitly allow
+the pairing. Installing two source trees or environments does not establish
+that they are safe to run together. The only new allowlisted overlap is
+Jet-Long with the guarded Resonance-JetLong profile, limited to JetLong's
+YaRN/frequency path and still requiring the declared artifact, correctness,
+quality, long-context, performance, memory, and fallback gates.
+
+Token-eviction and cache-representation methods are otherwise treated as alternatives
 unless a combination has a dedicated implementation and accuracy evaluation.
 The planner does not insert conversion adapters automatically because conversion
 can erase the expected speed and memory gains.
@@ -126,3 +148,4 @@ in separate processes or environments instead of being patched together.
 - [Issue #15](https://github.com/aivrar/multi-turboquant/issues/15)
 - [Issue #32](https://github.com/aivrar/multi-turboquant/issues/32)
 - [Issue #40](https://github.com/aivrar/multi-turboquant/issues/40)
+- [Issue #43](https://github.com/aivrar/multi-turboquant/issues/43)
