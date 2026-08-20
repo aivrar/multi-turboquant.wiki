@@ -1,6 +1,6 @@
 # Godzilla KVarN Integration
 
-Multi-TurboQuant exposes KVarN as an explicit Godzilla llama.cpp backend profile. The repository does not bundle or reimplement Godzilla, BeeLlama, or KVarN runtime trees. The separate [[Godzilla Gigatoken Runtime]] workflow can clone exact upstream revisions into a new combined source destination.
+Multi-TurboQuant exposes KVarN as an explicit Godzilla llama.cpp backend profile. The repository does not bundle or reimplement Godzilla, BeeLlama, or KVarN runtime trees. The separate [[Godzilla Gigatoken Runtime]] workflow can clone exact upstream revisions into a new combined source destination. The [[Godzilla PFlash KVFlash Composition]] workflow provides a different exact-`09214b160` tree with guarded prompt thinning and bounded complete-idle-slot residency.
 
 ## What Changed
 

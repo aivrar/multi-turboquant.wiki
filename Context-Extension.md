@@ -119,6 +119,14 @@ the reviewed tokenizer changes into either exact Godzilla v0.3.7 or
 `09214b160` profile and runs differential plus legacy tests. Neither path
 relaxes the KVarN/TriAttention guardrail.
 
+The separate [[Godzilla PFlash KVFlash Composition]] workflow targets only
+exact Godzilla `09214b160`. PFlash is startup- and request-gated and bypasses
+chat, multimodal, embedding, rerank, and parallel-parent routes. KVFlash is
+limited to LRU residency of complete idle slots; it does not claim
+arbitrary-page restore or prefill skipping. This boundary avoids modifying
+KVarN or TriAttention internals, while leaving their existing mutual conflict
+unchanged.
+
 ## Sources
 
 - llama.cpp server docs: https://github.com/ggml-org/llama.cpp/blob/master/tools/server/README.md

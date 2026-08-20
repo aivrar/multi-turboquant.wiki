@@ -178,7 +178,10 @@ experimental Windows x64 runtime fork. It is separate from Godzilla and receives
 no automatic environment, build, patch, or execution action.
 Lucebox and the HawgAuto PFlash/KVFlash fork are likewise separate runtime
 families. Their source inspection and binary capability results are advisory;
-they are not patched into a Godzilla checkout.
+they are not patched into a Godzilla checkout. The separate
+[[Godzilla PFlash KVFlash Composition]] CLI creates a new exact-commit tree
+with a narrower reviewed overlay; it does not turn the detected HawgAuto source
+folder into a supported environment.
 
 ## Python and pyenv
 

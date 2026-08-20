@@ -12,6 +12,7 @@
 - [[Isolated Add-on Environments]] - safely plan nine installable profiles and inspect guided research sources
 - [[TriAttention Calibration]] - official and experimental domvox-to-Godzilla calibration paths
 - [[Godzilla Gigatoken Runtime]] - pinned native inference tokenizer build and qualification
+- [[Godzilla PFlash KVFlash Composition]] - exact-commit guarded PFlash and whole-slot KV residency
 
 ## Understanding the Methods
 
@@ -39,6 +40,7 @@
 - [[Context Extension]] - RoPE/YaRN context scaling, scanner, research notes
 - [[Godzilla KVarN Integration]] - KVarN profile, DFlash flags, validation rules
 - [[Godzilla Gigatoken Runtime]] - direct Gigatoken tokenization for the pinned Godzilla runtime
+- [[Godzilla PFlash KVFlash Composition]] - bounded composition workflow for Godzilla `09214b160`
 - [[Integration with vLLM]] — monkeypatch, dtypes
 - [[Optional Optimization Integrations]] - guarded composition planning, source profiles, separate runtimes, and LMCache
 - [[Isolated Add-on Environments]] - reviewed, locked dependency profiles for optional runtimes

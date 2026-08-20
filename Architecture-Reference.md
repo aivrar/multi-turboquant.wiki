@@ -53,6 +53,7 @@ multi_turboquant/
     vllm_patch.py           Monkeypatch vLLM for all methods
     lmcache.py              Side-effect-free LMCache/vLLM launch plans
     godzilla_gigatoken.py   Exact-profile combined runtime preparation/build
+    godzilla_composition.py Exact-commit PFlash/KVFlash overlay and compatibility contract
     weight_share.py         Pinned CUDA preload source build and launch contract
     bridge_adapter.py       Adapter for Llama_TQ bridge apps
     example_app_integration.py  Usage examples

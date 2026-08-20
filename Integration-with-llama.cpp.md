@@ -45,6 +45,10 @@ For direct native Gigatoken tokenization during Godzilla inference, see
 v0.3.7 source tree, builds `LLAMA_GIGATOKEN=ON`, and runs differential plus
 legacy tokenizer suites; it does not patch an arbitrary checkout.
 
+For the separate guarded PFlash/KVFlash overlay on exact Godzilla `09214b160`,
+see [[Godzilla PFlash KVFlash Composition]]. That workflow keeps PFlash
+startup- and request-gated and limits KVFlash to complete idle-slot residency.
+
 Patched Godzilla TriAttention needs a model-specific `.triattention` artifact.
 See [[TriAttention Calibration]] for the official Python calibration and
 conversion commands. The current binary does not expose a native `llama-cli`

@@ -38,6 +38,7 @@ these authors for the mathematical ideas and research:
 | Debian 12/13 hardening, exact Godzilla `09214b160` profile, domvox/Gigatoken support, diagnostics, and reviewed CUDA weight-share source workflow | jawadala / issue #40 | Community contribution |
 | Compatible TriAttention interpreter discovery, fail-closed dependency checks, exact-environment domvox conversion, and detailed calibration failure reports | jawadala / issue #42 | Community contribution |
 | JetSpec, Lucebox, Proxima, Jet-Long, ChunkLlama, RaBitQCache, ScoPE, DuoAttention, IceCache, PFlash/KVFlash, and Resonance-JetLong review; pinned profiles, source contracts, scanner coverage, and fail-closed composition | jawadala / issue #43 | Community contribution |
+| Exact-commit Godzilla PFlash/KVFlash composition workflow and safe pairing boundaries | jawadala / issue #44 | Community contribution |
 
 We reimplemented the Python-native algorithms in Python under a unified API.
 Godzilla/KVarN support includes command generation, source inspection, bounded

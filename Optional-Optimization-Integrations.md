@@ -119,6 +119,7 @@ those require a dedicated, tested LMCache SERDE.
 | DuoAttention | Guided model-specific research source requiring head patterns and native CUDA qualification |
 | IceCache | Guided multi-source native build requiring M-DCI, OpenBLAS/OpenMP, and high CPU parallelism |
 | PFlash/KVFlash llama.cpp | Guided separate HawgAuto runtime family; not an arbitrary Godzilla patch |
+| Godzilla composition | Exact `09214b160` overlay; request-gated PFlash plus complete-idle-slot KVFlash residency |
 | Resonance-JetLong | Planner-only research composition, limited to JetLong `yarn`/`jetlong_freq` with explicit evaluation gates |
 
 Each catalog entry declares the attention, KV-cache, position-encoding,
@@ -149,3 +150,4 @@ in separate processes or environments instead of being patched together.
 - [Issue #32](https://github.com/aivrar/multi-turboquant/issues/32)
 - [Issue #40](https://github.com/aivrar/multi-turboquant/issues/40)
 - [Issue #43](https://github.com/aivrar/multi-turboquant/issues/43)
+- [Issue #44](https://github.com/aivrar/multi-turboquant/issues/44)
