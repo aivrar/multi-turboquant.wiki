@@ -115,13 +115,16 @@ The experimental **domvox TRIA v2** mode recognizes a local
 only after explicit lossy-conversion acknowledgement. The adapter checks model
 dimensions, RoPE metadata, finite values, and exact file size; domvox layer
 budget scales and attention scale cannot be represented by Godzilla v1 and are
-reported as dropped. Lengths above 32,768 need explicit acknowledgement, with a
-hard limit of 200,000 and a one-shot memory/runtime warning. The dashboard
-allows only one calibration job at a time, reports current CUDA free/total
-VRAM, can preflight and repair its pinned managed TriAttention environment,
-automatically rechecks the plan after repair, and can create schema-marked,
-no-clobber offline starter text. These guardrails do not make RAM
-interchangeable with VRAM or guarantee that one 200k sequence fits.
+reported as dropped. Lengths above 32,768 need explicit acknowledgement, while
+200,000 is only the application's global ceiling rather than an upstream
+recommendation. Model context may impose a lower limit. The dashboard validates
+the source-model config before weight download, prefers authoritative nested
+RoPE metadata, estimates the official one-shot memory floor, and exposes each
+GPU as `cuda:N`. It also allows only one calibration job at a time, can preflight
+and repair its pinned managed TriAttention environment, automatically rechecks
+the plan after repair, and can create schema-marked, no-clobber offline starter
+text. These guardrails do not make RAM interchangeable with VRAM or guarantee
+that a sequence fitting the estimate will fit at peak usage.
 The same exact-parity guard runs before domvox when Gigatoken is selected.
 The domvox calibrator's sibling `triattention_common.py` is validated, and both
 calibration and conversion execute under the same preflighted Python.

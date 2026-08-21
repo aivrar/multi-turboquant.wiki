@@ -18,7 +18,7 @@ mtq-godzilla-triattention calibrate \
   --input calibration.txt \
   --output model.triattention \
   --max-length 32768 \
-  --device cuda \
+  --device cuda:1 \
   --attn-implementation sdpa
 ```
 
@@ -30,20 +30,30 @@ maximum length and requires exact token-ID parity. Any mismatch stops the run.
 The same fail-closed wrapper is available for the reviewed official and domvox
 Python calibrators. Existing-stat conversion does not tokenize.
 
-Use coherent, non-repetitive plain text. Longer input, up to the selected token
-limit, gives broader calibration coverage. The command retains the official
-payload as `model.official.pt`. Values from 128 through 200,000 tokens are
-accepted; above 32,768 requires explicit long-calibration acknowledgement and
-the upstream script is treated as one high-memory sequence rather than silently
-chunked input. The dashboard allows one calibration job at a time and reports
-the selected CUDA device's free/total VRAM after dependency preflight. This
-prevents overlapping model loads but does not reduce or predict the memory used
-by the one long sequence.
+Use coherent, non-repetitive plain text. The upstream guide recommends enough
+text to approach its 32,768-token default; it does not establish 200,000 tokens
+as optimal. Multi-TurboQuant retains 200,000 only as a global input ceiling.
+The effective limit is also bounded by the matching model's declared context,
+and values above 32,768 require explicit long-calibration acknowledgement. The
+upstream script is treated as one sequence rather than silently chunked input.
+Before downloading weights, the official path estimates retained Q tensors,
+BF16 weights, and transient state and blocks a run when that lower-bound memory
+estimate already exceeds the selected GPU's free VRAM. Use `cuda:N` to select a
+specific GPU; the dashboard initially chooses the device with the most free
+VRAM. One-job concurrency does not reduce a single sequence's peak memory.
 
 The exact Hugging Face checkpoint is required. A GGUF alone does not contain
 the pre-RoPE query statistics or a guaranteed source-model mapping. The
 official script loads models with `trust_remote_code=True`; review and trust
 the model source before running it.
+
+GGUF labels such as `IQ4_XS` describe inference-weight encoding only; both
+calibrators still load the source checkpoint through Transformers. Preflight
+reads that checkpoint's config without executing remote model code, prefers
+nested `rope_parameters.rope_theta` over a conflicting legacy fallback, checks
+`max_position_embeddings`, and reports a recorded/runtime Transformers version
+difference. The compatibility runner applies the reviewed nested RoPE value
+during calibration.
 
 ## Isolated calibrator environment
 
@@ -152,8 +162,9 @@ source revisions, relevant file/path state, OS and disk details, CUDA/VRAM,
 bearer and Hugging Face tokens, and authenticated URLs are redacted.
 
 Use `--allow-long-calibration` only after reviewing the memory/runtime impact of
-one sequence above 32,768 tokens. The hard maximum is 200,000 tokens and the UI
-shows the same warning and acknowledgement.
+one sequence above 32,768 tokens. The UI shows the same acknowledgement, then
+applies the model-context limit and memory preflight beneath the 200,000-token
+application ceiling.
 
 The Hardware card displays host RAM and GPU VRAM separately. Its optional
 combined number is only capacity inventory: system RAM cannot replace discrete

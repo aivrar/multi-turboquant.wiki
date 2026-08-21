@@ -64,9 +64,13 @@ then adapts the result to Godzilla v1 only after the explicit lossy-conversion
 acknowledgement. Layer-budget scales and attention scale are not represented by
 Godzilla v1 and are reported as dropped. Calibration above 32,768 tokens needs
 the long-calibration acknowledgement and is treated as one high-memory
-sequence; the hard maximum is 200,000. The dashboard runs at most one
-calibration job at a time and reports the selected CUDA device's current
-free/total VRAM without claiming that the snapshot guarantees a 200k run.
+sequence; 200,000 is a global input ceiling, not a recommendation. The model's
+declared context may impose a lower limit. Before downloading weights, the plan
+checks source-model context and nested RoPE metadata and estimates the official
+one-shot memory floor. The device picker exposes each GPU as `cuda:N` and
+initially selects the one with the most free VRAM. The dashboard runs at most
+one calibration job at a time without claiming that preflight guarantees peak
+memory fit.
 
 If the managed TriAttention Python is missing `accelerate` or another declared
 dependency, the plan exposes a confirmed repair action only after its host/tool
