@@ -168,6 +168,15 @@ model root, and custom outputs are limited to the checkout or model folder.
 Multi-TurboQuant does not automatically configure or compile Godzilla's CMake
 project.
 
+## Composition Lab
+
+Composition Lab provides read-only profile planning, deterministic workload
+routing with explicit baseline fallback, and analytical KV byte-capacity
+simulation. It also renders the exact canonical Godzilla build plan for the
+reviewed SM86/SM89 targets. These controls do not install add-ons, modify a
+source tree, compile a binary, or launch a runtime. See
+[[Guarded Composition Lab]].
+
 The Hardware card reports host RAM and GPU VRAM independently and can show an
 optional combined capacity inventory. RAM does not substitute for discrete
 VRAM, and Apple unified memory is not double-counted.

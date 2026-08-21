@@ -18,6 +18,10 @@ multi_turboquant/
     core.py                Plugin protocol, immutable manifests, probes
     catalog.py             Reviewed optional optimization descriptors
     planner.py             Dependency and conflict planning
+    composition.py         Complete pairwise compatibility matrix
+    profiles.py            Guarded executable profile contracts
+    routing.py             Deterministic workload routing and fallback
+    composition_cli.py     mtq-compose plan/route/simulate command
     cli.py                 mtq-optimizations command
     environments.py        Reviewed isolated dependency profiles and lifecycle
     env_cli.py             mtq-env plan/create/check/diagnose/run command
@@ -60,6 +64,8 @@ multi_turboquant/
 
   benchmark/
     run_benchmark.py        Head-to-head method comparison
+    composition.py          Provenance-safe benchmark contracts
+    capacity.py             Analytical KV byte-capacity simulator
     perplexity.py           Quality evaluation via API
     vram_profile.py         Memory usage profiling
 ```

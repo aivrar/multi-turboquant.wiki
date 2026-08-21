@@ -59,6 +59,26 @@ for issue in plan.issues:
 Third-party plugins implement `OptimizationPlugin` and must be registered
 explicitly. There is no automatic entry-point discovery.
 
+## Guarded execution profiles
+
+`mtq-compose` adds a complete pairwise compatibility matrix, 13 concrete
+guarded profiles, deterministic workload routing, benchmark provenance, and an
+analytical capacity simulator. Unsupported hosts, missing artifacts, forbidden
+active features, and incompatible quality requirements fail closed. Routing
+returns the baseline when no candidate qualifies.
+
+```bash
+mtq-compose profiles
+mtq-compose plan vllm_lmcache
+mtq-compose route --task long_context --prompt-tokens 65536
+```
+
+The two LuceBox routes remain a separate pinned native runtime. The narrower
+Qwen 3.6 27B DFlash/DDTree + PFlash + KVFlash route requires its documented
+target and drafter artifacts and supported hardware; it is not transplanted
+into Godzilla. See [[Guarded Composition Lab]] for profile, routing, evidence,
+and simulation boundaries.
+
 ## LMCache
 
 LMCache is the first executable integration. Multi-TurboQuant generates the
@@ -151,3 +171,4 @@ in separate processes or environments instead of being patched together.
 - [Issue #40](https://github.com/aivrar/multi-turboquant/issues/40)
 - [Issue #43](https://github.com/aivrar/multi-turboquant/issues/43)
 - [Issue #44](https://github.com/aivrar/multi-turboquant/issues/44)
+- [Issue #46](https://github.com/aivrar/multi-turboquant/issues/46)

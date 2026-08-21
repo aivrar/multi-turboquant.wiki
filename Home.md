@@ -13,6 +13,7 @@
 - [[TriAttention Calibration]] - official and experimental domvox-to-Godzilla calibration paths
 - [[Godzilla Gigatoken Runtime]] - pinned native inference tokenizer build and qualification
 - [[Godzilla PFlash KVFlash Composition]] - exact-commit guarded PFlash and whole-slot KV residency
+- [[Guarded Composition Lab]] - full compatibility matrix, guarded routing, and analytical simulation
 
 ## Understanding the Methods
 
@@ -27,6 +28,8 @@
 - [[Calibration]] — which methods need it, how to generate
 
 ## Planning & Hardware
+
+- [[Guarded Composition Lab]] - choose a reviewed add-on route or explicit baseline fallback
 
 - [[Capacity Planner]] — what fits on your GPU
 - [[Multi GPU Setup]] — tensor split, GPU ordering

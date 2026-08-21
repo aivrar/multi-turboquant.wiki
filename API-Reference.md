@@ -47,6 +47,12 @@ multi_turboquant.optimizations.create_builtin_registry()
 multi_turboquant.optimizations.detect_optimization_context(engine="vllm")
 multi_turboquant.optimizations.plan_optimizations(["lmcache"], context)
 multi_turboquant.optimizations.inspect_profile_source("fastdms", path)
+multi_turboquant.optimizations.build_composition_matrix()
+multi_turboquant.optimizations.plan_execution_profile(profile_id, host, ...)
+multi_turboquant.optimizations.route_workload(request, host)
+multi_turboquant.benchmark.simulate_capacity(shape, scenario, policy)
+multi_turboquant.benchmark.run_local_benchmark(manifest, runner)
+multi_turboquant.benchmark.compare_results(baseline, candidate)
 ```
 
 ### Hardware functions

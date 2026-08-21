@@ -16,6 +16,7 @@
 
 **Planning**
 - [[Capacity Planner]]
+- [[Guarded Composition Lab]]
 - [[Multi GPU Setup]]
 - [[Multi Agent Deployments]]
 - [[Hardware Detection]]

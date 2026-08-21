@@ -18,7 +18,8 @@ mtq-godzilla-compose all /opt/godzilla-composed \
 
 # Separate CUDA build with the matching toolkit
 mtq-godzilla-compose build /opt/godzilla-composed \
-  --backend cuda --cuda-toolkit /usr/local/cuda-12.6 --max-jobs 2 --yes
+  --backend cuda --cuda-toolkit /usr/local/cuda-12.6 \
+  --cuda-architectures 86 89 --max-jobs 2 --yes
 
 # Recheck an existing build
 mtq-godzilla-compose verify /opt/godzilla-composed --backend cpu
@@ -27,6 +28,11 @@ mtq-godzilla-compose verify /opt/godzilla-composed --backend cpu
 The workflow is reviewed for Windows x64 and Linux x86-64. CPU is the default;
 CUDA must be selected explicitly. The manifest pins the source revision and
 stores SHA-256 hashes for every adapted runtime file.
+
+SM86 and SM89 are the explicitly reviewed CUDA targets. Verification confirms
+that CMake retained the requested architecture list and CUDA compiler. Windows
+Visual Studio builds select the requested toolkit through CMake's CUDA toolset
+option so another installed CUDA version is not silently substituted.
 
 ## PFlash boundary
 
