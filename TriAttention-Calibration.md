@@ -47,13 +47,50 @@ the pre-RoPE query statistics or a guaranteed source-model mapping. The
 official script loads models with `trust_remote_code=True`; review and trust
 the model source before running it.
 
-GGUF labels such as `IQ4_XS` describe inference-weight encoding only; both
+GGUF labels such as `IQ4_NL` describe inference-weight encoding only; both
 calibrators still load the source checkpoint through Transformers. Preflight
 reads that checkpoint's config without executing remote model code, prefers
 nested `rope_parameters.rope_theta` over a conflicting legacy fallback, checks
 `max_position_embeddings`, and reports a recorded/runtime Transformers version
 difference. The compatibility runner applies the reviewed nested RoPE value
 during calibration.
+
+The dashboard accepts an `owner/model` ID or full Hugging Face repository/file
+link. **Resolve repository link** maps a GGUF repository to the base Transformers
+model declared on its model card. Public repositories work anonymously; the Hub
+warning only means lower anonymous rate limits. An optional token is session-only,
+excluded from saved/exported settings, and redacted from plans and diagnostics.
+Alternate Hub endpoints must be explicit HTTPS values; no mirror or access-control
+bypass is selected automatically.
+
+## Experimental local-GGUF route
+
+For standard causal architectures exposing `model.layers[*].self_attn.q_proj`,
+the local-GGUF experiment avoids downloading the original source weights:
+
+```bash
+mtq-triattention-gguf-stream \
+  --gguf /models/Mythos-nano-heretic.i1-IQ4_NL.gguf \
+  --input calibration.txt \
+  --output model.streaming.pt \
+  --godzilla-output model.triattention \
+  --max-length 2048 \
+  --device cpu \
+  --confirm-fp32-dequantization
+```
+
+Transformers dequantizes GGUF weights to FP32, so this is a CPU/RAM fallback,
+not native packed-IQ4 execution. The query-stat collector retains no full query
+traces, while weights, activations, and attention still consume memory. Real
+IQ4_NL qualification covers 128, 512, and 2,048 contiguous tokens with all 576
+heads and a strictly validated Godzilla v1 artifact.
+
+For an explicitly bounded larger statistics corpus, add
+`--independent-chunk-tokens 8192` and use `--max-length` as a total budget up to
+200,000. The artifact records independent position-reset sequences and their
+count. This reduces per-pass attention memory but is not equivalent to one
+uninterrupted long context, does not automatically change RoPE, and still needs
+target-model quality evaluation.
 
 ## Isolated calibrator environment
 

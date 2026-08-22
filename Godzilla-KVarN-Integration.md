@@ -44,7 +44,7 @@ cmd = get_llamacpp_command(
         draft_n_max=16,
         branch_budget=0,
         dflash_cross_ctx=512,
-        draft_gpu_layers="all",
+        draft_gpu_layers="auto",
     ),
 )
 ```
@@ -54,10 +54,10 @@ Generated shape:
 ```bash
 llama-server --model /opt/models/model.gguf \
   --cache-type-k kvarn4 --cache-type-v kvarn4 \
-  -fa on -c 4096 -ngl 99 \
+  -fa on -c 4096 -ngl auto \
   --spec-type dflash \
   --spec-draft-model /opt/models/draft-dflash.gguf \
-  --spec-draft-ngl all \
+  --spec-draft-ngl auto \
   --spec-draft-n-max 16 \
   --spec-branch-budget 0 \
   --spec-dflash-cross-ctx 512
@@ -70,6 +70,11 @@ llama-server --model /opt/models/model.gguf \
 - KVarN cannot be combined with TriAttention.
 - `head_dim` must be 128, 256, 384, or 512.
 - Draft cache types cannot use KVarN aliases; Godzilla only accepts KVarN aliases for target cache types.
+
+The reviewed current Godzilla parser accepts `auto`, `all`, or an exact GPU-layer
+count for both target and draft models. `auto` is the default and may leave layers
+on CPU to fit memory; an exact count deliberately splits placement; `all` requests
+maximum GPU offload. Legacy `-1` is normalized to `auto`.
 
 ## Source Setup and TriAttention
 

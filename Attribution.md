@@ -39,7 +39,7 @@ these authors for the mathematical ideas and research:
 | Compatible TriAttention interpreter discovery, fail-closed dependency checks, exact-environment domvox conversion, and detailed calibration failure reports | jawadala / issue #42 | Community contribution |
 | JetSpec, Lucebox, Proxima, Jet-Long, ChunkLlama, RaBitQCache, ScoPE, DuoAttention, IceCache, PFlash/KVFlash, and Resonance-JetLong review; pinned profiles, source contracts, scanner coverage, and fail-closed composition | jawadala / issue #43 | Community contribution |
 | Exact-commit Godzilla PFlash/KVFlash composition workflow and safe pairing boundaries | jawadala / issue #44 | Community contribution |
-| Mythos-nano-heretic `IQ4_XS` TriAttention failure report, prompting model-context, nested-RoPE, memory, and multi-GPU safeguards | jawadala / community testing report (August 2026) | Community contribution |
+| Mythos-nano-heretic `IQ4_NL` TriAttention report plus model-link, offload, and bounded large-corpus feedback, prompting model safeguards, the local-GGUF backend, Hub resolver, current GPU-layer semantics, and independent-sequence statistics | jawadala / community testing report (August 2026) | Community contribution |
 | Full guarded add-on composition, workload routing, simulation, LuceBox review, UI coverage, and SM86/SM89 Godzilla qualification | jawadala / issue #46 | Community contribution |
 
 We reimplemented the Python-native algorithms in Python under a unified API.
@@ -97,10 +97,12 @@ Composition Lab, and explicit SM86/SM89 Godzilla qualification. Thank you to
 [@jawadala](https://github.com/jawadala) for the detailed follow-up and for
 continuing to test the repository's practical integration paths.
 
-Jawadala's subsequent Mythos-nano-heretic `IQ4_XS` calibration report exposed
+Jawadala's subsequent Mythos-nano-heretic `IQ4_NL` calibration report exposed
 the need to distinguish GGUF inference encoding from the BF16 calibration load.
 It directly prompted model-context enforcement, authoritative nested-RoPE
-handling, a one-shot memory preflight, and explicit multi-GPU selection.
+handling, a one-shot memory preflight, explicit multi-GPU selection, the
+local-GGUF experiment, simpler Hub model resolution, and bounded independent-
+sequence statistics for larger corpora.
 
 ---
 

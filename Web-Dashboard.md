@@ -57,6 +57,12 @@ official script can download model data and uses `trust_remote_code=True`, so
 the job requires confirmation. Existing stats are reused only after strict v1
 validation. See [[TriAttention Calibration]]. KVarN needs no calibration.
 
+The matching-model control accepts repository IDs and full Hugging Face links.
+Its resolver reads a GGUF model card's declared base model. Public repositories
+remain anonymous; an optional token is held only for the current page/job,
+excluded from settings exports, and redacted from plans and failure reports.
+Alternate endpoints are explicit HTTPS settings, never automatic mirrors.
+
 The **domvox TRIA v2 (experimental)** mode recognizes a local
 `domvox/triattention-ggml` checkout and its `triattention_calibrate.py` script.
 It validates dimensions, RoPE metadata, finite values, and exact file length,

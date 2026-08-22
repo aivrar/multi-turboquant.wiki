@@ -45,7 +45,7 @@ cmd = get_llamacpp_command(
 )
 print(" ".join(cmd))
 # llama-server --model /opt/models/... --cache-type-k turbo3_tcq
-#   --cache-type-v turbo3_tcq -fa on -c 131072 -ngl 99
+#   --cache-type-v turbo3_tcq -fa on -c 131072 -ngl auto
 #   --tensor-split 24,12 --parallel 8 --host 0.0.0.0 --port 8080
 ```
 
@@ -63,3 +63,7 @@ result = plan_agents(
 )
 result.print_report()
 ```
+
+GPU layers default to `auto`. Use an exact non-negative count for a deliberate
+partial CPU/GPU split or `all` for maximum GPU offload. Legacy `-1` is normalized
+to `auto` for the reviewed current parser.
