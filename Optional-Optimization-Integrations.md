@@ -141,14 +141,6 @@ those require a dedicated, tested LMCache SERDE.
 | PFlash/KVFlash llama.cpp | Guided separate HawgAuto runtime family; not an arbitrary Godzilla patch |
 | Godzilla composition | Exact `09214b160` overlay; request-gated PFlash plus complete-idle-slot KVFlash residency |
 | Resonance-JetLong | Planner-only research composition, limited to JetLong `yarn`/`jetlong_freq` with explicit evaluation gates |
-| RestoreKV | Installable pinned KVPress profile; model-specific learned repair for aggressive KV eviction |
-| NOVA-KV | Guarded separate SGLang research runtime with model-specific calibration artifacts |
-| ARCHead | Installable pinned Transformers profile for dense output-head compression; not GGUF |
-| DSpark | Guarded serving research pending exact vLLM parity and concurrency qualification |
-
-See [[Recent Inference Research]] for the newest-first evidence, duplicate
-analysis, recommended experiments, and the paper-only directions that are not
-presented as implemented add-ons.
 
 Each catalog entry declares the attention, KV-cache, position-encoding,
 speculative-decoding, or runtime domains it changes. Overlapping selections are
