@@ -46,6 +46,7 @@
 - [[Godzilla PFlash KVFlash Composition]] - bounded composition workflow for Godzilla `09214b160`
 - [[Integration with vLLM]] — monkeypatch, dtypes
 - [[Optional Optimization Integrations]] - guarded composition planning, source profiles, separate runtimes, and LMCache
+- [[Recent Inference Research]] - newest-first memory, context-reuse, speed, and quality research review
 - [[Isolated Add-on Environments]] - reviewed, locked dependency profiles for optional runtimes
 - [[Using as a Library]] — drop into your own app
 

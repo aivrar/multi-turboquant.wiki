@@ -32,6 +32,7 @@
 - [[CUDA Weight Sharing]]
 - [[Integration with vLLM]]
 - [[Optional Optimization Integrations]]
+- [[Recent Inference Research]]
 - [[Isolated Add-on Environments]]
 - [[Using as a Library]]
 

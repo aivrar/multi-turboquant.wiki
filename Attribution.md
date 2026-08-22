@@ -104,6 +104,12 @@ handling, a one-shot memory preflight, explicit multi-GPU selection, the
 local-GGUF experiment, simpler Hub model resolution, and bounded independent-
 sequence statistics for larger corpora.
 
+Jawadala's newest-first inference research request prompted the RestoreKV and
+ARCHead source profiles, guarded NOVA-KV and DSpark records, and the broader
+memory, context-sharing, throughput, and quality-mitigation roadmap. Thank you
+for continuing to supply concrete directions while asking that already-covered
+ideas not be recycled.
+
 ---
 
 *Multi-TurboQuant v0.1.0 -- MIT License*

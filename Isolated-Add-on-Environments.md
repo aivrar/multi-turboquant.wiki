@@ -109,8 +109,9 @@ It therefore cannot resolve an incompatible `nvcc` major by itself. Both the
 planner and dashboard display this explicitly and direct the operator to a
 matching side-by-side toolkit.
 
-The Setup view exposes the same flow. A recognized FlashAttention, FastDMS,
-JetSpec, Jet-Long, LMCache, MInference, Proxima, SageAttention, or official TriAttention checkout has an
+The Setup view exposes the same flow. A recognized ARCHead, FlashAttention,
+FastDMS, JetSpec, Jet-Long, KVPress/RestoreKV, LMCache, MInference, Proxima,
+SageAttention, or official TriAttention checkout has an
 action that fills the matching profile and source path; creation still requires
 confirmation. Before suggesting Create or Repair, the UI validates an existing
 environment by running its declared imports. A manual override is available for
@@ -140,6 +141,8 @@ the system CUDA toolkit, or mutates the active Python environment.
 | `minference` | Official v0.1.6 source commit, Transformers 4.x, and PyTorch 2.7.1 CUDA 12.6 | Linux, Git, CUDA 12.x, and `nvcc`; builds and imports the native extension |
 | `sageattention` | Audited upstream commit and PyTorch 2.7.1 CUDA 12.6 | Linux, Git, CUDA 12.x, and `nvcc`; builds and imports SageAttention |
 | `triattention` | Official commit `81552bb`, PyTorch 2.7.1 CUDA 12.6, Transformers, Accelerate, SentencePiece, and Gigatoken 0.10.0 | Linux CUDA and Git; imports the official calibration stack and supplies the UI's automatic calibration Python |
+| `restorekv` | KVPress commit `161705a`, PyTorch 2.7.1 CUDA 12.6, Transformers 4.57.6, and PEFT 0.20.0 | Linux CUDA and Git; imports the pinned stack; a matching adapter and quality budget remain separate gates |
+| `archead` | ARCHead commit `2900272`, PyTorch 2.7.1 CUDA 12.6, and Transformers 4.57.6 | Linux CUDA and Git; imports the base implementation without optional Triton/baseline packages |
 | `jetspec` | Reviewed JetSpec commit, PyTorch 2.7.1 CUDA 12.6, and Transformers 4.57.1 | Linux CUDA and Git; validates the isolated JetSpec engine; a matching draft head remains required |
 | `proxima` | Reviewed Proxima commit and source-pinned vLLM 0.10.1.1 baseline | Linux CUDA and Git; validates imports; serving requires a separately calibrated STAR-KV checkpoint |
 | `jetlong` | Reviewed Jet-Long commit, Python 3.12, PyTorch 2.9.1 CUDA 13.0, Transformers 5.3, and FlashAttention 2.8.3 | Linux CUDA 13, Git, and `nvcc`; validates the reference path; fused SM90 remains separate |
@@ -153,7 +156,7 @@ resolve their legacy build scripts reproducibly.
 
 `maru`, `speculative_prefill`, `rocketkv`, `lexico`, `adadecode`,
 `resonance_yarn`, `jetlong_fused`, `lucebox`, `chunkllama`, `rabitqcache`,
-`scope_pe`, `duoattention`, `icecache`, `pflash_llamacpp`, and
+`scope_pe`, `duoattention`, `icecache`, `pflash_llamacpp`, `novakv`, `dspark`, and
 `resonance_jetlong` remain visible in `mtq-env list`, but automatic installation is
 blocked. Their reasons include dedicated CXL hardware, legacy runtime pins,
 research-only licensing, missing model artifacts, absent source licensing, or
